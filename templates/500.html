@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block titre %}Erreur — Groupe OLOUSTREAM{% endblock %}
+
+{% block contenu %}
+<section style="min-height:70vh;display:flex;align-items:center;
+                background:var(--couleur-greige);padding:80px 0;">
+  <div class="container text-center">
+
+    <div style="font-size:8rem;font-weight:900;
+                color:rgba(139,0,0,0.1);line-height:1;
+                font-family:var(--font-principale);">
+      500
+    </div>
+
+    <h1 style="font-size:2rem;font-weight:800;
+               margin-top:-20px;margin-bottom:15px;">
+      Erreur <span style="color:var(--couleur-bordeaux);">serveur</span>
+    </h1>
+
+    <p style="color:var(--couleur-texte-clair);max-width:500px;
+              margin:0 auto 30px;line-height:1.8;">
+      Une erreur inattendue s'est produite.
+      Notre équipe technique a été notifiée.
+    </p>
+
+    <a href="{% url 'core:accueil' %}"
+       class="btn-oloustream btn-principal">
+      <i class="bi bi-house-fill"></i>
+      Retour à l'accueil
+    </a>
+
+  </div>
+</section>
+{% endblock %}

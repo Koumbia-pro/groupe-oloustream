@@ -1,0 +1,938 @@
+/* ================================================================
+   PAGE LE GROUPE - GROUPE OLOUSTREAM
+   Design fidèle à la maquette
+================================================================ */
+
+/* ============================
+   BANNIÈRE HERO GROUPE
+============================ */
+.banniere-groupe {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 80px;
+  overflow: hidden;
+  background: var(--noir);
+}
+
+.banniere-groupe-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.banniere-groupe-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banniere-groupe-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.95) 0%,
+    rgba(10, 10, 10, 0.85) 40%,
+    rgba(10, 10, 10, 0.4) 100%
+  );
+  z-index: 2;
+}
+
+.banniere-groupe .container {
+  position: relative;
+  z-index: 10;
+}
+
+/* Fil d'Ariane */
+.fil-ariane {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--texte-clair);
+  font-size: 0.82rem;
+  margin-bottom: 30px;
+}
+
+.fil-ariane a {
+  color: var(--texte-clair);
+  transition: color 0.3s ease;
+}
+
+.fil-ariane a:hover {
+  color: var(--rouge);
+}
+
+.fil-ariane .sep {
+  color: var(--texte-gris);
+}
+
+.fil-ariane .actuel {
+  color: var(--blanc);
+}
+
+/* Titre bannière */
+.banniere-groupe-content {
+  max-width: 650px;
+}
+
+.banniere-titre-petit {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: var(--blanc);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.banniere-titre-grand {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  color: var(--rouge);
+  line-height: 1;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.banniere-slogan {
+  color: var(--blanc);
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 25px;
+  letter-spacing: 0.3px;
+}
+
+.banniere-description {
+  color: var(--texte-clair);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  margin-bottom: 35px;
+  max-width: 480px;
+}
+
+.banniere-boutons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-banniere {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.btn-banniere-rouge {
+  background: var(--rouge);
+  color: var(--blanc);
+  border: 2px solid var(--rouge);
+}
+
+.btn-banniere-rouge:hover {
+  background: var(--rouge-fonce);
+  border-color: var(--rouge-fonce);
+  transform: translateY(-2px);
+  color: var(--blanc);
+  box-shadow: 0 8px 20px rgba(230, 57, 70, 0.4);
+}
+
+.btn-banniere-outline {
+  background: transparent;
+  color: var(--blanc);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-banniere-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--blanc);
+  color: var(--blanc);
+  transform: translateY(-2px);
+}
+
+.btn-banniere .btn-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+.btn-banniere-outline .btn-icon {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-banniere-rouge .btn-icon {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ============================
+   SECTION QUI SOMMES-NOUS
+============================ */
+.section-qui {
+  padding: 80px 0;
+  background: var(--noir);
+}
+
+.qui-content {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.qui-image {
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  height: 400px;
+  background: var(--gris-fonce);
+}
+
+.qui-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qui-image-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75px;
+  height: 75px;
+  background: rgba(230, 57, 70, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--blanc);
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(230, 57, 70, 0.5);
+}
+
+.qui-image-play:hover {
+  transform: translate(-50%, -50%) scale(1.1);
+  background: var(--rouge);
+}
+
+.qui-info h2 {
+  font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+  font-weight: 800;
+  color: var(--blanc);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.qui-info h2::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 3px;
+  background: var(--rouge);
+  margin-top: 10px;
+  border-radius: 2px;
+}
+
+.qui-info p {
+  font-size: 0.9rem;
+  color: var(--texte-clair);
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+/* Points forts en dessous */
+.qui-points {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.qui-point {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qui-point-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(230, 57, 70, 0.1);
+  border: 2px solid rgba(230, 57, 70, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rouge);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.qui-point-text .label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--blanc);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.qui-point-text .value {
+  font-size: 0.72rem;
+  color: var(--texte-clair);
+  line-height: 1.4;
+}
+
+/* ============================
+   SECTION HISTOIRE, VALEURS, AMBITION
+============================ */
+.section-hva {
+  padding: 60px 0;
+  background: #F8F8F8;
+  color: var(--texte-fonce);
+}
+
+.hva-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 40px;
+}
+
+.hva-bloc h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--texte-fonce);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 20px;
+  position: relative;
+  padding-bottom: 12px;
+}
+
+.hva-bloc h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--rouge);
+  border-radius: 2px;
+}
+
+.hva-bloc p {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.hva-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  background: var(--texte-fonce);
+  color: var(--blanc);
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.hva-btn::after {
+  content: '→';
+}
+
+.hva-btn:hover {
+  background: var(--rouge);
+  color: var(--blanc);
+  transform: translateY(-2px);
+}
+
+/* Liste des valeurs */
+.valeurs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.valeur-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.valeur-icon {
+  width: 42px;
+  height: 42px;
+  background: rgba(230, 57, 70, 0.1);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rouge);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.valeur-content .titre {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--texte-fonce);
+  margin-bottom: 4px;
+}
+
+.valeur-content .desc {
+  font-size: 0.8rem;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Notre Ambition avec carte */
+.ambition-bloc {
+  position: relative;
+}
+
+.ambition-carte {
+  margin-top: 20px;
+  opacity: 0.3;
+}
+
+.ambition-carte img {
+  width: 100%;
+  height: auto;
+}
+
+/* ============================
+   SECTION IMPACT EN CHIFFRES
+============================ */
+.section-impact {
+  padding: 60px 0;
+  background: var(--noir);
+}
+
+.impact-header {
+  margin-bottom: 30px;
+}
+
+.impact-header h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--blanc);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding-bottom: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.impact-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--rouge);
+  border-radius: 2px;
+}
+
+.impact-grid {
+  background: var(--noir-2);
+  border-radius: 8px;
+  padding: 40px 30px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.impact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 0 15px;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.impact-item:last-child {
+  border-right: none;
+}
+
+.impact-icon {
+  color: var(--rouge);
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.impact-info .nombre {
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: var(--blanc);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.impact-info .label {
+  font-size: 0.72rem;
+  color: var(--texte-clair);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  line-height: 1.4;
+}
+
+/* ============================
+   SECTION GOUVERNANCE
+============================ */
+.section-gouvernance {
+  padding: 60px 0;
+  background: var(--noir);
+}
+
+.gouvernance-header {
+  margin-bottom: 30px;
+}
+
+.gouvernance-header h2 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--blanc);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding-bottom: 12px;
+  position: relative;
+  display: inline-block;
+}
+
+.gouvernance-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--rouge);
+  border-radius: 2px;
+}
+
+.gouvernance-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+}
+
+.membre-card {
+  background: var(--gris-fonce);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.membre-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--rouge);
+}
+
+.membre-photo {
+  height: 200px;
+  overflow: hidden;
+  background: var(--gris);
+}
+
+.membre-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.membre-info {
+  padding: 15px 12px;
+  text-align: center;
+}
+
+.membre-nom {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--blanc);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+
+.membre-poste {
+  font-size: 0.72rem;
+  color: var(--texte-clair);
+  line-height: 1.4;
+}
+
+/* Carte "Rejoindre l'équipe" */
+.membre-card.rejoindre {
+  background: var(--noir-2);
+  padding: 25px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.rejoindre-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(230, 57, 70, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rouge);
+  font-size: 1.5rem;
+}
+
+.rejoindre-titre {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--blanc);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  line-height: 1.4;
+}
+
+.rejoindre-desc {
+  font-size: 0.72rem;
+  color: var(--texte-clair);
+  line-height: 1.5;
+}
+
+.rejoindre-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--rouge);
+  color: var(--blanc);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  transition: all 0.3s ease;
+}
+
+.rejoindre-btn::after {
+  content: '→';
+}
+
+.rejoindre-btn:hover {
+  background: var(--rouge-fonce);
+  color: var(--blanc);
+  transform: translateY(-2px);
+}
+
+/* ============================
+   PARTENAIRES & DISTINCTIONS
+============================ */
+.section-partenaires-distinctions {
+  padding: 50px 0;
+  background: var(--noir);
+}
+
+.pd-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 60px;
+}
+
+.pd-section h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--blanc);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding-bottom: 12px;
+  position: relative;
+  display: inline-block;
+  margin-bottom: 30px;
+}
+
+.pd-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: var(--rouge);
+  border-radius: 2px;
+}
+
+.partenaires-list {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.partenaire-logo-groupe {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  filter: grayscale(100%);
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.partenaire-logo-groupe:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.partenaire-logo-groupe img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.distinctions-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.distinction-item {
+  background: var(--gris-fonce);
+  border-radius: 6px;
+  padding: 20px 15px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.distinction-icon {
+  height: 60px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.distinction-icon img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.distinction-titre {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--blanc);
+  line-height: 1.4;
+  margin-bottom: 5px;
+}
+
+.distinction-annee {
+  font-size: 0.68rem;
+  color: var(--texte-clair);
+  font-weight: 600;
+}
+
+/* ============================
+   FOOTER AVEC NEWSLETTER
+============================ */
+.footer-avec-newsletter {
+  background: var(--noir);
+  padding: 50px 0 20px;
+  color: var(--texte-clair);
+}
+
+.footer-newsletter-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 1fr 1.2fr 1.5fr;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.newsletter-col h5 {
+  color: var(--rouge);
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.newsletter-col p {
+  font-size: 0.78rem;
+  color: var(--texte-clair);
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+}
+
+.newsletter-input {
+  flex: 1;
+  padding: 10px 15px;
+  background: var(--gris-fonce);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  color: var(--blanc);
+  font-size: 0.8rem;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.newsletter-input:focus {
+  border-color: var(--rouge);
+}
+
+.newsletter-input::placeholder {
+  color: #666;
+}
+
+.newsletter-btn {
+  padding: 10px 15px;
+  background: var(--rouge);
+  border: none;
+  border-radius: 4px;
+  color: var(--blanc);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.newsletter-btn:hover {
+  background: var(--rouge-fonce);
+}
+
+/* ============================
+   RESPONSIVE
+============================ */
+@media (max-width: 1100px) {
+  .qui-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .qui-image {
+    height: 300px;
+  }
+
+  .qui-points {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hva-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .impact-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+  }
+
+  .impact-item {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 20px;
+  }
+
+  .gouvernance-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .pd-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .partenaires-list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer-newsletter-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .banniere-groupe {
+    padding: 100px 0 60px;
+    min-height: 400px;
+  }
+
+  .banniere-boutons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .btn-banniere {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .qui-points {
+    grid-template-columns: 1fr;
+  }
+
+  .impact-grid {
+    grid-template-columns: 1fr;
+    padding: 25px 20px;
+  }
+
+  .gouvernance-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .partenaires-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+  }
+
+  .distinctions-list {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-newsletter-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .newsletter-form {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}

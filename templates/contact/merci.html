@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}Message envoyé — Groupe OLOUSTREAM{% endblock %}
+
+{% block contenu %}
+<section style="min-height:80vh;display:flex;align-items:center;
+                background:var(--couleur-greige);padding:80px 0;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 text-center">
+
+        <div style="width:100px;height:100px;
+                    background:rgba(40,167,69,0.1);
+                    border-radius:50%;
+                    display:flex;align-items:center;
+                    justify-content:center;
+                    margin:0 auto 30px;
+                    border:3px solid rgba(40,167,69,0.3);">
+          <i class="bi bi-check-circle-fill"
+             style="font-size:3rem;color:#28a745;"></i>
+        </div>
+
+        <h1 style="font-size:2rem;font-weight:900;
+                   color:var(--couleur-anthracite);margin-bottom:15px;">
+          Message envoyé avec <span style="color:#28a745;">succès</span> !
+        </h1>
+
+        <p style="color:var(--couleur-texte-clair);font-size:1rem;
+                  line-height:1.8;margin-bottom:30px;">
+          Merci pour votre message. Notre équipe l'a bien reçu
+          et vous répondra dans les <strong>24 à 48 heures</strong>.
+          <br /><br />
+          En attendant, n'hésitez pas à nous écrire directement
+          sur WhatsApp pour une réponse plus rapide.
+        </p>
+
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="{% url 'core:accueil' %}"
+             class="btn-oloustream btn-principal">
+            <i class="bi bi-house-fill"></i>
+            Retour à l'accueil
+          </a>
+          <a href="https://wa.me/{{ SITE_WHATSAPP }}"
+             target="_blank"
+             class="btn-oloustream"
+             style="background:#25D366;color:white;border:none;">
+            <i class="bi bi-whatsapp"></i>
+            WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

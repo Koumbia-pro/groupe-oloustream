@@ -1,0 +1,97 @@
+# ==========================================
+# PYTHON
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+parts/
+bin/
+var/
+sdist/
+develop-eggs/
+.installed.cfg
+lib/
+lib64/
+
+# ==========================================
+# DJANGO
+# ==========================================
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+
+# ==========================================
+# ENVIRONNEMENT VIRTUEL
+# ==========================================
+venv/
+env/
+ENV/
+.venv/
+.env
+
+# ==========================================
+# VARIABLES D'ENVIRONNEMENT
+# ==========================================
+.env
+.env.local
+.env.production
+*.env
+
+# ==========================================
+# IDE / ÉDITEURS
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.spyderproject
+.spyproject
+
+# ==========================================
+# SYSTÈME D'EXPLOITATION
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# ==========================================
+# LOGS
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+
+# ==========================================
+# TESTS ET COUVERTURE
+# ==========================================
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+.nox/
+
+# ==========================================
+# AUTRES
+# ==========================================
+*.pyc
+*.pyo
+*.bak
+*.tmp

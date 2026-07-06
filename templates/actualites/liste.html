@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}Actualités — Groupe OLOUSTREAM{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/actualites.css' %}">
+{% endblock %}
+
+{% block contenu %}
+
+<!-- Bannière -->
+<section class="banniere-page">
+  <div class="container">
+    <span class="badge-section">Blog & Actualités</span>
+    <h1>Nos <span>Actualités</span></h1>
+    <p style="color:rgba(255,255,255,0.65);max-width:550px;
+              margin:15px 0 25px;line-height:1.8;">
+      Restez informé des dernières nouvelles du groupe,
+      conseils et tendances du secteur.
+    </p>
+    <div class="fil-ariane">
+      <a href="{% url 'core:accueil' %}">
+        <i class="bi bi-house-fill"></i> Accueil
+      </a>
+      <span class="separateur-fil">›</span>
+      <span>Actualités</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- Article en vedette -->
+{% if article_vedette and not categorie_filtre %}
+<section style="padding:60px 0;background:var(--couleur-blanc);">
+  <div class="container">
+    <a href="{{ article_vedette.get_absolute_url }}"
+       class="article-vedette animer-entree">
+      <div class="row g-0 align-items-center">
+        <div class="col-lg-6">
+          <div class="article-vedette-image">
+            {% if article_vedette.image_principale %}
+            <img src="{{ article_vedette.image_principale.url }}"
+                 alt="{{ article_vedette.titre }}" />
+            {% endif %}
+            <span class="article-vedette-badge">
+              <i class="bi bi-star-fill"></i> À la une
+            </span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="article-vedette-contenu">
+            {% if article_vedette.categorie %}
+            <span class="article-vedette-categorie">
+              {{ article_vedette.categorie.nom }}
+            </span>
+            {% endif %}
+            <h2>{{ article_vedette.titre }}</h2>
+            <p>{{ article_vedette.resume }}</p>
+            <div class="article-vedette-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>
+                {{ article_vedette.date_publication|date:"d M Y" }}
+              </span>
+              <span>
+                <i class="bi bi-eye"></i>
+                {{ article_vedette.vues }} vues
+              </span>
+            </div>
+            <span class="article-vedette-lien">
+              Lire l'article
+              <i class="bi bi-arrow-right"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+{% endif %}
+
+
+<!-- Catégories + Liste -->
+<section style="padding:var(--section-padding);
+                background:var(--couleur-greige);">
+  <div class="container">
+
+    <!-- Filtres catégories -->
+    {% if categories %}
+    <div class="categories-filtres mb-5 animer-entree">
+      <a href="{% url 'actualites:liste' %}"
+         class="cat-filtre-btn {% if not categorie_filtre %}actif{% endif %}">
+        Tous les articles
+      </a>
+      {% for cat in categories %}
+      <a href="?categorie={{ cat.slug }}"
+         class="cat-filtre-btn {% if categorie_filtre == cat.slug %}actif{% endif %}"
+         style="{% if categorie_filtre == cat.slug %}background:{{ cat.couleur }};border-color:{{ cat.couleur }};{% endif %}">
+        {% if cat.icone %}<i class="bi {{ cat.icone }}"></i>{% endif %}
+        {{ cat.nom }}
+      </a>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Grille articles -->
+    <div class="row g-4">
+      {% for article in page_obj %}
+      <div class="col-lg-4 col-md-6 animer-entree">
+        <a href="{{ article.get_absolute_url }}"
+           class="carte-article">
+          <div class="carte-article-image">
+            {% if article.image_principale %}
+            <img src="{{ article.image_principale.url }}"
+                 alt="{{ article.titre }}"
+                 loading="lazy" />
+            {% else %}
+            <div style="width:100%;height:100%;
+                        background:var(--couleur-anthracite);
+                        display:flex;align-items:center;
+                        justify-content:center;">
+              <i class="bi bi-newspaper"
+                 style="font-size:3rem;
+                        color:rgba(255,255,255,0.2);"></i>
+            </div>
+            {% endif %}
+            {% if article.categorie %}
+            <span class="carte-article-categorie"
+                  style="background:{{ article.categorie.couleur }};">
+              {{ article.categorie.nom }}
+            </span>
+            {% endif %}
+          </div>
+          <div class="carte-article-corps">
+            <div class="carte-article-meta">
+              <span>
+                <i class="bi bi-calendar3"></i>
+                {{ article.date_publication|date:"d M Y" }}
+              </span>
+              <span>
+                <i class="bi bi-eye"></i>
+                {{ article.vues }}
+              </span>
+            </div>
+            <h3 class="carte-article-titre">{{ article.titre }}</h3>
+            <p class="carte-article-resume">{{ article.resume }}</p>
+            <div class="carte-article-lien">
+              Lire l'article
+              <i class="bi bi-arrow-right"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      {% empty %}
+      <div class="col-12 text-center py-5">
+        <i class="bi bi-newspaper"
+           style="font-size:4rem;color:rgba(0,0,0,0.1);"></i>
+        <h3 style="margin-top:20px;font-size:1.3rem;">
+          Aucun article trouvé
+        </h3>
+        <p style="color:var(--couleur-texte-clair);">
+          Les articles seront publiés prochainement.
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    {% if page_obj.has_other_pages %}
+    <nav class="pagination-wrapper mt-5">
+      <ul class="pagination-custom">
+        {% if page_obj.has_previous %}
+        <li>
+          <a href="?page={{ page_obj.previous_page_number }}{% if categorie_filtre %}&categorie={{ categorie_filtre }}{% endif %}"
+             class="page-link-custom">
+            <i class="bi bi-chevron-left"></i>
+          </a>
+        </li>
+        {% endif %}
+        {% for num in page_obj.paginator.page_range %}
+          {% if page_obj.number == num %}
+          <li><span class="page-link-custom actif">{{ num }}</span></li>
+          {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+          <li>
+            <a href="?page={{ num }}{% if categorie_filtre %}&categorie={{ categorie_filtre }}{% endif %}"
+               class="page-link-custom">{{ num }}</a>
+          </li>
+          {% endif %}
+        {% endfor %}
+        {% if page_obj.has_next %}
+        <li>
+          <a href="?page={{ page_obj.next_page_number }}{% if categorie_filtre %}&categorie={{ categorie_filtre }}{% endif %}"
+             class="page-link-custom">
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

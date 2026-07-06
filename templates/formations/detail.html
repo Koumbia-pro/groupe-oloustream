@@ -1,0 +1,332 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}{{ formation.titre }} — EXPERTIA ACADEMY{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/formations.css' %}">
+{% endblock %}
+
+{% block contenu %}
+
+<!-- Bannière -->
+<section class="banniere-page">
+  <div class="container">
+    <span class="badge-section">EXPERTIA ACADEMY</span>
+    <h1 class="animer-entree" style="max-width:700px;">
+      {{ formation.titre }}
+    </h1>
+    <div class="d-flex gap-3 flex-wrap mt-3"
+         style="color:rgba(255,255,255,0.6);font-size:0.85rem;">
+      <span>
+        <i class="bi bi-clock" style="color:var(--couleur-or);"></i>
+        {{ formation.duree }}
+      </span>
+      <span>
+        <i class="bi bi-bar-chart" style="color:var(--couleur-or);"></i>
+        {{ formation.get_niveau_display }}
+      </span>
+      <span>
+        <i class="bi bi-geo-alt-fill" style="color:var(--couleur-or);"></i>
+        {{ formation.get_format_formation_display }}
+      </span>
+      {% if formation.certifiante %}
+      <span style="color:var(--couleur-or);font-weight:600;">
+        <i class="bi bi-award-fill"></i> Certifiante
+      </span>
+      {% endif %}
+    </div>
+    <div class="fil-ariane mt-3">
+      <a href="{% url 'core:accueil' %}">
+        <i class="bi bi-house-fill"></i> Accueil
+      </a>
+      <span class="separateur-fil">›</span>
+      <a href="{% url 'formations:liste' %}">Formations</a>
+      <span class="separateur-fil">›</span>
+      <span>{{ formation.titre|truncatewords:5 }}</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- Contenu -->
+<section style="padding:var(--section-padding);
+                background:var(--couleur-blanc);">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Contenu principal -->
+      <div class="col-lg-8 animer-gauche">
+
+        <!-- Description -->
+        <h2 class="titre-section">
+          À propos de <span>cette formation</span>
+        </h2>
+        <div class="separateur separateur-gauche"></div>
+        <div class="texte-groupe">
+          {{ formation.description_longue|safe }}
+        </div>
+
+        <!-- Objectifs -->
+        {% if formation.objectifs %}
+        <div class="formation-bloc mt-5">
+          <h3>
+            <i class="bi bi-bullseye"
+               style="color:var(--couleur-bordeaux);"></i>
+            Objectifs pédagogiques
+          </h3>
+          <div class="formation-bloc-contenu">
+            {{ formation.objectifs|safe }}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Programme -->
+        {% if formation.programme %}
+        <div class="formation-bloc mt-4">
+          <h3>
+            <i class="bi bi-list-check"
+               style="color:var(--couleur-bordeaux);"></i>
+            Programme détaillé
+          </h3>
+          <div class="formation-bloc-contenu">
+            {{ formation.programme|safe }}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Public cible -->
+        {% if formation.public_cible %}
+        <div class="formation-bloc mt-4">
+          <h3>
+            <i class="bi bi-people-fill"
+               style="color:var(--couleur-bordeaux);"></i>
+            Public cible
+          </h3>
+          <p style="color:var(--couleur-texte-clair);
+                    line-height:1.8;">
+            {{ formation.public_cible }}
+          </p>
+        </div>
+        {% endif %}
+
+        <!-- Prérequis -->
+        {% if formation.prerequis %}
+        <div class="formation-bloc mt-4">
+          <h3>
+            <i class="bi bi-check2-square"
+               style="color:var(--couleur-bordeaux);"></i>
+            Prérequis
+          </h3>
+          <p style="color:var(--couleur-texte-clair);
+                    line-height:1.8;">
+            {{ formation.prerequis }}
+          </p>
+        </div>
+        {% endif %}
+
+      </div>
+
+      <!-- Sidebar inscription -->
+      <div class="col-lg-4 animer-droite">
+        <div class="formation-sidebar">
+
+          <!-- Infos rapides -->
+          <div class="formation-sidebar-infos">
+            <h4>Informations pratiques</h4>
+
+            <div class="formation-sidebar-item">
+              <i class="bi bi-clock-fill"></i>
+              <div>
+                <span class="label">Durée</span>
+                <span class="valeur">{{ formation.duree }}</span>
+              </div>
+            </div>
+
+            <div class="formation-sidebar-item">
+              <i class="bi bi-bar-chart-fill"></i>
+              <div>
+                <span class="label">Niveau</span>
+                <span class="valeur">
+                  {{ formation.get_niveau_display }}
+                </span>
+              </div>
+            </div>
+
+            <div class="formation-sidebar-item">
+              <i class="bi bi-geo-alt-fill"></i>
+              <div>
+                <span class="label">Format</span>
+                <span class="valeur">
+                  {{ formation.get_format_formation_display }}
+                </span>
+              </div>
+            </div>
+
+            <div class="formation-sidebar-item">
+              <i class="bi bi-people-fill"></i>
+              <div>
+                <span class="label">Places</span>
+                <span class="valeur">
+                  {{ formation.nb_participants_max }} max
+                </span>
+              </div>
+            </div>
+
+            {% if formation.certifiante %}
+            <div class="formation-sidebar-item">
+              <i class="bi bi-award-fill"
+                 style="color:var(--couleur-or);"></i>
+              <div>
+                <span class="label">Certification</span>
+                <span class="valeur">Oui</span>
+              </div>
+            </div>
+            {% endif %}
+
+            <!-- Prix -->
+            <div class="formation-sidebar-prix">
+              {% if formation.prix %}
+              <div class="prix-principal">
+                {{ formation.get_prix_formate }}
+              </div>
+              {% if formation.prix_entreprise %}
+              <div class="prix-entreprise">
+                Prix entreprise :
+                {{ formation.prix_entreprise|floatformat:0 }} FCFA
+              </div>
+              {% endif %}
+              {% else %}
+              <div class="prix-principal">Sur devis</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Formulaire inscription -->
+          {% if formation.statut == 'disponible' %}
+          <div class="formation-sidebar-inscription">
+            <h4>
+              <i class="bi bi-pencil-square"></i>
+              S'inscrire à cette formation
+            </h4>
+
+            <form method="POST" action="">
+              {% csrf_token %}
+
+              <div class="mb-3">
+                <input type="text" name="nom"
+                       class="form-control-custom"
+                       placeholder="Nom *" required
+                       style="padding-left:15px;" />
+              </div>
+              <div class="mb-3">
+                <input type="text" name="prenom"
+                       class="form-control-custom"
+                       placeholder="Prénom *" required
+                       style="padding-left:15px;" />
+              </div>
+              <div class="mb-3">
+                <input type="email" name="email"
+                       class="form-control-custom"
+                       placeholder="Email *" required
+                       style="padding-left:15px;" />
+              </div>
+              <div class="mb-3">
+                <input type="tel" name="telephone"
+                       class="form-control-custom"
+                       placeholder="Téléphone *" required
+                       style="padding-left:15px;" />
+              </div>
+              <div class="mb-3">
+                <input type="text" name="organisation"
+                       class="form-control-custom"
+                       placeholder="Organisation (optionnel)"
+                       style="padding-left:15px;" />
+              </div>
+              <div class="mb-3">
+                <textarea name="message"
+                          class="form-control-custom"
+                          rows="3"
+                          placeholder="Message ou question (optionnel)"
+                          style="padding-left:15px;"></textarea>
+              </div>
+
+              <button type="submit"
+                      class="btn-oloustream btn-principal w-100
+                             justify-content-center">
+                <i class="bi bi-check-circle-fill"></i>
+                S'inscrire maintenant
+              </button>
+            </form>
+          </div>
+
+          {% elif formation.statut == 'complet' %}
+          <div class="formation-sidebar-complet">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <h4>Formation complète</h4>
+            <p>Cette formation est actuellement complète.
+               Contactez-nous pour la prochaine session.</p>
+            <a href="{% url 'contact:contact' %}?objet=formation"
+               class="btn-oloustream btn-contour-bordeaux w-100
+                      justify-content-center">
+              Être informé
+            </a>
+          </div>
+          {% endif %}
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Autres formations -->
+    {% if autres_formations %}
+    <div class="mt-5 pt-5"
+         style="border-top:1px solid rgba(0,0,0,0.07);">
+      <h3 class="titre-section text-center">
+        Autres <span>formations</span>
+      </h3>
+      <div class="separateur"></div>
+      <div class="row g-4 mt-3">
+        {% for autre in autres_formations %}
+        <div class="col-lg-4 col-md-6 animer-entree">
+          <div class="carte-formation">
+            <div class="carte-formation-image">
+              {% if autre.image %}
+              <img src="{{ autre.image.url }}"
+                   alt="{{ autre.titre }}" loading="lazy" />
+              {% else %}
+              <div style="width:100%;height:100%;
+                          background:linear-gradient(135deg,
+                          var(--couleur-anthracite),
+                          var(--couleur-bordeaux));
+                          display:flex;align-items:center;
+                          justify-content:center;">
+                <i class="bi bi-mortarboard-fill"
+                   style="font-size:3rem;
+                          color:rgba(255,255,255,0.3);"></i>
+              </div>
+              {% endif %}
+            </div>
+            <div class="carte-formation-corps">
+              <h3 class="carte-formation-titre">{{ autre.titre }}</h3>
+              <div class="carte-formation-infos">
+                <span><i class="bi bi-clock"></i> {{ autre.duree }}</span>
+              </div>
+              <a href="{{ autre.get_absolute_url }}"
+                 class="btn-oloustream btn-principal btn-sm w-100
+                        justify-content-center mt-3">
+                Voir le programme
+              </a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

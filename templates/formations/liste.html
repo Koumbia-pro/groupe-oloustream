@@ -1,0 +1,652 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}Formations — EXPERTIA ACADEMY — Groupe OLOUSTREAM{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/formations.css' %}" />
+{% endblock %}
+
+{% block contenu %}
+
+<!-- ==========================================
+     BANNIÈRE HERO FORMATIONS
+     ========================================== -->
+<section class="banniere-formations">
+
+  <div class="banniere-form-bg">
+    <img src="{% static 'images/formations-page/banniere.jpg' %}"
+         alt="Expertia Academy" />
+  </div>
+  <div class="banniere-form-overlay"></div>
+
+  <div class="container">
+
+    <!-- Fil d'Ariane -->
+    <div class="fil-ariane">
+      <a href="{% url 'core:accueil' %}">Accueil</a>
+      <span class="sep">›</span>
+      <span class="actuel">Formation</span>
+    </div>
+
+    <div class="banniere-form-content">
+
+      <!-- Badge Expertia Academy -->
+      <div class="banniere-form-badge">
+        <div class="banniere-form-badge-icon">
+          <i class="bi bi-mortarboard-fill"></i>
+        </div>
+        <div class="banniere-form-badge-text">EXPERTIA ACADEMY</div>
+      </div>
+
+      <h1 class="banniere-form-titre">
+        FORMEZ-VOUS AUX MÉTIERS<br/>
+        DE DEMAIN AVEC <span class="rouge">EXPERTIA ACADEMY</span>
+      </h1>
+
+      <p class="banniere-form-desc">
+        Le pôle formation du Groupe OLOUSTREAM qui développe les compétences,
+        révèle les talents et prépare la nouvelle génération de professionnels
+        de l'audiovisuel, du digital, de la sécurité et de la communication.
+      </p>
+
+      <!-- 3 Points -->
+      <div class="banniere-form-points">
+
+        <div class="form-point">
+          <div class="form-point-icon">
+            <i class="bi bi-check2-square"></i>
+          </div>
+          <div class="form-point-text">
+            <div class="label">Formations pratiques<br/>et certifiantes</div>
+          </div>
+        </div>
+
+        <div class="form-point">
+          <div class="form-point-icon">
+            <i class="bi bi-people-fill"></i>
+          </div>
+          <div class="form-point-text">
+            <div class="label">Formateurs experts<br/>et professionnels</div>
+          </div>
+        </div>
+
+        <div class="form-point">
+          <div class="form-point-icon">
+            <i class="bi bi-briefcase-fill"></i>
+          </div>
+          <div class="form-point-text">
+            <div class="label">Insertion professionnelle<br/>et accompagnement</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Boutons -->
+      <div class="banniere-form-boutons">
+        <a href="#domaines" class="btn-form btn-form-rouge">
+          DÉCOUVRIR NOS FORMATIONS
+          <span class="btn-form-icon"><i class="bi bi-arrow-right"></i></span>
+        </a>
+        <a href="{% url 'contact:contact' %}" class="btn-form btn-form-outline">
+          NOUS CONTACTER
+          <span class="btn-form-icon"><i class="bi bi-telephone-fill"></i></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     NOS DOMAINES DE FORMATION
+     ========================================== -->
+<section class="section-domaines" id="domaines">
+  <div class="container">
+
+    <div class="domaines-header">
+      <h2 class="domaines-titre">NOS DOMAINES DE FORMATION</h2>
+      <div class="domaines-ligne"></div>
+    </div>
+
+    <div class="domaines-grille">
+
+      <!-- Domaine 1 - Audiovisuel -->
+      <div class="domaine-carte">
+        <div class="domaine-image">
+          <img src="{% static 'images/formations-page/domaine-1.jpg' %}" alt="Audiovisuel" />
+          <div class="domaine-badge-icon">
+            <i class="bi bi-camera-video-fill"></i>
+          </div>
+        </div>
+        <div class="domaine-body">
+          <h3 class="domaine-titre">AUDIOVISUEL</h3>
+          <p class="domaine-desc">
+            Production, réalisation, prise de vue, montage, postproduction,
+            régie et diffusion.
+          </p>
+          <a href="#" class="domaine-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Domaine 2 - Digital & Communication -->
+      <div class="domaine-carte">
+        <div class="domaine-image">
+          <img src="{% static 'images/formations-page/domaine-2.jpg' %}" alt="Digital" />
+          <div class="domaine-badge-icon">
+            <i class="bi bi-display"></i>
+          </div>
+        </div>
+        <div class="domaine-body">
+          <h3 class="domaine-titre">DIGITAL & COMMUNICATION</h3>
+          <p class="domaine-desc">
+            Marketing digital, community management, branding,
+            création de contenu.
+          </p>
+          <a href="#" class="domaine-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Domaine 3 - Sécurité & Sûreté -->
+      <div class="domaine-carte">
+        <div class="domaine-image">
+          <img src="{% static 'images/formations-page/domaine-3.jpg' %}" alt="Sécurité" />
+          <div class="domaine-badge-icon">
+            <i class="bi bi-shield-fill-check"></i>
+          </div>
+        </div>
+        <div class="domaine-body">
+          <h3 class="domaine-titre">SÉCURITÉ & SÛRETÉ</h3>
+          <p class="domaine-desc">
+            Sécurité électronique, vidéosurveillance, contrôle d'accès,
+            alarmes et supervision.
+          </p>
+          <a href="#" class="domaine-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Domaine 4 - Médias & Journalisme -->
+      <div class="domaine-carte">
+        <div class="domaine-image">
+          <img src="{% static 'images/formations-page/domaine-4.jpg' %}" alt="Médias" />
+          <div class="domaine-badge-icon">
+            <i class="bi bi-mic-fill"></i>
+          </div>
+        </div>
+        <div class="domaine-body">
+          <h3 class="domaine-titre">MÉDIAS & JOURNALISME</h3>
+          <p class="domaine-desc">
+            Journalisme TV, radio, web, présentation, enquêtes
+            et rédaction.
+          </p>
+          <a href="#" class="domaine-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Domaine 5 - Événementiel -->
+      <div class="domaine-carte">
+        <div class="domaine-image">
+          <img src="{% static 'images/formations-page/domaine-5.jpg' %}" alt="Événementiel" />
+          <div class="domaine-badge-icon">
+            <i class="bi bi-calendar-event-fill"></i>
+          </div>
+        </div>
+        <div class="domaine-body">
+          <h3 class="domaine-titre">ÉVÉNEMENTIEL</h3>
+          <p class="domaine-desc">
+            Organisation d'événements, production technique,
+            scénographie et logistique.
+          </p>
+          <a href="#" class="domaine-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Domaine 6 - Développement Personnel -->
+      <div class="domaine-carte">
+        <div class="domaine-image">
+          <img src="{% static 'images/formations-page/domaine-6.jpg' %}" alt="Développement Personnel" />
+          <div class="domaine-badge-icon">
+            <i class="bi bi-person-workspace"></i>
+          </div>
+        </div>
+        <div class="domaine-body">
+          <h3 class="domaine-titre">DÉVELOPPEMENT PERSONNEL</h3>
+          <p class="domaine-desc">
+            Leadership, prise de parole, entrepreneuriat
+            et soft skills.
+          </p>
+          <a href="#" class="domaine-arrow">
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     CHIFFRES BANDEAU NOIR
+     ========================================== -->
+<section class="section-chiffres-form">
+  <div class="container">
+    <div class="chiffres-form-wrapper">
+
+      <div class="chiffre-form-item">
+        <div class="chiffre-form-icon"><i class="bi bi-people-fill"></i></div>
+        <div>
+          <div class="chiffre-form-nombre">4 000+</div>
+          <div class="chiffre-form-label">Apprenants formés</div>
+        </div>
+      </div>
+
+      <div class="chiffre-form-item">
+        <div class="chiffre-form-icon"><i class="bi bi-mortarboard-fill"></i></div>
+        <div>
+          <div class="chiffre-form-nombre">80+</div>
+          <div class="chiffre-form-label">Formations certifiantes</div>
+        </div>
+      </div>
+
+      <div class="chiffre-form-item">
+        <div class="chiffre-form-icon"><i class="bi bi-building-fill"></i></div>
+        <div>
+          <div class="chiffre-form-nombre">20+</div>
+          <div class="chiffre-form-label">Partenaires académiques<br/>et professionnels</div>
+        </div>
+      </div>
+
+      <div class="chiffre-form-item">
+        <div class="chiffre-form-icon"><i class="bi bi-briefcase-fill"></i></div>
+        <div>
+          <div class="chiffre-form-nombre">70%</div>
+          <div class="chiffre-form-label">Taux d'insertion<br/>professionnelle</div>
+        </div>
+      </div>
+
+      <div class="chiffre-form-item">
+        <div class="chiffre-form-icon"><i class="bi bi-globe"></i></div>
+        <div>
+          <div class="chiffre-form-nombre">8</div>
+          <div class="chiffre-form-label">Pays de la sous-région<br/>touchés</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     POURQUOI + MODALITÉS
+     ========================================== -->
+<section class="section-pourquoi">
+  <div class="container">
+    <div class="pm-grid">
+
+      <!-- Pourquoi nous choisir -->
+      <div>
+        <h3 class="pm-bloc-header">POURQUOI NOUS CHOISIR ?</h3>
+
+        <div class="pourquoi-liste">
+
+          <div class="pourquoi-item">
+            <div class="pourquoi-item-check">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <div>Des formations 100% pratiques et orientées métiers</div>
+          </div>
+
+          <div class="pourquoi-item">
+            <div class="pourquoi-item-check">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <div>Des formateurs experts du terrain</div>
+          </div>
+
+          <div class="pourquoi-item">
+            <div class="pourquoi-item-check">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <div>Des équipements professionnels de dernière génération</div>
+          </div>
+
+          <div class="pourquoi-item">
+            <div class="pourquoi-item-check">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <div>Un accompagnement personnalisé</div>
+          </div>
+
+          <div class="pourquoi-item">
+            <div class="pourquoi-item-check">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <div>Des attestations et certifications reconnues</div>
+          </div>
+
+          <div class="pourquoi-item">
+            <div class="pourquoi-item-check">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <div>Des opportunités de stages et d'emplois</div>
+          </div>
+
+        </div>
+
+        <a href="{% url 'core:groupe' %}" class="btn-savoir-plus">
+          EN SAVOIR PLUS
+        </a>
+      </div>
+
+      <!-- Nos modalités de formation -->
+      <div>
+        <h3 class="pm-bloc-header">NOS MODALITÉS DE FORMATION</h3>
+
+        <div class="modalites-grille">
+
+          <div class="modalite-carte">
+            <div class="modalite-icon"><i class="bi bi-calendar-check-fill"></i></div>
+            <div class="modalite-titre">FORMATION PRÉSENTIELLE</div>
+            <div class="modalite-desc">
+              Apprenez dans nos salles équipées avec un encadrement personnalisé.
+            </div>
+          </div>
+
+          <div class="modalite-carte">
+            <div class="modalite-icon"><i class="bi bi-laptop-fill"></i></div>
+            <div class="modalite-titre">FORMATION EN LIGNE</div>
+            <div class="modalite-desc">
+              Suivez nos cours en ligne à votre rythme, où que vous soyez.
+            </div>
+          </div>
+
+          <div class="modalite-carte">
+            <div class="modalite-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="modalite-titre">FORMATION HYBRIDE</div>
+            <div class="modalite-desc">
+              Combinez présentiel et en ligne pour une expérience d'apprentissage flexible et efficace.
+            </div>
+          </div>
+
+          <div class="modalite-carte">
+            <div class="modalite-icon"><i class="bi bi-briefcase-fill"></i></div>
+            <div class="modalite-titre">FORMATION SUR-MESURE</div>
+            <div class="modalite-desc">
+              Des programmes adaptés aux besoins spécifiques de votre organisation.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     FORMATIONS LES PLUS DEMANDÉES
+     ========================================== -->
+<section class="section-formations-populaires">
+  <div class="container">
+
+    <div class="formations-pop-header">
+      <h2 class="section-titre-inline">NOS FORMATIONS LES PLUS DEMANDÉES</h2>
+      <a href="#" class="voir-tout-lien">VOIR TOUTES LES FORMATIONS</a>
+    </div>
+
+    <div class="formations-wrapper">
+
+      <button class="slider-arrow left">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <div class="formations-grille">
+
+        <!-- Formation 1 -->
+        <div class="formation-carte">
+          <div class="formation-image">
+            <img src="{% static 'images/formations-page/formation-1.jpg' %}" alt="Réalisation Audiovisuelle" />
+            <span class="formation-badge-populaire">POPULAIRE</span>
+          </div>
+          <div class="formation-body">
+            <h3 class="formation-titre">Réalisation Audiovisuelle</h3>
+            <div class="formation-meta">
+              <span>3 mois</span>
+              <span class="sep">•</span>
+              <span>Présentiel</span>
+            </div>
+            <div class="formation-lieu">
+              <i class="bi bi-geo-alt-fill"></i> Abidjan
+            </div>
+            <a href="#" class="formation-lien">VOIR DÉTAILS</a>
+          </div>
+        </div>
+
+        <!-- Formation 2 -->
+        <div class="formation-carte">
+          <div class="formation-image">
+            <img src="{% static 'images/formations-page/formation-2.jpg' %}" alt="Montage Vidéo" />
+          </div>
+          <div class="formation-body">
+            <h3 class="formation-titre">Montage Vidéo Professionnel</h3>
+            <div class="formation-meta">
+              <span>2 mois</span>
+              <span class="sep">•</span>
+              <span>Présentiel</span>
+            </div>
+            <div class="formation-lieu">
+              <i class="bi bi-geo-alt-fill"></i> Abidjan
+            </div>
+            <a href="#" class="formation-lien">VOIR DÉTAILS</a>
+          </div>
+        </div>
+
+        <!-- Formation 3 -->
+        <div class="formation-carte">
+          <div class="formation-image">
+            <img src="{% static 'images/formations-page/formation-3.jpg' %}" alt="Live Streaming" />
+          </div>
+          <div class="formation-body">
+            <h3 class="formation-titre">Live Streaming & Régie</h3>
+            <div class="formation-meta">
+              <span>2 mois</span>
+              <span class="sep">•</span>
+              <span>Présentiel</span>
+            </div>
+            <div class="formation-lieu">
+              <i class="bi bi-geo-alt-fill"></i> Abidjan
+            </div>
+            <a href="#" class="formation-lien">VOIR DÉTAILS</a>
+          </div>
+        </div>
+
+        <!-- Formation 4 -->
+        <div class="formation-carte">
+          <div class="formation-image">
+            <img src="{% static 'images/formations-page/formation-4.jpg' %}" alt="Community Management" />
+          </div>
+          <div class="formation-body">
+            <h3 class="formation-titre">Community Management</h3>
+            <div class="formation-meta">
+              <span>1 mois</span>
+              <span class="sep">•</span>
+              <span>En ligne</span>
+            </div>
+            <div class="formation-lieu">
+              <i class="bi bi-geo-alt-fill"></i> En ligne
+            </div>
+            <a href="#" class="formation-lien">VOIR DÉTAILS</a>
+          </div>
+        </div>
+
+        <!-- Formation 5 -->
+        <div class="formation-carte">
+          <div class="formation-image">
+            <img src="{% static 'images/formations-page/formation-5.jpg' %}" alt="Vidéosurveillance" />
+          </div>
+          <div class="formation-body">
+            <h3 class="formation-titre">Vidéosurveillance & Sécurité</h3>
+            <div class="formation-meta">
+              <span>2 mois</span>
+              <span class="sep">•</span>
+              <span>Présentiel</span>
+            </div>
+            <div class="formation-lieu">
+              <i class="bi bi-geo-alt-fill"></i> Abidjan
+            </div>
+            <a href="#" class="formation-lien">VOIR DÉTAILS</a>
+          </div>
+        </div>
+
+        <!-- Formation 6 -->
+        <div class="formation-carte">
+          <div class="formation-image">
+            <img src="{% static 'images/formations-page/formation-6.jpg' %}" alt="Journalisme TV" />
+          </div>
+          <div class="formation-body">
+            <h3 class="formation-titre">Journalisme TV & Web</h3>
+            <div class="formation-meta">
+              <span>3 mois</span>
+              <span class="sep">•</span>
+              <span>Présentiel</span>
+            </div>
+            <div class="formation-lieu">
+              <i class="bi bi-geo-alt-fill"></i> Abidjan
+            </div>
+            <a href="#" class="formation-lien">VOIR DÉTAILS</a>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="slider-arrow right">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     CONFIANCE + PRÊT + PARTENAIRES
+     ========================================== -->
+<section class="section-triple">
+  <div class="container">
+    <div class="triple-grid">
+
+      <!-- Ils nous font confiance -->
+      <div class="triple-bloc">
+        <h3 class="triple-bloc-titre">ILS NOUS FONT CONFIANCE</h3>
+
+        <div class="confiance-quote">"</div>
+        <p class="confiance-texte">
+          EXPERTIA ACADEMY nous a permis de renforcer les compétences
+          de nos équipes et d'élever la qualité de nos productions.
+        </p>
+
+        <div class="confiance-auteur">
+          <div class="confiance-logo">
+            <i class="bi bi-globe-africa"></i>
+          </div>
+          <div class="confiance-info">
+            <div class="nom">— Direction Communication</div>
+            <div class="org">Banque Africaine de Développement</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prêt à développer vos compétences -->
+      <div class="triple-bloc pret-bloc">
+        <h3>PRÊT À DÉVELOPPER<br/>VOS COMPÉTENCES ?</h3>
+        <p>
+          Rejoignez des milliers d'apprenants et faites décoller
+          votre carrière avec EXPERTIA ACADEMY.
+        </p>
+        <a href="{% url 'contact:contact' %}" class="btn-inscrire">
+          S'INSCRIRE MAINTENANT
+        </a>
+      </div>
+
+      <!-- Nos partenaires académiques -->
+      <div class="triple-bloc partenaires-aca-bloc">
+        <h3 class="triple-bloc-titre">NOS PARTENAIRES ACADÉMIQUES</h3>
+
+        <div class="partenaires-aca-grille">
+          <div class="partenaire-aca-logo">
+            <img src="{% static 'images/partenaires-academiques/unesco.png' %}" alt="UNESCO" />
+          </div>
+          <div class="partenaire-aca-logo">
+            <img src="{% static 'images/partenaires-academiques/auf.png' %}" alt="AUF" />
+          </div>
+          <div class="partenaire-aca-logo">
+            <img src="{% static 'images/partenaires-academiques/union-africaine.png' %}" alt="Union Africaine" />
+          </div>
+          <div class="partenaire-aca-logo">
+            <img src="{% static 'images/partenaires-academiques/pnud.png' %}" alt="PNUD" />
+          </div>
+          <div class="partenaire-aca-logo">
+            <img src="{% static 'images/partenaires-academiques/inphb.png' %}" alt="INPHB" />
+          </div>
+          <div class="partenaire-aca-logo">
+            <img src="{% static 'images/partenaires-academiques/esatic.png' %}" alt="ESATIC" />
+          </div>
+          <div class="partenaire-aca-logo">
+            <img src="{% static 'images/partenaires-academiques/google.png' %}" alt="Google" />
+          </div>
+          <div class="partenaire-aca-logo">
+            <img src="{% static 'images/partenaires-academiques/microsoft.png' %}" alt="Microsoft" />
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     BANDE CTA - UNE QUESTION ?
+     ========================================== -->
+<section class="section-cta-question">
+  <div class="container">
+    <div class="cta-question-wrapper">
+
+      <div class="cta-question-icon">
+        <i class="bi bi-mortarboard-fill"></i>
+      </div>
+
+      <div class="cta-question-texte">
+        <h4>UNE QUESTION SUR NOS FORMATIONS ?</h4>
+        <p>Notre équipe est à votre écoute pour vous guider et vous conseiller.</p>
+      </div>
+
+      <a href="{% url 'contact:contact' %}" class="btn-cta-question btn-cta-outline">
+        NOUS CONTACTER
+        <span class="btn-cta-question-icon"><i class="bi bi-telephone-fill"></i></span>
+      </a>
+
+      <a href="{% url 'contact:contact' %}?objet=formation" class="btn-cta-question btn-cta-rouge-plein">
+        DEMANDER UNE FORMATION
+        <span class="btn-cta-question-icon"><i class="bi bi-arrow-right"></i></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

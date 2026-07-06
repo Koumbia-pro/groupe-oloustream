@@ -1,0 +1,224 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}{{ article.titre }} — Groupe OLOUSTREAM{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/actualites.css' %}">
+{% endblock %}
+
+{% block contenu %}
+
+<!-- Bannière -->
+<section class="banniere-page">
+  <div class="container">
+    {% if article.categorie %}
+    <span class="badge-section"
+          style="background:{{ article.categorie.couleur }}20;
+                 color:{{ article.categorie.couleur }};">
+      {{ article.categorie.nom }}
+    </span>
+    {% endif %}
+    <h1 class="animer-entree" style="max-width:800px;">
+      {{ article.titre }}
+    </h1>
+    <div class="d-flex align-items-center gap-4 mt-3 flex-wrap"
+         style="color:rgba(255,255,255,0.6);font-size:0.85rem;">
+      <span>
+        <i class="bi bi-calendar3" style="color:var(--couleur-bordeaux);"></i>
+        {{ article.date_publication|date:"d F Y" }}
+      </span>
+      <span>
+        <i class="bi bi-eye" style="color:var(--couleur-bordeaux);"></i>
+        {{ article.vues }} vues
+      </span>
+      {% if article.auteur %}
+      <span>
+        <i class="bi bi-person" style="color:var(--couleur-bordeaux);"></i>
+        {{ article.auteur.get_full_name|default:article.auteur.username }}
+      </span>
+      {% endif %}
+    </div>
+    <div class="fil-ariane mt-3">
+      <a href="{% url 'core:accueil' %}">
+        <i class="bi bi-house-fill"></i> Accueil
+      </a>
+      <span class="separateur-fil">›</span>
+      <a href="{% url 'actualites:liste' %}">Actualités</a>
+      <span class="separateur-fil">›</span>
+      <span>{{ article.titre|truncatewords:5 }}</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- Contenu article -->
+<section style="padding:var(--section-padding);
+                background:var(--couleur-blanc);">
+  <div class="container">
+    <div class="row g-5">
+
+      <!-- Contenu principal -->
+      <div class="col-lg-8 animer-gauche">
+
+        <!-- Image principale -->
+        {% if article.image_principale %}
+        <div class="article-image-hero">
+          <img src="{{ article.image_principale.url }}"
+               alt="{{ article.titre }}" />
+        </div>
+        {% endif %}
+
+        <!-- Résumé -->
+        <div class="article-resume-bloc mt-4">
+          <p>{{ article.resume }}</p>
+        </div>
+
+        <!-- Contenu complet -->
+        <div class="article-contenu mt-4">
+          {{ article.contenu|safe }}
+        </div>
+
+        <!-- Partage -->
+        <div class="article-partage mt-5">
+          <h5>Partager cet article</h5>
+          <div class="partage-liens">
+            <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri }}"
+               target="_blank" class="partage-btn facebook">
+              <i class="bi bi-facebook"></i> Facebook
+            </a>
+            <a href="https://twitter.com/intent/tweet?url={{ request.build_absolute_uri }}&text={{ article.titre }}"
+               target="_blank" class="partage-btn twitter">
+              <i class="bi bi-twitter-x"></i> Twitter
+            </a>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri }}"
+               target="_blank" class="partage-btn linkedin">
+              <i class="bi bi-linkedin"></i> LinkedIn
+            </a>
+            <a href="https://wa.me/?text={{ article.titre }} {{ request.build_absolute_uri }}"
+               target="_blank" class="partage-btn whatsapp">
+              <i class="bi bi-whatsapp"></i> WhatsApp
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar -->
+      <div class="col-lg-4 animer-droite">
+        <div class="blog-sidebar">
+
+          <!-- Articles récents -->
+          {% if articles_recents %}
+          <div class="sidebar-widget">
+            <h4 class="widget-titre">Articles récents</h4>
+            {% for recent in articles_recents %}
+            <a href="{{ recent.get_absolute_url }}"
+               class="widget-article-item">
+              {% if recent.image_principale %}
+              <img src="{{ recent.image_principale.url }}"
+                   alt="{{ recent.titre }}"
+                   class="widget-article-img" />
+              {% else %}
+              <div class="widget-article-img-placeholder">
+                <i class="bi bi-newspaper"></i>
+              </div>
+              {% endif %}
+              <div class="widget-article-info">
+                <span class="widget-article-titre">
+                  {{ recent.titre|truncatewords:8 }}
+                </span>
+                <span class="widget-article-date">
+                  {{ recent.date_publication|date:"d M Y" }}
+                </span>
+              </div>
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <!-- Catégories -->
+          {% if categories %}
+          <div class="sidebar-widget">
+            <h4 class="widget-titre">Catégories</h4>
+            <div class="widget-categories">
+              {% for cat in categories %}
+              <a href="{{ cat.get_absolute_url }}"
+                 class="widget-categorie-item">
+                <span class="widget-cat-dot"
+                      style="background:{{ cat.couleur }};"></span>
+                {{ cat.nom }}
+                <span class="widget-cat-count">
+                  {{ cat.articles.count }}
+                </span>
+              </a>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- CTA sidebar -->
+          <div class="sidebar-widget widget-cta">
+            <h4 style="color:white;font-size:1.1rem;margin-bottom:12px;">
+              Un projet en tête ?
+            </h4>
+            <p style="color:rgba(255,255,255,0.7);font-size:0.88rem;
+                      line-height:1.7;">
+              Contactez notre équipe pour en discuter.
+            </p>
+            <a href="{% url 'contact:contact' %}"
+               class="btn-oloustream w-100 justify-content-center mt-2"
+               style="background:white;color:var(--couleur-bordeaux);
+                      font-weight:700;">
+              <i class="bi bi-chat-dots-fill"></i>
+              Nous contacter
+            </a>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Articles similaires -->
+    {% if articles_similaires %}
+    <div class="mt-5 pt-5"
+         style="border-top:1px solid rgba(0,0,0,0.07);">
+      <h3 class="titre-section text-center">
+        Articles <span>similaires</span>
+      </h3>
+      <div class="separateur"></div>
+      <div class="row g-4 mt-3">
+        {% for sim in articles_similaires %}
+        <div class="col-lg-4 col-md-6 animer-entree">
+          <a href="{{ sim.get_absolute_url }}"
+             class="carte-article">
+            <div class="carte-article-image">
+              {% if sim.image_principale %}
+              <img src="{{ sim.image_principale.url }}"
+                   alt="{{ sim.titre }}" loading="lazy" />
+              {% endif %}
+            </div>
+            <div class="carte-article-corps">
+              <div class="carte-article-meta">
+                <span>
+                  <i class="bi bi-calendar3"></i>
+                  {{ sim.date_publication|date:"d M Y" }}
+                </span>
+              </div>
+              <h3 class="carte-article-titre">{{ sim.titre }}</h3>
+              <div class="carte-article-lien">
+                Lire <i class="bi bi-arrow-right"></i>
+              </div>
+            </div>
+          </a>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+{% endblock %}

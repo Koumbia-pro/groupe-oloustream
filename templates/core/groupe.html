@@ -1,0 +1,480 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}Le Groupe — OLOUSTREAM{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/groupe.css' %}" />
+{% endblock %}
+
+{% block contenu %}
+
+<!-- ==========================================
+     BANNIÈRE HERO
+     ========================================== -->
+<section class="banniere-groupe">
+
+  <div class="banniere-groupe-bg">
+    <img src="{% static 'images/groupe/banniere.jpg' %}"
+         alt="Groupe OLOUSTREAM" />
+  </div>
+  <div class="banniere-groupe-overlay"></div>
+
+  <div class="container">
+
+    <!-- Fil d'Ariane -->
+    <div class="fil-ariane">
+      <a href="{% url 'core:accueil' %}">Accueil</a>
+      <span class="sep">›</span>
+      <span class="actuel">Le Groupe</span>
+    </div>
+
+    <div class="banniere-groupe-content">
+
+      <h1 class="banniere-titre-petit">LE GROUPE</h1>
+      <div class="banniere-titre-grand">OLOUSTREAM</div>
+
+      <div class="banniere-slogan">
+        Créer. Produire. Connecter. Sécuriser. Transmettre.
+      </div>
+
+      <p class="banniere-description">
+        Un écosystème africain de solutions audiovisuelles, digitales, sécuritaires,
+        médiatiques et de formation au service des organisations ambitieuses.
+      </p>
+
+      <div class="banniere-boutons">
+        <a href="{% url 'poles:liste' %}" class="btn-banniere btn-banniere-rouge">
+          <span class="btn-icon"><i class="bi bi-compass"></i></span>
+          DÉCOUVRIR NOS PÔLES
+        </a>
+        <a href="{% url 'contact:contact' %}" class="btn-banniere btn-banniere-outline">
+          <span class="btn-icon"><i class="bi bi-headset"></i></span>
+          NOUS CONTACTER
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     QUI SOMMES-NOUS ?
+     ========================================== -->
+<section class="section-qui">
+  <div class="container">
+    <div class="qui-content">
+
+      <!-- Image avec bouton play -->
+      <div class="qui-image">
+        <img src="{% static 'images/groupe/qui-sommes-nous.jpg' %}"
+             alt="Groupe OLOUSTREAM Studio" />
+        <div class="qui-image-play">
+          <i class="bi bi-play-fill"></i>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="qui-info">
+        <h2>QUI SOMMES-NOUS ?</h2>
+
+        <p>
+          Le Groupe OLOUSTREAM est un groupe panafricain spécialisé dans la production
+          audiovisuelle, la diffusion numérique, la communication digitale, la sécurité intelligente,
+          la formation professionnelle et les médias à impact.
+        </p>
+
+        <p>
+          À travers ses pôles d'expertise complémentaires, le Groupe accompagne les
+          institutions, entreprises, ONG, médias et talents dans la réalisation de leurs projets
+          et la diffusion de leurs messages à forte valeur ajoutée.
+        </p>
+
+        <!-- 4 Points -->
+        <div class="qui-points">
+
+          <div class="qui-point">
+            <div class="qui-point-icon">
+              <i class="bi bi-bullseye"></i>
+            </div>
+            <div class="qui-point-text">
+              <div class="label">IMPACT</div>
+              <div class="value">Au cœur de chaque projet</div>
+            </div>
+          </div>
+
+          <div class="qui-point">
+            <div class="qui-point-icon">
+              <i class="bi bi-lightbulb-fill"></i>
+            </div>
+            <div class="qui-point-text">
+              <div class="label">INNOVATION</div>
+              <div class="value">Des solutions modernes et adaptées</div>
+            </div>
+          </div>
+
+          <div class="qui-point">
+            <div class="qui-point-icon">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="qui-point-text">
+              <div class="label">ENGAGEMENT</div>
+              <div class="value">Une relation de confiance durable</div>
+            </div>
+          </div>
+
+          <div class="qui-point">
+            <div class="qui-point-icon">
+              <i class="bi bi-globe"></i>
+            </div>
+            <div class="qui-point-text">
+              <div class="label">OUVERTURE</div>
+              <div class="value">Une vision africaine et régionale</div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     HISTOIRE - VALEURS - AMBITION
+     ========================================== -->
+<section class="section-hva">
+  <div class="container">
+    <div class="hva-grid">
+
+      <!-- NOTRE HISTOIRE -->
+      <div class="hva-bloc">
+        <h3>NOTRE HISTOIRE</h3>
+        <p>
+          Né de la passion pour l'audiovisuel et la technologie,
+          le Groupe OLOUSTREAM s'est construit sur une vision claire :
+          offrir des solutions complètes, innovantes et accessibles
+          pour répondre aux défis de communication et de sécurité en Afrique.
+        </p>
+        <p>
+          Depuis notre création, nous n'avons cessé d'évoluer,
+          de nous diversifier et d'investir dans les talents,
+          les équipements et les partenariats stratégiques.
+        </p>
+        <a href="{% url 'realisations:liste' %}" class="hva-btn">
+          EN SAVOIR PLUS
+        </a>
+      </div>
+
+      <!-- NOS VALEURS -->
+      <div class="hva-bloc">
+        <h3>NOS VALEURS</h3>
+
+        <div class="valeurs-list">
+
+          <div class="valeur-item">
+            <div class="valeur-icon">
+              <i class="bi bi-star-fill"></i>
+            </div>
+            <div class="valeur-content">
+              <div class="titre">Excellence</div>
+              <div class="desc">
+                Nous visons l'excellence dans tout ce que nous faisons.
+              </div>
+            </div>
+          </div>
+
+          <div class="valeur-item">
+            <div class="valeur-icon">
+              <i class="bi bi-shield-fill-check"></i>
+            </div>
+            <div class="valeur-content">
+              <div class="titre">Intégrité</div>
+              <div class="desc">
+                Nous agissons avec transparence et éthique.
+              </div>
+            </div>
+          </div>
+
+          <div class="valeur-item">
+            <div class="valeur-icon">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="valeur-content">
+              <div class="titre">Collaboration</div>
+              <div class="desc">
+                Nous croyons à la force du travail d'équipe et des partenariats.
+              </div>
+            </div>
+          </div>
+
+          <div class="valeur-item">
+            <div class="valeur-icon">
+              <i class="bi bi-heart-fill"></i>
+            </div>
+            <div class="valeur-content">
+              <div class="titre">Impact social</div>
+              <div class="desc">
+                Nous contribuons au développement des individus et des communautés.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- NOTRE AMBITION -->
+      <div class="hva-bloc ambition-bloc">
+        <h3>NOTRE AMBITION</h3>
+        <p>
+          Devenir le groupe de référence en Afrique francophone
+          dans nos domaines d'expertise et rayonner à l'international.
+        </p>
+        <p>
+          Nous ambitionnons de bâtir un écosystème durable
+          qui connecte les organisations, les talents et les
+          technologies pour créer un impact positif et mesurable.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     NOTRE IMPACT EN CHIFFRES
+     ========================================== -->
+<section class="section-impact">
+  <div class="container">
+
+    <div class="impact-header">
+      <h2>NOTRE IMPACT EN CHIFFRES</h2>
+    </div>
+
+    <div class="impact-grid">
+
+      <div class="impact-item">
+        <div class="impact-icon"><i class="bi bi-clipboard-check-fill"></i></div>
+        <div class="impact-info">
+          <div class="nombre">1 250+</div>
+          <div class="label">Projets réalisés</div>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon"><i class="bi bi-globe"></i></div>
+        <div class="impact-info">
+          <div class="nombre">12+</div>
+          <div class="label">Pays couverts</div>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon"><i class="bi bi-people-fill"></i></div>
+        <div class="impact-info">
+          <div class="nombre">3.5M+</div>
+          <div class="label">Personnes touchées<br/>en live streaming</div>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon"><i class="bi bi-handshake"></i></div>
+        <div class="impact-info">
+          <div class="nombre">200+</div>
+          <div class="label">Partenariats<br/>institutionnels</div>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon"><i class="bi bi-award-fill"></i></div>
+        <div class="impact-info">
+          <div class="nombre">10+</div>
+          <div class="label">Années d'expérience</div>
+        </div>
+      </div>
+
+      <div class="impact-item">
+        <div class="impact-icon"><i class="bi bi-mortarboard-fill"></i></div>
+        <div class="impact-info">
+          <div class="nombre">4 000+</div>
+          <div class="label">Jeunes formés<br/>ou insérés</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     NOTRE GOUVERNANCE
+     ========================================== -->
+<section class="section-gouvernance">
+  <div class="container">
+
+    <div class="gouvernance-header">
+      <h2>NOTRE GOUVERNANCE</h2>
+    </div>
+
+    <div class="gouvernance-grid">
+
+      <!-- Membre 1 -->
+      <div class="membre-card">
+        <div class="membre-photo">
+          <img src="{% static 'images/equipe/membre-1.png' %}" alt="Olivier Kouassi" />
+        </div>
+        <div class="membre-info">
+          <div class="membre-nom">OLIVIER KOUASSI</div>
+          <div class="membre-poste">Président Directeur Général</div>
+        </div>
+      </div>
+
+      <!-- Membre 2 -->
+      <div class="membre-card">
+        <div class="membre-photo">
+          <img src="{% static 'images/equipe/membre-2.png' %}" alt="Yannick N'Guessan" />
+        </div>
+        <div class="membre-info">
+          <div class="membre-nom">MARIE K. KONAN</div>
+          <div class="membre-poste">Directeur Général Adjoint</div>
+        </div>
+      </div>
+
+      <!-- Membre 3 -->
+      <div class="membre-card">
+        <div class="membre-photo">
+          <img src="{% static 'images/equipe/membre-3.png' %}" alt="Marie K. Konan" />
+        </div>
+        <div class="membre-info">
+          <div class="membre-nom">YANNICK N'GUESSAN</div>
+          <div class="membre-poste">Directrice Administrative<br/>et Financière</div>
+        </div>
+      </div>
+
+      <!-- Membre 4 -->
+      <div class="membre-card">
+        <div class="membre-photo">
+          <img src="{% static 'images/equipe/membre-4.png' %}" alt="Eric Diby" />
+        </div>
+        <div class="membre-info">
+          <div class="membre-nom">ERIC DIBY</div>
+          <div class="membre-poste">Directeur des Opérations</div>
+        </div>
+      </div>
+
+      <!-- Membre 5 -->
+      <div class="membre-card">
+        <div class="membre-photo">
+          <img src="{% static 'images/equipe/membre-5.jpg' %}" alt="Nadia Traoré" />
+        </div>
+        <div class="membre-info">
+          <div class="membre-nom">NADIA TRAORÉ</div>
+          <div class="membre-poste">Directrice Marketing<br/>et Communication</div>
+        </div>
+      </div>
+
+      <!-- Rejoindre l'équipe -->
+      <div class="membre-card rejoindre">
+        <div class="rejoindre-icon">
+          <i class="bi bi-people-fill"></i>
+        </div>
+        <div class="rejoindre-titre">
+          UNE ÉQUIPE PASSIONNÉE<br/>AU SERVICE DE VOTRE SUCCÈS
+        </div>
+        <div class="rejoindre-desc">
+          Des experts engagés et complémentaires
+          qui mettent leur savoir-faire au service
+          de vos projets.
+        </div>
+        <a href="{% url 'contact:contact' %}" class="rejoindre-btn">
+          REJOINDRE L'ÉQUIPE
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     PARTENAIRES & DISTINCTIONS
+     ========================================== -->
+<section class="section-partenaires-distinctions">
+  <div class="container">
+
+    <div class="pd-grid">
+
+      <!-- NOS PARTENAIRES -->
+      <div class="pd-section">
+        <h3>NOS PARTENAIRES</h3>
+        <div class="partenaires-list">
+          <div class="partenaire-logo-groupe">
+            <img src="{% static 'images/partenaires-groupe/1.jpg' %}" alt="UNESCO" />
+          </div>
+          <div class="partenaire-logo-groupe">
+            <img src="{% static 'images/partenaires-groupe/2.png' %}" alt="Union Africaine" />
+          </div>
+          <div class="partenaire-logo-groupe">
+            <img src="{% static 'images/partenaires-groupe/3.png' %}" alt="ONU Femmes" />
+          </div>
+          <div class="partenaire-logo-groupe">
+            <img src="{% static 'images/partenaires-groupe/4.jpeg' %}" alt="PNUD" />
+          </div>
+          <div class="partenaire-logo-groupe">
+            <img src="{% static 'images/partenaires-groupe/5.jpg' %}" alt="BAD" />
+          </div>
+          <div class="partenaire-logo-groupe">
+            <img src="{% static 'images/partenaires-groupe/6.png' %}" alt="Google" />
+          </div>
+          <div class="partenaire-logo-groupe">
+            <img src="{% static 'images/partenaires-groupe/7.jpeg' %}" alt="Airtel" />
+          </div>
+        </div>
+      </div>
+
+      <!-- NOS DISTINCTIONS -->
+      <div class="pd-section">
+        <h3>NOS DISTINCTIONS</h3>
+        <div class="distinctions-list">
+
+          <div class="distinction-item">
+            <div class="distinction-icon">
+              <img src="{% static 'images/distinctions/distinction-1.png' %}" alt="Prix" />
+            </div>
+            <div class="distinction-titre">
+              Prix de l'Innovation Numérique
+            </div>
+            <div class="distinction-annee">2022</div>
+          </div>
+
+          <div class="distinction-item">
+            <div class="distinction-icon">
+              <img src="{% static 'images/distinctions/distinction-2.png' %}" alt="Prix" />
+            </div>
+            <div class="distinction-titre">
+              Meilleur Groupe Média<br/>et Audiovisuel
+            </div>
+            <div class="distinction-annee">2023</div>
+          </div>
+
+          <div class="distinction-item">
+            <div class="distinction-icon">
+              <img src="{% static 'images/distinctions/distinction-3.png' %}" alt="Prix" />
+            </div>
+            <div class="distinction-titre">
+              Excellence en Formation<br/>Professionnelle
+            </div>
+            <div class="distinction-annee">2024</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

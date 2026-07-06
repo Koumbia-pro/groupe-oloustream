@@ -1,0 +1,222 @@
+{% load static %}
+{% load tz %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{% block titre %}Groupe OLOUSTREAM{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Portail des solutions audiovisuelles, digitales, médiatiques et intelligentes du Groupe OLOUSTREAM.{% endblock %}" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+  <!-- CSS des sections (chargé globalement pour les cartes réutilisées) -->
+  <link rel="stylesheet" href="{% static 'css/poles.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/realisations.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/actualites.css' %}" />
+
+  {% block css_extra %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- ================ NAVBAR ================ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar-content">
+
+        <!-- LOGO IMAGE -->
+        <a href="{% url 'core:accueil' %}" class="logo">
+          <img src="{% static 'images/logos/logo.png' %}"
+               alt="Groupe OLOUSTREAM"
+               class="logo-image" />
+        </a>
+
+        <!-- MENU -->
+        <ul class="nav-menu" id="navMenu">
+          <li>
+            <a href="{% url 'core:accueil' %}"
+               class="{% if request.path == '/' %}active{% endif %}">
+              Accueil
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'core:groupe' %}">Le Groupe</a>
+          </li>
+          <li class="dropdown">
+            <a href="{% url 'poles:liste' %}" class="dropdown-toggle">
+              Nos Pôles
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="{% url 'poles:detail' slug='oloustream' %}">OLOUSTREAM</a></li>
+              <li><a href="{% url 'poles:detail' slug='la-gazelle' %}">LA GAZELLE</a></li>
+              <li><a href="{% url 'wadjo_tv' %}">Wadjo TV</a></li>
+              <li><a href="{% url 'poles:detail' slug='sentrio' %}">SENTRIO</a></li>
+              <li><a href="{% url 'poles:detail' slug='expertia-academy' %}">EXPERTIA ACADEMY</a></li>
+            </ul>
+          </li>
+          <li><a href="{% url 'realisations:liste' %}">Réalisations</a></li>
+          <li><a href="{% url 'actualites:liste' %}">Actualités</a></li>
+          <li><a href="{% url 'wadjo_tv' %}">Wadjo TV</a></li>
+          <li><a href="{% url 'formations:liste' %}">Formations</a></li>
+          <li><a href="{% url 'contact:contact' %}">Contact</a></li>
+          <li>
+            <a href="{% url 'contact:contact' %}?objet=devis"
+               class="btn-devis">
+              DEMANDER UN DEVIS
+            </a>
+          </li>
+        </ul>
+
+        <!-- TOGGLER MOBILE -->
+        <button class="nav-toggle" id="navToggle" aria-label="Menu">
+          <i class="bi bi-list"></i>
+        </button>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================ CONTENU ================ -->
+  {% block contenu %}{% endblock %}
+
+  <!-- ================ FOOTER ================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- COLONNE 1 : LOGO + COPYRIGHT -->
+        <div class="footer-brand">
+          <a href="{% url 'core:accueil' %}" class="logo">
+            <img src="{% static 'images/logos/logo.png' %}"
+                 alt="Groupe OLOUSTREAM"
+                 class="logo-image" />
+          </a>
+          <p class="footer-copyright">
+            &copy; {% now "Y" %} Groupe OLOUSTREAM.<br/>
+            Tous droits réservés.
+          </p>
+        </div>
+
+        <!-- COLONNE 2 : NAVIGATION -->
+        <div>
+          <h5>Navigation</h5>
+          <ul>
+            <li><a href="{% url 'core:accueil' %}">Accueil</a></li>
+            <li><a href="{% url 'core:groupe' %}">Le Groupe</a></li>
+            <li><a href="{% url 'poles:liste' %}">Nos Pôles</a></li>
+            <li><a href="{% url 'realisations:liste' %}">Réalisations</a></li>
+          </ul>
+        </div>
+
+        <!-- COLONNE 3 : ACTUALITES -->
+        <div>
+          <h5>Contenus</h5>
+          <ul>
+            <li><a href="{% url 'actualites:liste' %}">Actualités</a></li>
+            <li><a href="{% url 'poles:detail' slug='wadjo-tv' %}">Wadjo TV</a></li>
+            <li><a href="{% url 'formations:liste' %}">Formations</a></li>
+            <li><a href="{% url 'contact:contact' %}">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- COLONNE 4 : NOS POLES -->
+        <div>
+          <h5>Nos Pôles</h5>
+          <ul>
+            <li><a href="{% url 'poles:detail' slug='oloustream' %}">OLOUSTREAM</a></li>
+            <li><a href="{% url 'poles:detail' slug='la-gazelle' %}">LA GAZELLE</a></li>
+            <li><a href="{% url 'poles:detail' slug='wadjo-tv' %}">WADJO TV</a></li>
+            <li><a href="{% url 'poles:detail' slug='sentrio' %}">SENTRIO</a></li>
+            <li><a href="{% url 'poles:detail' slug='expertia-academy' %}">EXPERTIA ACADEMY</a></li>
+          </ul>
+        </div>
+
+        <!-- COLONNE 5 : INFORMATIONS -->
+        <div>
+          <h5>Informations</h5>
+          <div class="footer-info-item">
+            <i class="bi bi-geo-alt-fill"></i>
+            <span>Ouagadou, Burkina-Faso</span>
+          </div>
+          <div class="footer-info-item">
+            <i class="bi bi-envelope-fill"></i>
+            <span>{{ SITE_EMAIL|default:"contact@groupeoloustream.com" }}</span>
+          </div>
+          <div class="footer-info-item">
+            <i class="bi bi-telephone-fill"></i>
+            <span>+226 25 65 53 95</span>
+          </div>
+          <div class="footer-info-item">
+            <i class="bi bi-clock-fill"></i>
+            <span>Lun - Ven : 08h00 - 18h00</span>
+          </div>
+          <div class="footer-socials">
+            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================ JAVASCRIPT ================ -->
+  <script>
+    // NAVBAR AU SCROLL
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 100) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // MENU MOBILE TOGGLE
+    const toggle = document.getElementById('navToggle');
+    const menu = document.getElementById('navMenu');
+    if (toggle) {
+      toggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        menu.classList.toggle('active');
+      });
+    }
+
+    // FERMER MENU AU CLIC EXTERIEUR
+    document.addEventListener('click', function(e) {
+      if (menu && !menu.contains(e.target) && !toggle.contains(e.target)) {
+        menu.classList.remove('active');
+      }
+    });
+
+    // DROPDOWN MOBILE
+    document.querySelectorAll('.dropdown-toggle').forEach(function(el) {
+      el.addEventListener('click', function(e) {
+        if (window.innerWidth <= 900) {
+          e.preventDefault();
+          const menu = this.nextElementSibling;
+          if (menu) {
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+          }
+        }
+      });
+    });
+  </script>
+
+  {% block js_extra %}{% endblock %}
+
+</body>
+</html>

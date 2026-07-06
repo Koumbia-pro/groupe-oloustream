@@ -1,0 +1,482 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}
+Groupe OLOUSTREAM — Portail des solutions audiovisuelles, digitales et intelligentes
+{% endblock %}
+
+{% block contenu %}
+
+<!-- ==========================================
+     HERO SECTION AVEC IMAGE DE FOND
+     ========================================== -->
+<section class="hero">
+
+  <!-- Image de fond -->
+  <div class="hero-bg">
+    <img src="{% static 'images/hero/hero-bg.png' %}"
+         alt="Groupe OLOUSTREAM" />
+  </div>
+  <div class="hero-overlay"></div>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="hero-subtitle">Le portail des solutions</div>
+
+      <h1 class="hero-title">
+        AUDIOVISUELLES, DIGITALES,
+        MÉDIATIQUES ET INTELLIGENTES
+        <span class="rouge">DU GROUPE OLOUSTREAM</span>
+      </h1>
+
+      <p class="hero-description">
+        Un écosystème africain de solutions audiovisuelles, digitales,
+        sécuritaires, médiatiques et de formation au service
+        des organisations ambitieuses.
+      </p>
+
+      <div class="hero-slogan">
+        Créer. Produire. Connecter. Sécuriser. Transmettre.
+      </div>
+
+      <div class="hero-buttons">
+        <a href="{% url 'poles:liste' %}" class="btn-hero primary">
+          <span class="btn-hero-icon"><i class="bi bi-compass"></i></span>
+          DÉCOUVRIR L'ÉCOSYSTÈME
+        </a>
+        <a href="{% url 'contact:contact' %}?objet=devis" class="btn-hero">
+          <span class="btn-hero-icon"><i class="bi bi-file-earmark-text"></i></span>
+          DEMANDER UN DEVIS
+        </a>
+        <a href="{% url 'poles:detail' slug='wadjo-tv' %}" class="btn-hero">
+          <span class="btn-hero-icon"><i class="bi bi-play-fill"></i></span>
+          VISITER WADJO TV
+        </a>
+        <a href="{% url 'contact:contact' %}" class="btn-hero">
+          <span class="btn-hero-icon"><i class="bi bi-headset"></i></span>
+          NOUS CONTACTER
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     NOS PÔLES D'EXPERTISE
+     ========================================== -->
+<section class="section-poles">
+  <div class="container">
+
+    <h2 class="section-title">
+      NOS <span class="rouge">PÔLES</span> D'EXPERTISE
+    </h2>
+    <div class="section-title-line"></div>
+
+    <div class="poles-grid">
+
+      <a href="{% url 'poles:detail' slug='oloustream' %}" class="pole-card">
+        <div>
+          <div class="pole-icon">
+            <i class="bi bi-play-fill"></i>
+          </div>
+          <div class="pole-name">OLOUSTREAM</div>
+          <div class="pole-desc">
+            Production Audiovisuelle &<br/>Diffusion Numérique
+          </div>
+        </div>
+        <span class="pole-btn">DÉCOUVRIR →</span>
+      </a>
+
+      <a href="{% url 'poles:detail' slug='la-gazelle' %}" class="pole-card">
+        <div>
+          <div class="pole-icon" style="background:#C9A84C;">
+            <i class="bi bi-lightning-charge-fill"></i>
+          </div>
+          <div class="pole-name">LA GAZELLE</div>
+          <div class="pole-desc">
+            Agence Web Marketing,<br/>
+            Communication Digitale & Éditions
+          </div>
+        </div>
+        <span class="pole-btn">DÉCOUVRIR →</span>
+      </a>
+
+      <a href="{% url 'poles:detail' slug='wadjo-tv' %}" class="pole-card">
+        <div>
+          <div class="pole-icon">
+            <i class="bi bi-tv-fill"></i>
+          </div>
+          <div class="pole-name">WADJO<span style="color:var(--rouge);">TV</span></div>
+          <div class="pole-desc">
+            Média Digital &<br/>WebTV à Impact
+          </div>
+        </div>
+        <span class="pole-btn">DÉCOUVRIR →</span>
+      </a>
+
+      <a href="{% url 'poles:detail' slug='sentrio' %}" class="pole-card">
+        <div>
+          <div class="pole-icon" style="background:#1B4332;">
+            <i class="bi bi-shield-fill-check"></i>
+          </div>
+          <div class="pole-name">SENTRIO</div>
+          <div class="pole-desc">
+            Solutions de Sécurité<br/>Intelligente
+          </div>
+        </div>
+        <span class="pole-btn">DÉCOUVRIR →</span>
+      </a>
+
+      <a href="{% url 'poles:detail' slug='expertia-academy' %}" class="pole-card">
+        <div>
+          <div class="pole-icon" style="background:#6C3082;">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <div class="pole-name">
+            EXPERTIA
+            <small style="display:block;font-size:0.7rem;margin-top:2px;">ACADEMY</small>
+          </div>
+          <div class="pole-desc">
+            Formation Professionnelle<br/>& Insertion
+          </div>
+        </div>
+        <span class="pole-btn">DÉCOUVRIR →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     LE GROUPE EN CHIFFRES
+     ========================================== -->
+<section class="section-chiffres">
+  <div class="container">
+
+    <h2 class="section-title">
+      LE GROUPE <span class="rouge">OLOUSTREAM</span> EN CHIFFRES
+    </h2>
+    <div class="section-title-line"></div>
+
+    <div class="chiffres-grid">
+
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i class="bi bi-clipboard-check-fill"></i></div>
+        <div class="chiffre-nombre">1 250+</div>
+        <div class="chiffre-label">PROJETS RÉALISÉS</div>
+      </div>
+
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i class="bi bi-geo-alt-fill"></i></div>
+        <div class="chiffre-nombre">8</div>
+        <div class="chiffre-label">PAYS COUVERTS</div>
+      </div>
+
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i class="bi bi-broadcast"></i></div>
+        <div class="chiffre-nombre">5M+</div>
+        <div class="chiffre-label">
+          PERSONNES TOUCHÉES<br/>EN LIVE STREAMING
+        </div>
+      </div>
+
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i class="bi bi-people-fill"></i></div>
+        <div class="chiffre-nombre">200+</div>
+        <div class="chiffre-label">
+          PARTENARIATS<br/>INSTITUTIONNELS
+        </div>
+      </div>
+
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i class="bi bi-award-fill"></i></div>
+        <div class="chiffre-nombre">12+</div>
+        <div class="chiffre-label">ANNÉES D'EXPÉRIENCE</div>
+      </div>
+
+      <div class="chiffre-item">
+        <div class="chiffre-icon"><i class="bi bi-mortarboard-fill"></i></div>
+        <div class="chiffre-nombre">3 000+</div>
+        <div class="chiffre-label">
+          JEUNES FORMÉS<br/>OU INSÉRÉS
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     RÉALISATIONS & RÉFÉRENCES
+     ========================================== -->
+<section class="section-realisations">
+  <div class="container">
+
+    <h2 class="section-title">
+      RÉALISATIONS & <span class="rouge">RÉFÉRENCES</span>
+    </h2>
+    <div class="section-title-line"></div>
+
+    <!-- VOS PHOTOS DE RÉALISATIONS -->
+    <div class="realisations-grid">
+      <div class="real-item">
+        <img src="{% static 'images/realisations/real-1.jpg' %}" alt="Réalisation 1" />
+      </div>
+      <div class="real-item">
+        <img src="{% static 'images/realisations/real-2.jpg' %}" alt="Réalisation 2" />
+      </div>
+      <div class="real-item">
+        <img src="{% static 'images/realisations/real-3.jpg' %}" alt="Réalisation 3" />
+      </div>
+      <div class="real-item">
+        <img src="{% static 'images/realisations/real-4.jpg' %}" alt="Réalisation 4" />
+      </div>
+      <div class="real-item">
+        <img src="{% static 'images/realisations/real-5.jpg' %}" alt="Réalisation 5" />
+      </div>
+    </div>
+
+    <!-- VOS LOGOS PARTENAIRES -->
+    <div class="partenaires-bar">
+      <div class="partenaire">
+        <img src="{% static 'images/partenaires/1.jpg' %}" alt="UNDP" />
+      </div>
+      <div class="partenaire">
+        <img src="{% static 'images/partenaires/2.png' %}" alt="UNICEF" />
+      </div>
+      <div class="partenaire">
+        <img src="{% static 'images/partenaires/3.jpeg' %}" alt="Afriland First Bank" />
+      </div>
+      <div class="partenaire">
+        <img src="{% static 'images/partenaires/4.png' %}" alt="BOAD" />
+      </div>
+      <div class="partenaire">
+        <img src="{% static 'images/partenaires/5.jpeg' %}" alt="Coris Bank" />
+      </div>
+      <div class="partenaire">
+        <img src="{% static 'images/partenaires/6.jpg' %}" alt="GIZ" />
+      </div>
+      <div class="partenaire">
+        <img src="{% static 'images/partenaires/7.jpg' %}" alt="Institut" />
+      </div>
+    </div>
+
+    <div class="realisations-cta">
+      <a href="{% url 'realisations:liste' %}">
+        VOIR TOUTES NOS RÉALISATIONS →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ==========================================
+     WADJO TV - LE MÉDIA À IMPACT
+     ========================================== -->
+<section class="section-wadjo">
+  <div class="container">
+    <div class="wadjo-content">
+
+      <div class="wadjo-info">
+        <h2>
+          WADJO TV,<br/>
+          LE MÉDIA À <span class="rouge">IMPACT</span>
+        </h2>
+        <p>
+          Wadjo TV donne la parole à l'Afrique qui entreprend,
+          innove et transforme. Culture, société, économie,
+          éducation, environnement, leadership...
+          Des contenus utiles, inspirants et engagés.
+        </p>
+        <a href="{% url 'poles:detail' slug='wadjo-tv' %}" class="wadjo-btn">
+          DÉCOUVRIR WADJO TV
+        </a>
+      </div>
+
+      <div class="wadjo-videos-wrapper">
+
+        <div class="wadjo-video-header">
+          <h4>DERNIÈRES VIDÉOS</h4>
+          <a href="#">VOIR TOUTES LES VIDÉOS →</a>
+        </div>
+
+        <div class="wadjo-videos">
+
+          <div class="video-card">
+            <div class="video-thumb">
+              <img src="{% static 'images/videos/video-1.jpg' %}" alt="Vidéo 1" />
+              <div class="video-play"><i class="bi bi-play-fill"></i></div>
+              <span class="video-duration">12:46</span>
+            </div>
+            <div class="video-info">
+              <h5>L'entrepreneuriat des jeunes au cœur du développement</h5>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-thumb">
+              <img src="{% static 'images/videos/video-2.jpg' %}" alt="Vidéo 2" />
+              <div class="video-play"><i class="bi bi-play-fill"></i></div>
+              <span class="video-duration">15:30</span>
+            </div>
+            <div class="video-info">
+              <h5>Innovation technologique : Panorama africain</h5>
+            </div>
+          </div>
+
+          <div class="video-card">
+            <div class="video-thumb">
+              <img src="{% static 'images/videos/video-3.jpg' %}" alt="Vidéo 3" />
+              <div class="video-play"><i class="bi bi-play-fill"></i></div>
+              <span class="video-duration">10:30</span>
+            </div>
+            <div class="video-info">
+              <h5>Environnement : Agir aujourd'hui pour demain</h5>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     ACTUALITÉS DU GROUPE
+     ========================================== -->
+<section class="section-actualites">
+  <div class="container">
+
+    <div class="actualites-header">
+      <h2>ACTUALITÉS DU <span class="rouge">GROUPE</span></h2>
+      <a href="{% url 'actualites:liste' %}">
+        VOIR TOUTES LES ACTUALITÉS →
+      </a>
+    </div>
+
+    <div class="actualites-grid">
+
+      <div class="actu-card">
+        <div class="actu-image">
+          <img src="{% static 'images/actualites/1.jpeg' %}" alt="Actualité 1" />
+          <span class="actu-badge">ÉVÉNEMENT</span>
+        </div>
+        <div class="actu-body">
+          <div class="actu-date">15 MAI 2024</div>
+          <div class="actu-title">
+            OLOUSTREAM assure la production du Sommet International
+            sur l'Entrepreneuriat à Lomé
+          </div>
+        </div>
+      </div>
+
+      <div class="actu-card">
+        <div class="actu-image">
+          <img src="{% static 'images/actualites/2.webp' %}" alt="Actualité 2" />
+          <span class="actu-badge">PARTENARIAT</span>
+        </div>
+        <div class="actu-body">
+          <div class="actu-date">02 MAI 2024</div>
+          <div class="actu-title">
+            Nouveau partenariat entre le Groupe OLOUSTREAM
+            et la GIZ pour la formation des jeunes
+          </div>
+        </div>
+      </div>
+
+      <div class="actu-card">
+        <div class="actu-image">
+          <img src="{% static 'images/actualites/3.jpg' %}" alt="Actualité 3" />
+          <span class="actu-badge">FORMATION</span>
+        </div>
+        <div class="actu-body">
+          <div class="actu-date">28 AVR. 2024</div>
+          <div class="actu-title">
+            EXPERTIA ACADEMY lance une nouvelle session
+            de formation en audiovisuelle
+          </div>
+        </div>
+      </div>
+
+      <div class="actu-card">
+        <div class="actu-image">
+          <img src="{% static 'images/actualites/4.jpg' %}" alt="Actualité 4" />
+          <span class="actu-badge">MÉDIA</span>
+        </div>
+        <div class="actu-body">
+          <div class="actu-date">20 AVR. 2024</div>
+          <div class="actu-title">
+            WADJO TV : une nouvelle émission dédiée
+            aux solutions africaines innovantes
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     BANDE CTA ROUGE
+     ========================================== -->
+<section class="section-cta-band">
+  <div class="container">
+    <div class="cta-band-content">
+
+      <div class="cta-left">
+        <h3>UN PROJET ?<br/>PARLEZ-EN !</h3>
+        <p>
+          Notre équipe est à votre écoute pour vous accompagner
+          dans la réussite de vos projets.
+        </p>
+      </div>
+
+      <div class="cta-item">
+        <div class="cta-item-icon">
+          <i class="bi bi-telephone-fill"></i>
+        </div>
+        <div class="cta-item-text">
+          <div class="label">APPELEZ-NOUS</div>
+          <div class="value">+226 25 65 53 95 </div>
+        </div>
+      </div>
+
+      <div class="cta-item">
+        <div class="cta-item-icon">
+          <i class="bi bi-envelope-fill"></i>
+        </div>
+        <div class="cta-item-text">
+          <div class="label">ÉCRIVEZ-NOUS</div>
+          <div class="value">contact@groupeoloustream.com</div>
+        </div>
+      </div>
+
+      <div class="cta-item">
+        <div class="cta-item-icon">
+          <i class="bi bi-geo-alt-fill"></i>
+        </div>
+        <div class="cta-item-text">
+          <div class="label">RENCONTRONS-NOUS</div>
+          <div class="value">Ouagadougou, Burkina-Faso</div>
+        </div>
+      </div>
+
+      <a href="{% url 'contact:contact' %}" class="btn-envoyer">
+        ENVOYER UN MESSAGE
+      </a>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

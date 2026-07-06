@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}Nos Pôles — Groupe OLOUSTREAM{% endblock %}
+
+{% block contenu %}
+
+<section class="banniere-page">
+  <div class="container">
+    <span class="badge-section">Notre écosystème</span>
+    <h1>Nos <span>Pôles</span> d'Excellence</h1>
+    <p style="color:rgba(255,255,255,0.65);max-width:600px;
+              margin:15px 0 25px;line-height:1.8;">
+      Cinq entités complémentaires au service de vos projets.
+      Cliquez sur un pôle pour découvrir ses services en détail.
+    </p>
+    <div class="fil-ariane">
+      <a href="{% url 'core:accueil' %}">
+        <i class="bi bi-house-fill"></i> Accueil
+      </a>
+      <span class="separateur-fil">›</span>
+      <span>Nos Pôles</span>
+    </div>
+  </div>
+</section>
+
+<section style="padding:var(--section-padding);
+                background:var(--couleur-greige);">
+  <div class="container">
+
+    <div class="row g-4">
+      {% for pole in poles %}
+      <div class="col-lg-6 animer-entree delai-{{ forloop.counter }}">
+        <div class="pole-liste-carte">
+
+          <!-- En-tête pôle -->
+          <div class="pole-liste-header"
+               style="background:linear-gradient(135deg,
+               {{ pole.couleur_principale }},
+               {{ pole.couleur_secondaire }});">
+            <div class="pole-liste-icone">
+              <i class="bi {{ pole.icone }}"></i>
+            </div>
+            <div class="pole-liste-identity">
+              <h2 class="pole-liste-nom">{{ pole.nom }}</h2>
+              <p class="pole-liste-sous-titre">{{ pole.sous_titre }}</p>
+            </div>
+          </div>
+
+          <!-- Corps -->
+          <div class="pole-liste-corps">
+            <p class="pole-liste-description">
+              {{ pole.description_courte }}
+            </p>
+
+            <!-- Services -->
+            {% if pole.services.all %}
+            <div class="pole-services-liste">
+              {% for service in pole.services.all|slice:":6" %}
+              <span class="service-tag">
+                {% if service.icone %}
+                <i class="bi {{ service.icone }}"></i>
+                {% endif %}
+                {{ service.nom }}
+              </span>
+              {% endfor %}
+              {% if pole.services.count > 6 %}
+              <span class="service-tag service-tag-plus">
+                +{{ pole.services.count|add:"-6" }} autres
+              </span>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            <!-- Signature -->
+            {% if pole.signature %}
+            <div class="pole-liste-signature">
+              <i class="bi bi-quote"></i>
+              {{ pole.signature }}
+            </div>
+            {% endif %}
+
+            <!-- Boutons -->
+            <div class="pole-liste-boutons">
+              <a href="{{ pole.get_absolute_url }}"
+                 class="btn-oloustream btn-principal">
+                <i class="bi bi-arrow-right-circle-fill"></i>
+                {{ pole.bouton1_texte }}
+              </a>
+              <a href="{% url 'contact:contact' %}?pole={{ pole.code }}"
+                 class="btn-oloustream btn-contour-bordeaux">
+                <i class="bi bi-send-fill"></i>
+                {{ pole.bouton2_texte }}
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      {% empty %}
+      <!-- Message si aucun pôle -->
+      <div class="col-12 text-center py-5">
+        <i class="bi bi-grid" style="font-size:4rem;
+                                      color:rgba(0,0,0,0.1);"></i>
+        <p style="color:var(--couleur-texte-clair);margin-top:15px;">
+          Les pôles seront disponibles prochainement.
+        </p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section-cta-final">
+  <div class="container text-center">
+    <h2 class="cta-final-titre">
+      Vous ne savez pas quel pôle<br/>correspond à votre besoin ?
+    </h2>
+    <p class="cta-final-sous-titre">
+      Contactez-nous directement, notre équipe vous orientera.
+    </p>
+    <a href="{% url 'contact:contact' %}"
+       class="btn-oloustream"
+       style="background:white;color:var(--couleur-bordeaux);
+              font-weight:700;padding:16px 40px;">
+      <i class="bi bi-chat-dots-fill"></i>
+      Nous contacter
+    </a>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,576 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block titre %}WADJO TV — Le média digital du Groupe OLOUSTREAM{% endblock %}
+
+{% block css_extra %}
+<link rel="stylesheet" href="{% static 'css/wadjo.css' %}" />
+{% endblock %}
+
+{% block contenu %}
+
+<!-- ==========================================
+     BANNIÈRE HERO WADJO TV
+     ========================================== -->
+<section class="banniere-wadjo">
+
+  <div class="banniere-wadjo-bg">
+    <img src="{% static 'images/wadjo/banniere.jpg' %}"
+         alt="Wadjo TV" />
+  </div>
+  <div class="banniere-wadjo-overlay"></div>
+
+  <div class="container">
+
+    <!-- Fil d'Ariane -->
+    <div class="fil-ariane">
+      <a href="{% url 'core:accueil' %}">Accueil</a>
+      <span class="sep">›</span>
+      <span class="actuel">Wadjo TV</span>
+    </div>
+
+    <div class="banniere-wadjo-content">
+
+      <h1 class="banniere-wadjo-titre">
+        WADJO <span class="tv">TV</span>
+      </h1>
+
+      <div class="banniere-wadjo-slogan">
+        Le média qui donne la parole à l'Afrique<br/>
+        et raconte ses succès.
+      </div>
+
+      <p class="banniere-wadjo-desc">
+        Wadjo TV est la chaîne de télévision digitale du Groupe OLOUSTREAM.
+        Un média à impact qui informe, éduque, inspire et valorise les talents,
+        les initiatives et les cultures africaines.
+      </p>
+
+      <div class="banniere-wadjo-boutons">
+        <a href="#" class="btn-wadjo btn-wadjo-rouge">
+          <span class="btn-wadjo-icon"><i class="bi bi-play-fill"></i></span>
+          REGARDER EN DIRECT
+        </a>
+        <a href="#" class="btn-wadjo btn-wadjo-outline">
+          DÉCOUVRIR WADJO TV
+          <span class="btn-wadjo-icon"><i class="bi bi-arrow-right"></i></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     BANDEAU LIVE
+     ========================================== -->
+<section class="section-live">
+  <div class="container">
+    <div class="live-bandeau">
+
+      <div class="live-badge">EN DIRECT</div>
+
+      <div class="live-titre">
+        <div class="principal">WADJO TV LIVE</div>
+        <div class="secondaire">Informez-vous. Éduquez-vous. Inspirez-vous.</div>
+      </div>
+
+      <div class="live-description">
+        Regardez Wadjo TV en direct 24h/24<br/>
+        où que vous soyez dans le monde.
+      </div>
+
+      <a href="#" class="btn-regarder">
+        REGARDER MAINTENANT
+        <span class="btn-regarder-icon"><i class="bi bi-play-fill"></i></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     NOS ÉMISSIONS PHARES
+     ========================================== -->
+<section class="section-emissions">
+  <div class="container">
+
+    <div class="emissions-header">
+      <h2 class="section-titre-inline">NOS ÉMISSIONS PHARES</h2>
+      <a href="#" class="voir-tout-lien">VOIR TOUTES LES ÉMISSIONS</a>
+    </div>
+
+    <div class="emissions-wrapper">
+
+      <button class="slider-arrow left">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+
+      <div class="emissions-grille">
+
+        <!-- Émission 1 -->
+        <div class="emission-carte">
+          <div class="emission-image"
+               style="background-image: url('{% static 'images/wadjo/emission-1.jpg' %}');">
+            <div class="emission-image-content">
+              <div class="emission-image-titre1">LE GRAND</div>
+              <div class="emission-image-titre2">DÉBAT</div>
+            </div>
+          </div>
+          <div class="emission-body">
+            <div class="emission-titre">Le Grand Débat</div>
+            <div class="emission-categorie">Actualité • Société</div>
+            <div class="emission-desc">
+              Débats et analyses sur les grandes questions de notre société.
+            </div>
+          </div>
+        </div>
+
+        <!-- Émission 2 -->
+        <div class="emission-carte">
+          <div class="emission-image"
+               style="background-image: url('{% static 'images/wadjo/emission-2.jpg' %}');">
+            <div class="emission-image-content">
+              <div class="emission-image-titre1">PARCOURS</div>
+              <div class="emission-image-titre2">D'EXCELLENCE</div>
+            </div>
+          </div>
+          <div class="emission-body">
+            <div class="emission-titre">Parcours d'Excellence</div>
+            <div class="emission-categorie">Entrepreneuriat • Leadership</div>
+            <div class="emission-desc">
+              Portraits inspirants d'hommes et de femmes qui transforment l'Afrique.
+            </div>
+          </div>
+        </div>
+
+        <!-- Émission 3 -->
+        <div class="emission-carte">
+          <div class="emission-image"
+               style="background-image: url('{% static 'images/wadjo/emission-3.jpg' %}');">
+            <div class="emission-image-content">
+              <div class="emission-image-titre1">L'INVITÉ</div>
+              <div class="emission-image-titre2">SPÉCIAL</div>
+            </div>
+          </div>
+          <div class="emission-body">
+            <div class="emission-titre">L'Invité Spécial</div>
+            <div class="emission-categorie">Interview • Actualité</div>
+            <div class="emission-desc">
+              Des interviews exclusives avec des personnalités influentes.
+            </div>
+          </div>
+        </div>
+
+        <!-- Émission 4 -->
+        <div class="emission-carte">
+          <div class="emission-image"
+               style="background-image: url('{% static 'images/wadjo/emission-4.jpg' %}');">
+            <div class="emission-image-content">
+              <div class="emission-image-titre1">ÉCONOMIE</div>
+              <div class="emission-image-titre2">EN ACTION</div>
+            </div>
+          </div>
+          <div class="emission-body">
+            <div class="emission-titre">Économie en Action</div>
+            <div class="emission-categorie">Économie • Business</div>
+            <div class="emission-desc">
+              Décryptage de l'actualité économique et des opportunités d'investissement.
+            </div>
+          </div>
+        </div>
+
+        <!-- Émission 5 -->
+        <div class="emission-carte">
+          <div class="emission-image"
+               style="background-image: url('{% static 'images/wadjo/emission-5.jpg' %}');">
+            <div class="emission-image-content">
+              <div class="emission-image-titre1">CULTURE</div>
+              <div class="emission-image-titre2">360°</div>
+            </div>
+          </div>
+          <div class="emission-body">
+            <div class="emission-titre">Culture 360°</div>
+            <div class="emission-categorie">Culture • Art • Société</div>
+            <div class="emission-desc">
+              Zoom sur la culture africaine sous toutes ses formes.
+            </div>
+          </div>
+        </div>
+
+        <!-- Émission 6 -->
+        <div class="emission-carte">
+          <div class="emission-image"
+               style="background-image: url('{% static 'images/wadjo/emission-6.jpg' %}');">
+            <div class="emission-image-content">
+              <div class="emission-image-titre1">JEUNESSE</div>
+              <div class="emission-image-titre2">EN VUE</div>
+            </div>
+          </div>
+          <div class="emission-body">
+            <div class="emission-titre">Jeunesse en Vue</div>
+            <div class="emission-categorie">Jeunesse • Éducation</div>
+            <div class="emission-desc">
+              Valorisation des talents et initiatives de la jeunesse africaine.
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <button class="slider-arrow right">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     DERNIÈRES VIDÉOS
+     ========================================== -->
+<section class="section-videos">
+  <div class="container">
+
+    <div class="emissions-header">
+      <h2 class="section-titre-inline">DERNIÈRES VIDÉOS</h2>
+      <a href="#" class="voir-tout-lien">VOIR TOUTES LES VIDÉOS</a>
+    </div>
+
+    <div class="videos-grille">
+
+      <!-- Vidéo 1 -->
+      <div class="video-item">
+        <div class="video-item-thumb">
+          <img src="{% static 'images/wadjo/video-1.jpg' %}" alt="Vidéo 1" />
+          <div class="video-item-play"><i class="bi bi-play-fill"></i></div>
+          <span class="video-item-duree">12:45</span>
+        </div>
+        <div class="video-item-titre">
+          Forum de l'Entrepreneuriat 2024 :<br/>
+          L'innovation au cœur du développement
+        </div>
+        <div class="video-item-cat">Actualité</div>
+        <div class="video-item-meta">12 Mai 2024 • 1.2K vues</div>
+      </div>
+
+      <!-- Vidéo 2 -->
+      <div class="video-item">
+        <div class="video-item-thumb">
+          <img src="{% static 'images/wadjo/video-2.jpg' %}" alt="Vidéo 2" />
+          <div class="video-item-play"><i class="bi bi-play-fill"></i></div>
+          <span class="video-item-duree">08:30</span>
+        </div>
+        <div class="video-item-titre">
+          Interview : L'entrepreneuriat féminin,<br/>
+          levier de croissance en Afrique
+        </div>
+        <div class="video-item-cat">Parcours d'Excellence</div>
+        <div class="video-item-meta">10 Mai 2024 • 935 vues</div>
+      </div>
+
+      <!-- Vidéo 3 -->
+      <div class="video-item">
+        <div class="video-item-thumb">
+          <img src="{% static 'images/wadjo/video-3.jpg' %}" alt="Vidéo 3" />
+          <div class="video-item-play"><i class="bi bi-play-fill"></i></div>
+          <span class="video-item-duree">10:12</span>
+        </div>
+        <div class="video-item-titre">
+          Grands Projets en Afrique :<br/>
+          Bâtir l'avenir ensemble
+        </div>
+        <div class="video-item-cat">Économie en Action</div>
+        <div class="video-item-meta">08 Mai 2024 • 1.6K vues</div>
+      </div>
+
+      <!-- Vidéo 4 -->
+      <div class="video-item">
+        <div class="video-item-thumb">
+          <img src="{% static 'images/wadjo/video-4.jpg' %}" alt="Vidéo 4" />
+          <div class="video-item-play"><i class="bi bi-play-fill"></i></div>
+          <span class="video-item-duree">07:15</span>
+        </div>
+        <div class="video-item-titre">
+          Patrimoine culturel :<br/>
+          Nos racines, notre richesse
+        </div>
+        <div class="video-item-cat">Culture 360°</div>
+        <div class="video-item-meta">06 Mai 2024 • 780 vues</div>
+      </div>
+
+      <!-- Vidéo 5 -->
+      <div class="video-item">
+        <div class="video-item-thumb">
+          <img src="{% static 'images/wadjo/video-5.jpg' %}" alt="Vidéo 5" />
+          <div class="video-item-play"><i class="bi bi-play-fill"></i></div>
+          <span class="video-item-duree">09:20</span>
+        </div>
+        <div class="video-item-titre">
+          Formation et compétences :<br/>
+          L'avenir de notre jeunesse
+        </div>
+        <div class="video-item-cat">Jeunesse en Vue</div>
+        <div class="video-item-meta">04 Mai 2024 • 1.1K vues</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     GRILLE PROGRAMMES + COMMENT REGARDER
+     ========================================== -->
+<section class="section-grille-comment">
+  <div class="container">
+    <div class="gc-grid">
+
+      <!-- Grille des programmes -->
+      <div class="gc-bloc">
+        <div class="gc-bloc-header">
+          <h3>GRILLE DES PROGRAMMES</h3>
+          <a href="#">
+            <i class="bi bi-calendar3"></i>
+            VOIR LA GRILLE COMPLÈTE
+            <i class="bi bi-chevron-right"></i>
+          </a>
+        </div>
+
+        <div class="programmes-list">
+
+          <div class="programme-ligne">
+            <div class="programme-heure">06:00</div>
+            <div class="programme-nom">Wadjo Matin</div>
+            <div class="programme-cat">Infos • Magazine</div>
+            <span class="programme-statut statut-en-cours">EN COURS</span>
+          </div>
+
+          <div class="programme-ligne">
+            <div class="programme-heure">08:00</div>
+            <div class="programme-nom">Économie en Action</div>
+            <div class="programme-cat">Économie</div>
+            <span class="programme-statut statut-suivre">À SUIVRE</span>
+          </div>
+
+          <div class="programme-ligne">
+            <div class="programme-heure">10:00</div>
+            <div class="programme-nom">Parcours d'Excellence</div>
+            <div class="programme-cat">Portrait</div>
+            <span></span>
+          </div>
+
+          <div class="programme-ligne">
+            <div class="programme-heure">12:00</div>
+            <div class="programme-nom">Le Journal de Wadjo TV</div>
+            <div class="programme-cat">Information</div>
+            <span></span>
+          </div>
+
+          <div class="programme-ligne">
+            <div class="programme-heure">13:00</div>
+            <div class="programme-nom">L'Invité Spécial</div>
+            <div class="programme-cat">Interview</div>
+            <span></span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Comment regarder Wadjo TV -->
+      <div class="gc-bloc">
+        <div class="gc-bloc-header">
+          <h3>COMMENT REGARDER WADJO TV</h3>
+        </div>
+
+        <div class="comment-grille">
+
+          <div class="comment-item">
+            <div class="comment-icon"><i class="bi bi-display"></i></div>
+            <div class="comment-titre">EN DIRECT</div>
+            <div class="comment-desc">Sur notre site web wadjo.tv</div>
+          </div>
+
+          <div class="comment-item">
+            <div class="comment-icon"><i class="bi bi-phone-fill"></i></div>
+            <div class="comment-titre">MOBILE</div>
+            <div class="comment-desc">Application mobile (iOS & Android)</div>
+          </div>
+
+          <div class="comment-item">
+            <div class="comment-icon"><i class="bi bi-tv-fill"></i></div>
+            <div class="comment-titre">SMART TV</div>
+            <div class="comment-desc">Sur vos Smart TV (Android TV, Samsung, LG)</div>
+          </div>
+
+          <div class="comment-item">
+            <div class="comment-icon">
+              <div style="display:flex;gap:3px;font-size:0.85rem;">
+                <i class="bi bi-youtube"></i>
+                <i class="bi bi-facebook"></i>
+              </div>
+            </div>
+            <div class="comment-titre">RÉSEAUX SOCIAUX</div>
+            <div class="comment-desc">Sur YouTube, Facebook et autres plateformes</div>
+          </div>
+
+        </div>
+
+        <a href="#" class="btn-regarder-direct">
+          REGARDER EN DIRECT MAINTENANT
+          <span class="btn-regarder-direct-icon"><i class="bi bi-play-fill"></i></span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     NOTRE IMPACT
+     ========================================== -->
+<section class="section-notre-impact">
+  <div class="container">
+
+    <div class="impact-header-simple">
+      <h2 class="section-titre-inline">NOTRE IMPACT</h2>
+    </div>
+
+    <div class="impact-wadjo-grille">
+
+      <div class="impact-wadjo-item">
+        <div class="impact-wadjo-icon"><i class="bi bi-people-fill"></i></div>
+        <div>
+          <div class="impact-wadjo-nombre">3.5M+</div>
+          <div class="impact-wadjo-label">Personnes touchées<br/>chaque mois</div>
+        </div>
+      </div>
+
+      <div class="impact-wadjo-item">
+        <div class="impact-wadjo-icon"><i class="bi bi-eye-fill"></i></div>
+        <div>
+          <div class="impact-wadjo-nombre">15M+</div>
+          <div class="impact-wadjo-label">Vues cumulées<br/>sur nos plateformes</div>
+        </div>
+      </div>
+
+      <div class="impact-wadjo-item">
+        <div class="impact-wadjo-icon"><i class="bi bi-globe"></i></div>
+        <div>
+          <div class="impact-wadjo-nombre">50+</div>
+          <div class="impact-wadjo-label">Pays où Wadjo TV<br/>est suivie</div>
+        </div>
+      </div>
+
+      <div class="impact-wadjo-item">
+        <div class="impact-wadjo-icon"><i class="bi bi-youtube"></i></div>
+        <div>
+          <div class="impact-wadjo-nombre">120K+</div>
+          <div class="impact-wadjo-label">Abonnés sur nos réseaux<br/>sociaux</div>
+        </div>
+      </div>
+
+      <div class="impact-wadjo-item">
+        <div class="impact-wadjo-icon"><i class="bi bi-broadcast"></i></div>
+        <div>
+          <div class="impact-wadjo-nombre">24/7</div>
+          <div class="impact-wadjo-label">Une chaîne disponible<br/>en continu</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     NOS PARTENAIRES MÉDIAS
+     ========================================== -->
+<section class="section-partenaires-medias">
+  <div class="container">
+
+    <div class="medias-header">
+      <h2 class="section-titre-inline">NOS PARTENAIRES MÉDIAS</h2>
+    </div>
+
+    <div class="medias-wrapper">
+
+      <div class="medias-grille">
+
+        <div class="media-logo">
+          <img src="{% static 'images/partenaires-medias/rti.png' %}" alt="RTI" />
+        </div>
+        <div class="media-logo">
+          <img src="{% static 'images/partenaires-medias/rfi.png' %}" alt="RFI" />
+        </div>
+        <div class="media-logo">
+          <img src="{% static 'images/partenaires-medias/tv5monde.png' %}" alt="TV5 Monde" />
+        </div>
+        <div class="media-logo">
+          <img src="{% static 'images/partenaires-medias/france24.png' %}" alt="France 24" />
+        </div>
+        <div class="media-logo">
+          <img src="{% static 'images/partenaires-medias/africa24.png' %}" alt="Africa 24" />
+        </div>
+        <div class="media-logo">
+          <img src="{% static 'images/partenaires-medias/bbc.png' %}" alt="BBC" />
+        </div>
+        <div class="media-logo">
+          <img src="{% static 'images/partenaires-medias/cgtn-africa.png' %}" alt="CGTN Africa" />
+        </div>
+        <div class="media-logo">
+          <img src="{% static 'images/partenaires-medias/trace.png' %}" alt="Trace" />
+        </div>
+        <div class="media-logo">
+          <img src="{% static 'images/partenaires-medias/dw.png' %}" alt="DW" />
+        </div>
+
+      </div>
+
+      <button class="slider-arrow right">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ==========================================
+     BANDE CTA - CONTENU À PARTAGER
+     ========================================== -->
+<section class="section-cta-contenu">
+  <div class="container">
+    <div class="cta-contenu-wrapper">
+
+      <div class="cta-contenu-icon">
+        <i class="bi bi-camera-video-fill"></i>
+      </div>
+
+      <div class="cta-contenu-texte">
+        <h4>VOUS AVEZ UN CONTENU À PARTAGER ?</h4>
+        <p>
+          Proposez-nous vos émissions, reportages ou documentaires.<br/>
+          Wadjo TV donne la parole aux talents et initiatives africaines.
+        </p>
+      </div>
+
+      <a href="{% url 'contact:contact' %}?objet=wadjo" class="btn-cta-contenu btn-cta-rouge">
+        PROPOSER UN CONTENU
+        <span class="btn-cta-icon"><i class="bi bi-arrow-right"></i></span>
+      </a>
+
+      <a href="{% url 'contact:contact' %}" class="btn-cta-contenu btn-cta-outline-blanc">
+        NOUS CONTACTER
+        <span class="btn-cta-icon"><i class="bi bi-telephone-fill"></i></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}
