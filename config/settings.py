@@ -136,6 +136,9 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 MEDIA_URL = '/media/'
 MEDIA_ROOT = config('MEDIA_ROOT', default=str(BASE_DIR / 'media'))
+# Hébergement sans configuration du serveur web (ex. o2switch / Passenger) :
+# SERVE_MEDIA=True fait servir les fichiers téléversés par Django lui-même.
+SERVE_MEDIA = config('SERVE_MEDIA', default=False, cast=bool)
 
 # Django 4.2+ : STORAGES remplace STATICFILES_STORAGE (ignoré depuis Django 5.1).
 STORAGES = {
@@ -189,7 +192,9 @@ EMAIL_BACKEND = config(
 )
 EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
 EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
-EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
+# Port 587 : EMAIL_USE_TLS=True — port 465 (o2switch) : EMAIL_USE_SSL=True et EMAIL_USE_TLS=False
+EMAIL_USE_SSL = config('EMAIL_USE_SSL', default=False, cast=bool)
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=not EMAIL_USE_SSL, cast=bool)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 EMAIL_TIMEOUT = 15

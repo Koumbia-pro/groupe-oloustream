@@ -1,8 +1,11 @@
+import re
+
 from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.contrib.sitemaps.views import sitemap
-from django.urls import include, path
+from django.urls import include, path, re_path
+from django.views.static import serve
 
 from core.sitemaps import SITEMAPS
 from core.views import robots_txt
@@ -24,6 +27,15 @@ urlpatterns = [
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+elif settings.SERVE_MEDIA:
+    # static() ne fait rien hors DEBUG : route explicite pour les hébergements
+    # où le serveur web ne peut pas servir /media/ (o2switch / Passenger).
+    urlpatterns += [
+        re_path(
+            r'^%s(?P<path>.*)$' % re.escape(settings.MEDIA_URL.lstrip('/')),
+            serve, {'document_root': settings.MEDIA_ROOT},
+        ),
+    ]
 
 # Personnalisation de l'administration
 admin.site.site_header = 'Groupe OLOUSTREAM — Administration'

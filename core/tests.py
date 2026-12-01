@@ -217,3 +217,24 @@ class FormulairesTests(TestCase):
             'telephone': '+226 70 00 00 00', 'consentement': 'on',
         })
         self.assertFalse(InscriptionFormation.objects.exists())
+
+
+class DeploiementTests(TestCase):
+    def test_partenaires_seulement_ne_modifie_rien_d_autre(self):
+        from io import StringIO
+        from django.core.management import call_command
+        from core.models import Partenaire
+        InformationGroupe.objects.create(pk=1, nom='Nom saisi en ligne', description_courte='x',
+                                         description_longue='x', adresse='A', telephone='1',
+                                         whatsapp='1', email='a@example.com')
+        with self.settings(MEDIA_ROOT=self._media()):
+            call_command('initialiser_site', '--partenaires-seulement', stdout=StringIO())
+        self.assertEqual(InformationGroupe.objects.get().nom, 'Nom saisi en ligne')
+        self.assertFalse(Pole.objects.exists())
+        self.assertEqual(Partenaire.objects.count(), 14)
+
+    def _media(self):
+        import tempfile
+        dossier = tempfile.mkdtemp()
+        self.addCleanup(__import__('shutil').rmtree, dossier, True)
+        return dossier

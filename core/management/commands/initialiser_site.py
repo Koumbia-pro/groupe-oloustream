@@ -22,8 +22,18 @@ class Command(BaseCommand):
             action='store_true',
             help="Ajoute aussi des témoignages d'EXEMPLE (fictifs) — à ne pas utiliser en production.",
         )
+        parser.add_argument(
+            '--partenaires-seulement',
+            action='store_true',
+            help='Importe uniquement les logos partenaires, sans modifier le reste '
+                 '(à utiliser sur un site en ligne déjà rempli).',
+        )
 
     def handle(self, *args, **options):
+        if options['partenaires_seulement']:
+            self.importer_partenaires()
+            return
+
         self.stdout.write(self.style.WARNING(
             '\n======================================'
         ))
