@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load site_tags %}
+
+{% block contenu %}
+<section class="hero hero--page hero--compact">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <nav aria-label="Fil d'Ariane"><ol class="breadcrumb"><li><a href="{% url 'core:accueil' %}">Accueil</a></li><li aria-current="page">Politique de confidentialité</li></ol></nav>
+      <p class="eyebrow">Vos données</p>
+      <h1>Politique de confidentialité</h1>
+      <p class="lead mb-0">Comment le {{ site.nom }} utilise et protège les informations transmises via ce site.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container container--narrow prose">
+    <h2>Responsable du traitement</h2>
+    <p>Les données collectées sur ce site sont traitées par le {{ site.nom }}{% if site.adresse %}, {{ site.adresse }}{% endif %}. Pour toute question : <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+
+    <h2>Données collectées</h2>
+    <p>Nous collectons uniquement les informations que vous saisissez volontairement dans nos formulaires :</p>
+    <ul>
+      <li><strong>Formulaire de contact</strong> : nom, prénom, e-mail, téléphone, organisation, objet et contenu du message ;</li>
+      <li><strong>Demande de devis</strong> : coordonnées, prestation souhaitée, description du projet, date, lieu et budget indicatif ;</li>
+      <li><strong>Inscription à une formation</strong> : coordonnées, organisation et message éventuel.</li>
+    </ul>
+    <p>Pour prévenir les abus et le spam, l'adresse IP de l'expéditeur d'un message de contact est également enregistrée.</p>
+
+    <h2>Finalités</h2>
+    <p>Ces données servent exclusivement à répondre à votre demande, à établir un devis, à gérer votre inscription et à assurer le suivi de notre relation. Elles ne sont ni vendues ni cédées à des tiers.</p>
+
+    <h2>Durée de conservation</h2>
+    <p>Les demandes sont conservées le temps nécessaire à leur traitement puis archivées pour une durée maximale de trois ans après le dernier contact, sauf obligation légale contraire.</p>
+
+    <h2>Contenus tiers</h2>
+    <p>Certaines pages intègrent des contenus hébergés par des services tiers (vidéos YouTube, Vimeo ou Facebook, carte Google Maps). Ces services peuvent déposer leurs propres cookies lorsque vous interagissez avec eux ; les vidéos YouTube sont chargées en mode « confidentialité renforcée ».</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous pouvez à tout moment demander l'accès, la rectification ou la suppression de vos données, ou vous opposer à leur traitement, en écrivant à <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+
+    <p class="muted mt-4">Dernière mise à jour : décembre 2026.</p>
+  </div>
+</section>
+{% endblock %}

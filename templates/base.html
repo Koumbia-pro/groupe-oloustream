@@ -1,222 +1,162 @@
-{% load static %}
-{% load tz %}
-<!DOCTYPE html>
+{% load static site_tags %}<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <script>document.documentElement.classList.add('js');</script>
 
-  <title>{% block titre %}Groupe OLOUSTREAM{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}Portail des solutions audiovisuelles, digitales, médiatiques et intelligentes du Groupe OLOUSTREAM.{% endblock %}" />
+  <title>{% block titre %}{% if titre_page %}{{ titre_page }} — {% endif %}{{ site.nom }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ site.meta_description|default:site.description_courte|default:'Écosystème africain de solutions audiovisuelles, digitales, médiatiques, sécuritaires et de formation.' }}{% endblock %}" />
+  <link rel="canonical" href="{{ request.build_absolute_uri }}" />
+  <meta name="theme-color" content="#0B0B0D" />
 
-  <!-- Google Fonts -->
+  <!-- Partage sur les réseaux sociaux -->
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}" />
+  <meta property="og:site_name" content="{{ site.nom }}" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="{% block og_title %}{% if titre_page %}{{ titre_page }} — {% endif %}{{ site.nom }}{% endblock %}" />
+  <meta property="og:description" content="{% block og_description %}{{ site.meta_description|default:site.description_courte }}{% endblock %}" />
+  <meta property="og:url" content="{{ request.build_absolute_uri }}" />
+  <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% illustration 'hero' 1600 %}{% endblock %}" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="{% static 'images/optim/icone-32.png' %}" />
+  <link rel="apple-touch-icon" href="{% static 'images/optim/icone-180.png' %}" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-
-  <!-- Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
-
-  <!-- CSS Principal -->
-  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
-
-  <!-- CSS des sections (chargé globalement pour les cartes réutilisées) -->
-  <link rel="stylesheet" href="{% static 'css/poles.css' %}" />
-  <link rel="stylesheet" href="{% static 'css/realisations.css' %}" />
-  <link rel="stylesheet" href="{% static 'css/actualites.css' %}" />
-
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" />
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
   {% block css_extra %}{% endblock %}
+  {% block head_extra %}{% endblock %}
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-  <!-- ================ NAVBAR ================ -->
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <div class="navbar-content">
+  {% with chemin=request.path %}
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="{% url 'core:accueil' %}" class="brand" aria-label="{{ site.nom }} — accueil">
+        <img src="{% static 'images/optim/logo-clair.webp' %}" alt="{{ site.nom }}" width="600" height="168" />
+      </a>
 
-        <!-- LOGO IMAGE -->
-        <a href="{% url 'core:accueil' %}" class="logo">
-          <img src="{% static 'images/logos/logo.png' %}"
-               alt="Groupe OLOUSTREAM"
-               class="logo-image" />
-        </a>
-
-        <!-- MENU -->
-        <ul class="nav-menu" id="navMenu">
-          <li>
-            <a href="{% url 'core:accueil' %}"
-               class="{% if request.path == '/' %}active{% endif %}">
-              Accueil
-            </a>
-          </li>
-          <li>
-            <a href="{% url 'core:groupe' %}">Le Groupe</a>
-          </li>
-          <li class="dropdown">
-            <a href="{% url 'poles:liste' %}" class="dropdown-toggle">
-              Nos Pôles
-            </a>
-            <ul class="dropdown-menu">
-              <li><a href="{% url 'poles:detail' slug='oloustream' %}">OLOUSTREAM</a></li>
-              <li><a href="{% url 'poles:detail' slug='la-gazelle' %}">LA GAZELLE</a></li>
-              <li><a href="{% url 'wadjo_tv' %}">Wadjo TV</a></li>
-              <li><a href="{% url 'poles:detail' slug='sentrio' %}">SENTRIO</a></li>
-              <li><a href="{% url 'poles:detail' slug='expertia-academy' %}">EXPERTIA ACADEMY</a></li>
+      <nav class="nav" id="navigation" aria-label="Navigation principale">
+        <ul class="nav__list">
+          <li><a href="{% url 'core:accueil' %}" class="nav__link{% if chemin == '/' %} is-active{% endif %}"{% if chemin == '/' %} aria-current="page"{% endif %}>Accueil</a></li>
+          <li><a href="{% url 'core:groupe' %}" class="nav__link{% if chemin == '/groupe/' %} is-active{% endif %}">Le Groupe</a></li>
+          <li class="nav__item--dropdown">
+            <button type="button" class="nav__link{% if chemin|slice:':7' == '/poles/' %} is-active{% endif %}" aria-expanded="false" aria-controls="menu-poles">
+              Nos pôles <i class="bi bi-chevron-down" aria-hidden="true"></i>
+            </button>
+            <ul class="dropdown" id="menu-poles">
+              {% for p in nav_poles %}
+              <li>
+                <a href="{{ p.get_absolute_url }}" style="--accent: {{ p.couleur_principale|couleur_sure }}">
+                  <span class="dropdown__icon"><i class="bi {{ p.icone|icone_sure }}" aria-hidden="true"></i></span>
+                  <span><span class="dropdown__title">{{ p.nom }}</span><span class="dropdown__desc">{{ p.sous_titre }}</span></span>
+                </a>
+              </li>
+              {% endfor %}
+              <li class="dropdown__all"><a href="{% url 'poles:liste' %}">Voir tous les pôles <i class="bi bi-arrow-right" aria-hidden="true"></i></a></li>
             </ul>
           </li>
-          <li><a href="{% url 'realisations:liste' %}">Réalisations</a></li>
-          <li><a href="{% url 'actualites:liste' %}">Actualités</a></li>
-          <li><a href="{% url 'wadjo_tv' %}">Wadjo TV</a></li>
-          <li><a href="{% url 'formations:liste' %}">Formations</a></li>
-          <li><a href="{% url 'contact:contact' %}">Contact</a></li>
-          <li>
-            <a href="{% url 'contact:contact' %}?objet=devis"
-               class="btn-devis">
-              DEMANDER UN DEVIS
-            </a>
-          </li>
+          <li><a href="{% url 'realisations:liste' %}" class="nav__link{% if chemin|slice:':14' == '/realisations/' %} is-active{% endif %}">Réalisations</a></li>
+          <li><a href="{% url 'wadjo_tv' %}" class="nav__link{% if chemin == '/wadjo-tv/' %} is-active{% endif %}">Wadjo TV</a></li>
+          <li><a href="{% url 'formations:liste' %}" class="nav__link{% if chemin|slice:':12' == '/formations/' %} is-active{% endif %}">Formations</a></li>
+          <li><a href="{% url 'actualites:liste' %}" class="nav__link{% if chemin|slice:':12' == '/actualites/' %} is-active{% endif %}">Actualités</a></li>
+          <li><a href="{% url 'contact:contact' %}" class="nav__link{% if chemin == '/contact/' %} is-active{% endif %}">Contact</a></li>
         </ul>
+        <div class="nav__cta">
+          <a href="{% url 'contact:devis' %}" class="btn btn--sm">Demander un devis</a>
+        </div>
+      </nav>
 
-        <!-- TOGGLER MOBILE -->
-        <button class="nav-toggle" id="navToggle" aria-label="Menu">
-          <i class="bi bi-list"></i>
-        </button>
-
-      </div>
+      <button type="button" class="nav-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Ouvrir le menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
     </div>
-  </nav>
+  </header>
+  {% endwith %}
 
-  <!-- ================ CONTENU ================ -->
-  {% block contenu %}{% endblock %}
+  {% include 'includes/messages.html' %}
 
-  <!-- ================ FOOTER ================ -->
-  <footer class="footer">
+  <main id="contenu" tabindex="-1">
+    {% block contenu %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-
-        <!-- COLONNE 1 : LOGO + COPYRIGHT -->
         <div class="footer-brand">
-          <a href="{% url 'core:accueil' %}" class="logo">
-            <img src="{% static 'images/logos/logo.png' %}"
-                 alt="Groupe OLOUSTREAM"
-                 class="logo-image" />
-          </a>
-          <p class="footer-copyright">
-            &copy; {% now "Y" %} Groupe OLOUSTREAM.<br/>
-            Tous droits réservés.
-          </p>
+          <img src="{% static 'images/optim/logo-clair.webp' %}" alt="{{ site.nom }}" width="600" height="168" loading="lazy" />
+          <p>{{ site.description_courte }}</p>
+          {% if site.reseaux_sociaux %}
+          <ul class="socials" aria-label="Réseaux sociaux">
+            {% for nom, icone, url in site.reseaux_sociaux %}
+            <li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ nom }}"><i class="bi {{ icone }}" aria-hidden="true"></i></a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
         </div>
 
-        <!-- COLONNE 2 : NAVIGATION -->
         <div>
-          <h5>Navigation</h5>
-          <ul>
-            <li><a href="{% url 'core:accueil' %}">Accueil</a></li>
-            <li><a href="{% url 'core:groupe' %}">Le Groupe</a></li>
-            <li><a href="{% url 'poles:liste' %}">Nos Pôles</a></li>
+          <h2>Le groupe</h2>
+          <ul class="footer-links">
+            <li><a href="{% url 'core:groupe' %}">Qui sommes-nous</a></li>
+            <li><a href="{% url 'poles:liste' %}">Nos pôles</a></li>
             <li><a href="{% url 'realisations:liste' %}">Réalisations</a></li>
-          </ul>
-        </div>
-
-        <!-- COLONNE 3 : ACTUALITES -->
-        <div>
-          <h5>Contenus</h5>
-          <ul>
             <li><a href="{% url 'actualites:liste' %}">Actualités</a></li>
-            <li><a href="{% url 'poles:detail' slug='wadjo-tv' %}">Wadjo TV</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>Nos pôles</h2>
+          <ul class="footer-links">
+            {% for p in nav_poles %}
+            <li><a href="{{ p.get_absolute_url }}">{{ p.nom }}</a></li>
+            {% empty %}
+            <li><a href="{% url 'poles:liste' %}">Découvrir nos pôles</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+
+        <div>
+          <h2>Services</h2>
+          <ul class="footer-links">
+            <li><a href="{% url 'wadjo_tv' %}">Wadjo TV</a></li>
             <li><a href="{% url 'formations:liste' %}">Formations</a></li>
-            <li><a href="{% url 'contact:contact' %}">Contact</a></li>
+            <li><a href="{% url 'contact:devis' %}">Demander un devis</a></li>
+            <li><a href="{% url 'contact:contact' %}">Nous contacter</a></li>
           </ul>
         </div>
 
-        <!-- COLONNE 4 : NOS POLES -->
-        <div>
-          <h5>Nos Pôles</h5>
-          <ul>
-            <li><a href="{% url 'poles:detail' slug='oloustream' %}">OLOUSTREAM</a></li>
-            <li><a href="{% url 'poles:detail' slug='la-gazelle' %}">LA GAZELLE</a></li>
-            <li><a href="{% url 'poles:detail' slug='wadjo-tv' %}">WADJO TV</a></li>
-            <li><a href="{% url 'poles:detail' slug='sentrio' %}">SENTRIO</a></li>
-            <li><a href="{% url 'poles:detail' slug='expertia-academy' %}">EXPERTIA ACADEMY</a></li>
+        <div class="footer-contact">
+          <h2>Contact</h2>
+          <ul class="footer-links">
+            {% if site.adresse %}<li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>{{ site.adresse }}</span></li>{% endif %}
+            {% if site.telephone %}<li><i class="bi bi-telephone-fill" aria-hidden="true"></i><a href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a></li>{% endif %}
+            {% if site.email %}<li><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+            {% for ligne in site.horaires_lignes %}<li><i class="bi bi-clock-fill" aria-hidden="true"></i><span>{{ ligne }}</span></li>{% endfor %}
           </ul>
         </div>
+      </div>
 
-        <!-- COLONNE 5 : INFORMATIONS -->
-        <div>
-          <h5>Informations</h5>
-          <div class="footer-info-item">
-            <i class="bi bi-geo-alt-fill"></i>
-            <span>Ouagadou, Burkina-Faso</span>
-          </div>
-          <div class="footer-info-item">
-            <i class="bi bi-envelope-fill"></i>
-            <span>{{ SITE_EMAIL|default:"contact@groupeoloustream.com" }}</span>
-          </div>
-          <div class="footer-info-item">
-            <i class="bi bi-telephone-fill"></i>
-            <span>+226 25 65 53 95</span>
-          </div>
-          <div class="footer-info-item">
-            <i class="bi bi-clock-fill"></i>
-            <span>Lun - Ven : 08h00 - 18h00</span>
-          </div>
-          <div class="footer-socials">
-            <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-          </div>
-        </div>
-
+      <div class="footer-bottom">
+        <span>&copy; {% now "Y" %} {{ site.nom }}. Tous droits réservés.</span>
+        <ul>
+          <li><a href="{% url 'core:confidentialite' %}">Confidentialité</a></li>
+        </ul>
       </div>
     </div>
   </footer>
 
-  <!-- ================ JAVASCRIPT ================ -->
-  <script>
-    // NAVBAR AU SCROLL
-    window.addEventListener('scroll', function() {
-      const navbar = document.getElementById('navbar');
-      if (window.scrollY > 100) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    });
+  <button type="button" class="to-top" aria-label="Revenir en haut de la page"><i class="bi bi-arrow-up" aria-hidden="true"></i></button>
 
-    // MENU MOBILE TOGGLE
-    const toggle = document.getElementById('navToggle');
-    const menu = document.getElementById('navMenu');
-    if (toggle) {
-      toggle.addEventListener('click', function(e) {
-        e.stopPropagation();
-        menu.classList.toggle('active');
-      });
-    }
+  {% block modals %}{% endblock %}
 
-    // FERMER MENU AU CLIC EXTERIEUR
-    document.addEventListener('click', function(e) {
-      if (menu && !menu.contains(e.target) && !toggle.contains(e.target)) {
-        menu.classList.remove('active');
-      }
-    });
-
-    // DROPDOWN MOBILE
-    document.querySelectorAll('.dropdown-toggle').forEach(function(el) {
-      el.addEventListener('click', function(e) {
-        if (window.innerWidth <= 900) {
-          e.preventDefault();
-          const menu = this.nextElementSibling;
-          if (menu) {
-            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
-          }
-        }
-      });
-    });
-  </script>
-
+  <script src="{% static 'js/main.js' %}" defer></script>
   {% block js_extra %}{% endblock %}
-
 </body>
 </html>

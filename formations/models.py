@@ -161,8 +161,13 @@ class Formation(models.Model):
     def get_prix_formate(self):
         """Retourne le prix formaté avec séparateurs"""
         if self.prix:
-            return f"{int(self.prix):,} FCFA".replace(',', ' ')
+            return f"{int(self.prix):,} FCFA".replace(',', '\u202f')
         return "Sur devis"
+
+    def get_prix_entreprise_formate(self):
+        if self.prix_entreprise:
+            return f"{int(self.prix_entreprise):,} FCFA".replace(',', '\u202f')
+        return ""
 
 
 class InscriptionFormation(models.Model):

@@ -1,23 +1,38 @@
 """
-Django settings for Groupe OLOUSTREAM
+Configuration Django du site Groupe OLOUSTREAM.
+
+Toutes les valeurs sensibles ou propres à l'environnement sont lues depuis
+le fichier .env (voir .env.example).
 """
 
 from pathlib import Path
-from decouple import config
-import os
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
+from decouple import Csv, config
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = config('SECRET_KEY', default='django-insecure-votre-cle-secrete-ici-changez-en-production')
+# ------------------------------------------------------------------
+# Sécurité de base
+# ------------------------------------------------------------------
+DEBUG = config('DEBUG', default=False, cast=bool)
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = config('DEBUG', default=True, cast=bool)
+_CLE_DEV = 'django-insecure-cle-de-developpement-uniquement'
+SECRET_KEY = config('SECRET_KEY', default=_CLE_DEV if DEBUG else '')
+if not SECRET_KEY:
+    raise RuntimeError(
+        "SECRET_KEY doit être défini dans le fichier .env lorsque DEBUG=False."
+    )
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = config(
+    'ALLOWED_HOSTS',
+    default='localhost,127.0.0.1,[::1]' if DEBUG else '',
+    cast=Csv(),
+)
+CSRF_TRUSTED_ORIGINS = config('CSRF_TRUSTED_ORIGINS', default='', cast=Csv())
 
-# Application definition
+# ------------------------------------------------------------------
+# Applications
+# ------------------------------------------------------------------
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -25,14 +40,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    
-    # Third party apps
-    'crispy_forms',
-    'crispy_bootstrap5',
+    'django.contrib.humanize',
+    'django.contrib.sitemaps',
+
+    # Applications tierces
     'ckeditor',
     'ckeditor_uploader',
-    
-    # Local apps
+
+    # Applications du projet
     'core',
     'poles',
     'realisations',
@@ -73,15 +88,30 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-# Database
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+# ------------------------------------------------------------------
+# Base de données (SQLite par défaut, surchargeable via DB_* dans .env)
+# ------------------------------------------------------------------
+DB_ENGINE = config('DB_ENGINE', default='django.db.backends.sqlite3')
+if DB_ENGINE.endswith('sqlite3'):
+    DATABASES = {
+        'default': {
+            'ENGINE': DB_ENGINE,
+            'NAME': config('DB_NAME', default=str(BASE_DIR / 'db.sqlite3')),
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': DB_ENGINE,
+            'NAME': config('DB_NAME'),
+            'USER': config('DB_USER', default=''),
+            'PASSWORD': config('DB_PASSWORD', default=''),
+            'HOST': config('DB_HOST', default='localhost'),
+            'PORT': config('DB_PORT', default=''),
+            'CONN_MAX_AGE': 60,
+        }
+    }
 
-# Password validation
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
@@ -89,48 +119,121 @@ AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
 ]
 
-# Internationalization
+# ------------------------------------------------------------------
+# Internationalisation
+# ------------------------------------------------------------------
 LANGUAGE_CODE = 'fr-fr'
-TIME_ZONE = 'Africa/Abidjan'
+TIME_ZONE = config('TIME_ZONE', default='Africa/Ouagadougou')
 USE_I18N = True
 USE_TZ = True
 
-# Static files
+# ------------------------------------------------------------------
+# Fichiers statiques et médias
+# ------------------------------------------------------------------
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-# Media files
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = config('MEDIA_ROOT', default=str(BASE_DIR / 'media'))
 
-# Default primary key field type
+# Django 4.2+ : STORAGES remplace STATICFILES_STORAGE (ignoré depuis Django 5.1).
+STORAGES = {
+    'default': {
+        'BACKEND': 'django.core.files.storage.FileSystemStorage',
+    },
+    'staticfiles': {
+        'BACKEND': (
+            'django.contrib.staticfiles.storage.StaticFilesStorage'
+            if DEBUG else
+            'whitenoise.storage.CompressedManifestStaticFilesStorage'
+        ),
+    },
+}
+
+# Taille maximale d'un envoi de formulaire (hors fichiers) : 2,5 Mo
+DATA_UPLOAD_MAX_MEMORY_SIZE = 2_621_440
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Crispy Forms
-CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap5'
-CRISPY_TEMPLATE_PACK = 'bootstrap5'
-
-# CKEditor Configuration
+# ------------------------------------------------------------------
+# CKEditor (édition des contenus riches dans l'admin)
+# ------------------------------------------------------------------
 CKEDITOR_UPLOAD_PATH = 'uploads/'
+CKEDITOR_RESTRICT_BY_USER = True
+CKEDITOR_ALLOW_NONIMAGE_FILES = False
 CKEDITOR_CONFIGS = {
     'default': {
-        'toolbar': 'full',
+        'toolbar': 'Custom',
+        'toolbar_Custom': [
+            ['Format', 'Bold', 'Italic', 'Underline', 'Strike'],
+            ['NumberedList', 'BulletedList', 'Blockquote'],
+            ['JustifyLeft', 'JustifyCenter', 'JustifyRight'],
+            ['Link', 'Unlink', 'Image', 'Table', 'HorizontalRule'],
+            ['RemoveFormat', 'Source'],
+        ],
         'height': 400,
         'width': '100%',
     },
 }
+# CKEditor 4 n'est plus maintenu : l'avertissement est connu et documenté
+# dans le README (l'éditeur n'est accessible qu'aux administrateurs).
+SILENCED_SYSTEM_CHECKS = ['ckeditor.W001']
 
-# Email Configuration
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# ------------------------------------------------------------------
+# E-mails
+# ------------------------------------------------------------------
+EMAIL_BACKEND = config(
+    'EMAIL_BACKEND',
+    default='django.core.mail.backends.console.EmailBackend',
+)
 EMAIL_HOST = config('EMAIL_HOST', default='smtp.gmail.com')
 EMAIL_PORT = config('EMAIL_PORT', default=587, cast=int)
-EMAIL_USE_TLS = True
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=True, cast=bool)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
-DEFAULT_FROM_EMAIL = 'contact@groupeoloustream.com'
+EMAIL_TIMEOUT = 15
+DEFAULT_FROM_EMAIL = config(
+    'DEFAULT_FROM_EMAIL', default='Groupe OLOUSTREAM <contact@groupeoloustream.com>'
+)
+# Adresses qui reçoivent les notifications (contact, devis, inscriptions)
+NOTIFICATION_EMAILS = config(
+    'NOTIFICATION_EMAILS', default='contact@groupeoloustream.com', cast=Csv()
+)
 
-# Site Information
+# ------------------------------------------------------------------
+# Durcissement en production
+# ------------------------------------------------------------------
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    SECURE_SSL_REDIRECT = config('SECURE_SSL_REDIRECT', default=True, cast=bool)
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = config('SECURE_HSTS_SECONDS', default=31536000, cast=int)
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = False
+    SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+    X_FRAME_OPTIONS = 'SAMEORIGIN'
+
+LOGGING = {
+    'version': 1,
+    'disable_existing_loggers': False,
+    'handlers': {
+        'console': {'class': 'logging.StreamHandler'},
+    },
+    'root': {'handlers': ['console'], 'level': 'WARNING'},
+    'loggers': {
+        'oloustream': {
+            'handlers': ['console'],
+            'level': config('LOG_LEVEL', default='INFO'),
+            'propagate': False,
+        },
+    },
+}
+
+# ------------------------------------------------------------------
+# Informations du site
+# ------------------------------------------------------------------
 SITE_NAME = 'Groupe OLOUSTREAM'
-SITE_URL = 'https://www.groupeoloustream.com'
+SITE_URL = config('SITE_URL', default='https://www.groupeoloustream.com')

@@ -1,379 +1,94 @@
 {% extends 'base.html' %}
-{% load static %}
-
-{% block titre %}Contact — Groupe OLOUSTREAM{% endblock %}
-
-{% block css_extra %}
-<link rel="stylesheet" href="{% static 'css/contact.css' %}" />
-{% endblock %}
+{% load static site_tags %}
 
 {% block contenu %}
 
-<!-- ==========================================
-     BANNIÈRE HERO CONTACT
-     ========================================== -->
-<section class="banniere-contact">
-
-  <div class="banniere-contact-bg">
-    <img src="{% static 'images/contact-page/banniere.jpg' %}"
-         alt="Contactez le Groupe OLOUSTREAM" />
+<section class="hero hero--page">
+  <div class="hero__media" aria-hidden="true">
+    <img src="{% illustration 'groupe-banniere' 1600 %}" srcset="{% illustration 'groupe-banniere' 800 %} 800w, {% illustration 'groupe-banniere' 1600 %} 1600w" sizes="100vw" alt="" fetchpriority="high" />
   </div>
-  <div class="banniere-contact-overlay"></div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <nav aria-label="Fil d'Ariane"><ol class="breadcrumb"><li><a href="{% url 'core:accueil' %}">Accueil</a></li><li aria-current="page">Contact</li></ol></nav>
+      <p class="eyebrow">Nous sommes à votre écoute</p>
+      <h1>Contactez-<span class="accent">nous</span></h1>
+      <p class="lead">Une question, un projet, une demande de partenariat ou de formation ? Notre équipe vous répond et vous oriente vers la bonne expertise.</p>
+      <div class="btn-group">
+        <a href="#formulaire" class="btn"><i class="bi bi-envelope" aria-hidden="true"></i>Écrire un message</a>
+        <a href="{% url 'contact:devis' %}" class="btn btn--outline-light"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Demander un devis</a>
+      </div>
+    </div>
+  </div>
+</section>
 
+<section class="section section--paper" id="formulaire">
+  <div class="container split split--sidebar">
+    <div class="form-card reveal">
+      <h2 style="font-size:1.6rem">Envoyez-nous un message</h2>
+      <p class="muted">Réponse sous 24 à 48 heures ouvrées. Pour une demande chiffrée, utilisez plutôt notre <a href="{% url 'contact:devis' %}" style="color:var(--brand);text-decoration:underline">formulaire de devis</a>.</p>
+
+      <form method="post" action="{% url 'contact:contact' %}" novalidate data-submit-lock>
+        {% csrf_token %}
+        <div class="form-grid">
+          {% include 'includes/field.html' with field=form.prenom %}
+          {% include 'includes/field.html' with field=form.nom %}
+          {% include 'includes/field.html' with field=form.email %}
+          {% include 'includes/field.html' with field=form.telephone %}
+          {% include 'includes/field.html' with field=form.organisation %}
+          {% include 'includes/field.html' with field=form.objet %}
+          {% include 'includes/field.html' with field=form.sujet full=True %}
+          {% include 'includes/field.html' with field=form.message full=True %}
+          {% include 'includes/form_commun.html' %}
+        </div>
+        <div class="form-footer">
+          <small><span style="color:var(--brand)">*</span> Champs obligatoires</small>
+          <button type="submit" class="btn"><i class="bi bi-send" aria-hidden="true"></i>Envoyer le message</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="sidebar reveal" style="--delay:.1s" aria-label="Nos coordonnées">
+      <ul class="contact-list">
+        {% if site.telephone %}
+        <li class="contact-item"><span class="contact-item__icon"><i class="bi bi-telephone-fill" aria-hidden="true"></i></span><div><strong>Téléphone</strong><a href="tel:{{ site.telephone_lien }}">{{ site.telephone }}</a></div></li>
+        {% endif %}
+        {% if site.whatsapp_lien %}
+        <li class="contact-item"><span class="contact-item__icon" style="background:rgba(31,168,85,.12);color:#1FA855"><i class="bi bi-whatsapp" aria-hidden="true"></i></span><div><strong>WhatsApp</strong><a href="{{ site.whatsapp_lien }}" target="_blank" rel="noopener">{{ site.whatsapp }}</a></div></li>
+        {% endif %}
+        {% if site.email %}
+        <li class="contact-item"><span class="contact-item__icon"><i class="bi bi-envelope-fill" aria-hidden="true"></i></span><div><strong>E-mail</strong><a href="mailto:{{ site.email }}">{{ site.email }}</a></div></li>
+        {% endif %}
+        {% if site.adresse %}
+        <li class="contact-item"><span class="contact-item__icon"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i></span><div><strong>Adresse</strong><a href="{{ site.carte_lien }}" target="_blank" rel="noopener">{{ site.adresse }}</a></div></li>
+        {% endif %}
+        {% if site.horaires_lignes %}
+        <li class="contact-item"><span class="contact-item__icon"><i class="bi bi-clock-fill" aria-hidden="true"></i></span><div><strong>Horaires</strong>{% for l in site.horaires_lignes %}<span style="display:block;font-weight:500">{{ l }}</span>{% endfor %}</div></li>
+        {% endif %}
+      </ul>
+      {% if site.reseaux_sociaux %}
+      <div class="panel">
+        <h2>Suivez-nous</h2>
+        <ul class="socials">
+          {% for nom, icone, url in site.reseaux_sociaux %}<li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ nom }}"><i class="bi {{ icone }}" aria-hidden="true"></i></a></li>{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </aside>
+  </div>
+</section>
+
+{% if site.carte_embed_url %}
+<section class="section section--white section--tight">
   <div class="container">
-
-    <!-- Fil d'Ariane -->
-    <div class="fil-ariane">
-      <a href="{% url 'core:accueil' %}">Accueil</a>
-      <span class="sep">›</span>
-      <span class="actuel">Contact</span>
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Nous rendre visite</p><h2>{{ site.adresse }}</h2></div>
+      <a href="{{ site.carte_lien }}" target="_blank" rel="noopener" class="link-arrow">Ouvrir l'itinéraire <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
     </div>
-
-    <div class="banniere-contact-content">
-
-      <h1 class="banniere-contact-titre">CONTACTEZ-NOUS</h1>
-      <div class="banniere-contact-soustitre">NOUS SOMMES À VOTRE ÉCOUTE</div>
-
-      <p class="banniere-contact-desc">
-        Une question, un projet, une demande de partenariat ou de formation ?
-        Notre équipe est disponible pour vous accompagner et vous apporter
-        les meilleures solutions adaptées à vos besoins.
-      </p>
-
-      <div class="banniere-contact-boutons">
-        <a href="#formulaire" class="btn-contact-h btn-contact-rouge">
-          ENVOYER UN MESSAGE
-          <span class="btn-contact-icon"><i class="bi bi-arrow-right"></i></span>
-        </a>
-        <a href="{% url 'contact:contact' %}?objet=devis" class="btn-contact-h btn-contact-outline">
-          DEMANDER UN DEVIS
-          <span class="btn-contact-icon"><i class="bi bi-file-earmark-text"></i></span>
-        </a>
-      </div>
-
+    <div class="map reveal">
+      <iframe src="{{ site.carte_embed_url }}" title="Carte : {{ site.nom }}, {{ site.adresse }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </section>
-
-
-<!-- ==========================================
-     CHOISISSEZ VOTRE MOYEN DE CONTACT
-     ========================================== -->
-<section class="section-moyens-contact">
-  <div class="container">
-
-    <div class="moyens-header">
-      <h2 class="moyens-titre">CHOISISSEZ VOTRE MOYEN DE CONTACT</h2>
-      <div class="moyens-ligne"></div>
-    </div>
-
-    <div class="moyens-grille">
-
-      <!-- Appelez-nous -->
-      <div class="moyen-carte">
-        <div class="moyen-icon">
-          <i class="bi bi-telephone-fill"></i>
-        </div>
-        <div class="moyen-titre">APPELEZ-NOUS</div>
-        <div class="moyen-info">+225 27 22 49 24 62</div>
-        <div class="moyen-desc">
-          Lun - Ven : 8h00 - 18h00<br/>
-          Sam : 9h00 - 13h00
-        </div>
-      </div>
-
-      <!-- Écrivez-nous -->
-      <div class="moyen-carte">
-        <div class="moyen-icon">
-          <i class="bi bi-envelope-fill"></i>
-        </div>
-        <div class="moyen-titre">ÉCRIVEZ-NOUS</div>
-        <div class="moyen-info">contact@groupeoloustream.com</div>
-        <div class="moyen-desc">
-          Réponse sous 24h<br/>
-          jours ouvrés
-        </div>
-      </div>
-
-      <!-- Prendre rendez-vous -->
-      <div class="moyen-carte">
-        <div class="moyen-icon">
-          <i class="bi bi-calendar-check-fill"></i>
-        </div>
-        <div class="moyen-titre">PRENDRE RENDEZ-VOUS</div>
-        <div class="moyen-desc">
-          Planifiez un échange avec<br/>nos experts
-        </div>
-        <a href="#formulaire" class="moyen-lien">CHOISIR UN CRÉNEAU</a>
-      </div>
-
-      <!-- WhatsApp Business -->
-      <div class="moyen-carte">
-        <div class="moyen-icon">
-          <i class="bi bi-whatsapp"></i>
-        </div>
-        <div class="moyen-titre">WHATSAPP BUSINESS</div>
-        <div class="moyen-info">+225 07 87 65 43 21</div>
-        <div class="moyen-desc">
-          Réponse rapide<br/>
-          du lundi au samedi
-        </div>
-      </div>
-
-      <!-- Nous rendre visite -->
-      <div class="moyen-carte">
-        <div class="moyen-icon">
-          <i class="bi bi-geo-alt-fill"></i>
-        </div>
-        <div class="moyen-titre">NOUS RENDRE VISITE</div>
-        <div class="moyen-info">Abidjan, Côte d'Ivoire</div>
-        <div class="moyen-desc">
-          Riviera 3, Rue des Jardins<br/>
-          Immeuble OLOUSTREAM
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ==========================================
-     FORMULAIRE + COORDONNÉES + ÉQUIPE
-     ========================================== -->
-<section class="section-formulaire" id="formulaire">
-  <div class="container">
-    <div class="formulaire-grid">
-
-      <!-- FORMULAIRE -->
-      <div>
-        <h3 class="form-bloc-titre">ENVOYEZ-NOUS UN MESSAGE</h3>
-
-        <form method="POST" action="{% url 'contact:contact' %}" class="contact-form">
-          {% csrf_token %}
-
-          <div class="form-row">
-            <input type="text" name="nom" class="form-input" placeholder="Votre nom complet *" required />
-            <input type="email" name="email" class="form-input" placeholder="Votre email *" required />
-          </div>
-
-          <div class="form-row">
-            <input type="tel" name="telephone" class="form-input" placeholder="Votre téléphone" />
-            <select name="objet" class="form-select" required>
-              <option value="">Sujet de votre message</option>
-              <option value="audiovisuel">Production audiovisuelle</option>
-              <option value="digital">Communication digitale</option>
-              <option value="wadjo">Wadjo TV / Média</option>
-              <option value="securite">Sécurité intelligente</option>
-              <option value="formation">Formation</option>
-              <option value="devis">Demande de devis</option>
-              <option value="partenariat">Partenariat</option>
-              <option value="autre">Autre</option>
-            </select>
-          </div>
-
-          <input type="text" name="organisation" class="form-input" placeholder="Votre organisation / Entreprise" />
-
-          <textarea name="message" class="form-textarea" rows="5" placeholder="Votre message *" required></textarea>
-
-          <div class="form-helper">
-            Décrivez votre projet, vos besoins ou toute information utile...
-          </div>
-
-          <div class="form-consentement">
-            <input type="checkbox" name="consentement" id="consentement" required />
-            <label for="consentement">
-              J'accepte la <a href="#">politique de confidentialité</a> *
-            </label>
-          </div>
-
-          <button type="submit" class="btn-envoyer-form">
-            ENVOYER LE MESSAGE
-            <span class="btn-envoyer-form-icon"><i class="bi bi-send-fill"></i></span>
-          </button>
-
-        </form>
-      </div>
-
-      <!-- COORDONNÉES DU GROUPE -->
-      <div>
-        <h3 class="form-bloc-titre">LES COORDONNÉES DU GROUPE</h3>
-
-        <div class="coordonnees-liste">
-
-          <!-- Adresse -->
-          <div class="coord-item">
-            <div class="coord-icon">
-              <i class="bi bi-geo-alt-fill"></i>
-            </div>
-            <div>
-              <div class="coord-titre">ADRESSE</div>
-              <div class="coord-info">
-                Riviera 3, Rue des Jardins<br/>
-                Abidjan, Côte d'Ivoire
-              </div>
-            </div>
-          </div>
-
-          <!-- Téléphone -->
-          <div class="coord-item">
-            <div class="coord-icon">
-              <i class="bi bi-telephone-fill"></i>
-            </div>
-            <div>
-              <div class="coord-titre">TÉLÉPHONE</div>
-              <div class="coord-info">
-                <a href="tel:+22527224924 62">+225 27 22 49 24 62</a><br/>
-                <a href="tel:+22507876543 21">+225 07 87 65 43 21</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Email -->
-          <div class="coord-item">
-            <div class="coord-icon">
-              <i class="bi bi-envelope-fill"></i>
-            </div>
-            <div>
-              <div class="coord-titre">EMAIL</div>
-              <div class="coord-info">
-                <a href="mailto:contact@groupeoloustream.com">contact@groupeoloustream.com</a><br/>
-                <a href="mailto:infos@groupeoloustream.com">infos@groupeoloustream.com</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Site web -->
-          <div class="coord-item">
-            <div class="coord-icon">
-              <i class="bi bi-globe"></i>
-            </div>
-            <div>
-              <div class="coord-titre">SITE WEB</div>
-              <div class="coord-info">
-                <a href="https://www.groupeoloustream.com">www.groupeoloustream.com</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Réseaux sociaux -->
-          <div class="coord-item">
-            <div class="coord-icon">
-              <i class="bi bi-share-fill"></i>
-            </div>
-            <div>
-              <div class="coord-titre">RÉSEAUX SOCIAUX</div>
-              <div class="coord-socials">
-                <a href="#" class="coord-social-icon" aria-label="Facebook">
-                  <i class="bi bi-facebook"></i>
-                </a>
-                <a href="#" class="coord-social-icon" aria-label="LinkedIn">
-                  <i class="bi bi-linkedin"></i>
-                </a>
-                <a href="#" class="coord-social-icon" aria-label="YouTube">
-                  <i class="bi bi-youtube"></i>
-                </a>
-                <a href="#" class="coord-social-icon" aria-label="Instagram">
-                  <i class="bi bi-instagram"></i>
-                </a>
-                <a href="#" class="coord-social-icon" aria-label="Twitter">
-                  <i class="bi bi-twitter-x"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- ÉQUIPE DÉDIÉE -->
-      <div>
-        <div class="equipe-bloc">
-          <h3 class="equipe-titre">
-            UNE ÉQUIPE<br/>
-            DÉDIÉE À VOTRE<br/>
-            RÉUSSITE
-          </h3>
-          <p class="equipe-desc">
-            Nos experts sont disponibles
-            pour comprendre vos besoins
-            et vous proposer des solutions
-            sur mesure, innovantes et
-            performantes.
-          </p>
-          <div class="equipe-image">
-            <img src="{% static 'images/contact-page/equipe-contact.jpg' %}"
-                 alt="Notre équipe" />
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ==========================================
-     GOOGLE MAPS
-     ========================================== -->
-<section class="section-maps">
-  <div class="maps-container">
-
-    <!-- Google Maps iframe -->
-    <iframe
-      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.0!2d-3.98!3d5.35!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMjEnMDAuMCJOIDPCsDU4JzQ4LjAiVw!5e0!3m2!1sfr!2sci!4v1234567890"
-      allowfullscreen=""
-      loading="lazy"
-      referrerpolicy="no-referrer-when-downgrade">
-    </iframe>
-
-    <!-- Info bulle sur la carte -->
-    <div class="maps-marker-info">
-      <div class="maps-marker-titre">
-        <i class="bi bi-geo-alt-fill"></i>
-        Groupe OLOUSTREAM
-      </div>
-      <div class="maps-marker-adresse">
-        Riviera 3, Rue des Jardins<br/>
-        <strong>Abidjan, Côte d'Ivoire</strong>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ==========================================
-     BESOIN D'UNE RÉPONSE RAPIDE ?
-     ========================================== -->
-<section class="section-reponse-rapide">
-  <div class="container">
-    <div class="reponse-wrapper">
-
-      <div class="reponse-icon">
-        <i class="bi bi-headset"></i>
-      </div>
-
-      <div class="reponse-texte">
-        <h4>BESOIN D'UNE RÉPONSE RAPIDE ?</h4>
-        <p>
-          Appelez-nous directement ou écrivez-nous sur WhatsApp,
-          nos équipes vous répondront dans les plus brefs délais.
-        </p>
-      </div>
-
-      <a href="tel:+22527224924 62" class="btn-reponse btn-reponse-outline">
-        APPELER MAINTENANT
-        <span class="btn-reponse-icon"><i class="bi bi-telephone-fill"></i></span>
-      </a>
-
-      <a href="https://wa.me/22507876543 21" target="_blank" class="btn-reponse btn-reponse-whatsapp">
-        DISCUTEZ SUR WHATSAPP
-        <span class="btn-reponse-icon"><i class="bi bi-whatsapp"></i></span>
-      </a>
-
-    </div>
-  </div>
-</section>
+{% endif %}
 
 {% endblock %}

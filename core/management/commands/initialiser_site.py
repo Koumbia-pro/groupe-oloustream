@@ -1,10 +1,13 @@
+from io import BytesIO
+from pathlib import Path
+
+from django.conf import settings
+from django.core.files.base import ContentFile
 from django.core.management.base import BaseCommand
-from django.contrib.auth.models import User
-from core.models import (
-    ChiffreCle, Partenaire, SlideHero,
-    TemoignageClient, MembreEquipe, InformationGroupe
-)
-from poles.models import Pole, ServicePole, VideoWadjoTV
+from PIL import Image
+
+from core.models import ChiffreCle, InformationGroupe, Partenaire, TemoignageClient
+from poles.models import Pole, ServicePole
 from realisations.models import CategorieRealisation
 from actualites.models import CategorieArticle
 from formations.models import CategorieFormation
@@ -12,6 +15,13 @@ from formations.models import CategorieFormation
 
 class Command(BaseCommand):
     help = 'Initialise le site avec les données de base du Groupe OLOUSTREAM'
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            '--exemples',
+            action='store_true',
+            help="Ajoute aussi des témoignages d'EXEMPLE (fictifs) — à ne pas utiliser en production.",
+        )
 
     def handle(self, *args, **options):
         self.stdout.write(self.style.WARNING(
@@ -38,7 +48,9 @@ class Command(BaseCommand):
         self.creer_categories_realisations()
         self.creer_categories_articles()
         self.creer_categories_formations()
-        self.creer_temoignages()
+        self.importer_partenaires()
+        if options['exemples']:
+            self.creer_temoignages()
 
         self.stdout.write(self.style.SUCCESS(
             '\n✅ Initialisation terminée avec succès !\n'
@@ -109,56 +121,18 @@ class Command(BaseCommand):
                     'visibilité et leur montée en compétences, grâce à des solutions '
                     'intégrées, innovantes et accessibles.'
                 ),
-                'valeurs': '''
-                <div class="row g-3">
-                    <div class="col-md-4 col-6">
-                        <div class="valeur-item text-center">
-                            <i class="bi bi-star-fill"></i>
-                            <span>Excellence</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-6">
-                        <div class="valeur-item text-center">
-                            <i class="bi bi-shield-fill-check"></i>
-                            <span>Intégrité</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-6">
-                        <div class="valeur-item text-center">
-                            <i class="bi bi-lightning-fill"></i>
-                            <span>Innovation</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-6">
-                        <div class="valeur-item text-center">
-                            <i class="bi bi-people-fill"></i>
-                            <span>Collaboration</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-6">
-                        <div class="valeur-item text-center">
-                            <i class="bi bi-trophy-fill"></i>
-                            <span>Performance</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4 col-6">
-                        <div class="valeur-item text-center">
-                            <i class="bi bi-heart-fill"></i>
-                            <span>Impact</span>
-                        </div>
-                    </div>
-                </div>
-                ''',
+                # Laissé vide : le site affiche alors la liste de valeurs par défaut.
+                'valeurs': '',
                 'ambition': (
                     'Rayonner au-delà des frontières et devenir un acteur '
                     'incontournable du développement des industries créatives, '
                     'numériques et sécuritaires en Afrique de l\'Ouest et au-delà.'
                 ),
-                'adresse': 'Abidjan, Côte d\'Ivoire',
-                'telephone': '+225 07 00 00 00 00',
-                'whatsapp': '2250700000000',
+                'adresse': 'Ouagadougou, Burkina Faso',
+                'telephone': '+226 25 65 53 95',
+                'whatsapp': '+226 25 65 53 95',
                 'email': 'contact@groupeoloustream.com',
-                'horaires': 'Lundi - Vendredi : 08h00 - 18h00\nSamedi : 09h00 - 13h00',
+                'horaires': 'Lundi - Vendredi : 08h00 - 18h00',
                 'facebook': 'https://facebook.com/groupeoloustream',
                 'youtube': 'https://youtube.com/@groupeoloustream',
                 'instagram': 'https://instagram.com/groupeoloustream',
@@ -201,7 +175,7 @@ class Command(BaseCommand):
                 'ordre': 3,
             },
             {
-                'icone': 'bi-handshake-fill',
+                'icone': 'bi-hand-thumbs-up-fill',
                 'nombre': '80+',
                 'label': 'Partenariats',
                 'ordre': 4,
@@ -649,7 +623,57 @@ class Command(BaseCommand):
         self.stdout.write(f'   ✅ {len(categories)} catégories créées')
 
     # =============================================
-    # TEMOIGNAGES
+    # PARTENAIRES (logos fournis dans static/images)
+    # =============================================
+    PARTENAIRES = [
+        ('Suzuki by CFAO', 'partenaires/1.jpg'),
+        ('Orange', 'partenaires/2.png'),
+        ('AGRA', 'partenaires/3.jpeg'),
+        ('BCEAO', 'partenaires/4.png'),
+        ('ARCEP', 'partenaires/5.jpeg'),
+        ('Focus DigiCom', 'partenaires/6.jpg'),
+        ("Université de l'Unité Africaine", 'partenaires/7.jpg'),
+        ('BF1', 'partenaires-groupe/1.jpg'),
+        ("J'lo Design", 'partenaires-groupe/2.png'),
+        ('CFC — Conférencier-Formateur-Coach à succès', 'partenaires-groupe/3.png'),
+        ('Banque mondiale', 'partenaires-groupe/4.jpeg'),
+        ('BBDA — Bureau Burkinabè du Droit d\'Auteur', 'partenaires-groupe/5.jpg'),
+        ('BCI — Building Capacity Institute', 'partenaires-groupe/6.png'),
+        ('PNUD (UNDP)', 'partenaires-groupe/7.jpeg'),
+    ]
+
+    @staticmethod
+    def _logo_optimise(source):
+        """Logo converti en PNG RVB(A), 480 px maximum, pour un affichage léger."""
+        with Image.open(source) as image:
+            mode = 'RGBA' if 'A' in image.getbands() or image.mode == 'P' else 'RGB'
+            image = image.convert(mode)
+            image.thumbnail((480, 480), Image.LANCZOS)
+            tampon = BytesIO()
+            image.save(tampon, format='PNG', optimize=True)
+        return ContentFile(tampon.getvalue())
+
+    def importer_partenaires(self):
+        self.stdout.write('📌 Logos partenaires...')
+        dossier = Path(settings.BASE_DIR) / 'static' / 'images'
+        crees = 0
+        for ordre, (nom, chemin) in enumerate(self.PARTENAIRES, start=1):
+            if Partenaire.objects.filter(nom=nom).exists():
+                continue
+            source = dossier / chemin
+            if not source.exists():
+                self.stdout.write(self.style.WARNING(f'   ⚠ Fichier manquant : {chemin}'))
+                continue
+            partenaire = Partenaire(nom=nom, ordre=ordre, actif=True)
+            partenaire.logo.save(
+                f'{ordre:02d}-{source.stem}.png', self._logo_optimise(source), save=False
+            )
+            partenaire.save()
+            crees += 1
+        self.stdout.write(f'   ✅ {crees} partenaire(s) ajouté(s)')
+
+    # =============================================
+    # TEMOIGNAGES (EXEMPLES FICTIFS — option --exemples)
     # =============================================
     def creer_temoignages(self):
         self.stdout.write('📌 Création des témoignages...')

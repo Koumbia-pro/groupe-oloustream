@@ -1,35 +1,22 @@
-{% extends 'base.html' %}
-
-{% block titre %}Erreur — Groupe OLOUSTREAM{% endblock %}
-
-{% block contenu %}
-<section style="min-height:70vh;display:flex;align-items:center;
-                background:var(--couleur-greige);padding:80px 0;">
-  <div class="container text-center">
-
-    <div style="font-size:8rem;font-weight:900;
-                color:rgba(139,0,0,0.1);line-height:1;
-                font-family:var(--font-principale);">
-      500
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Erreur temporaire — Groupe OLOUSTREAM</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+</head>
+<body>
+  {# Page autonome : aucune requête en base, aucun contexte global. #}
+  <main class="state-page">
+    <div class="container container--narrow">
+      <img src="{% static 'images/optim/logo-clair.webp' %}" alt="Groupe OLOUSTREAM" width="240" style="margin:0 auto 32px;height:auto" />
+      <p class="state-page__code" aria-hidden="true">500</p>
+      <h1>Un incident technique est survenu</h1>
+      <p>Nos équipes ont été informées. Merci de réessayer dans quelques instants.</p>
+      <div class="btn-group"><a href="/" class="btn">Retour à l'accueil</a></div>
     </div>
-
-    <h1 style="font-size:2rem;font-weight:800;
-               margin-top:-20px;margin-bottom:15px;">
-      Erreur <span style="color:var(--couleur-bordeaux);">serveur</span>
-    </h1>
-
-    <p style="color:var(--couleur-texte-clair);max-width:500px;
-              margin:0 auto 30px;line-height:1.8;">
-      Une erreur inattendue s'est produite.
-      Notre équipe technique a été notifiée.
-    </p>
-
-    <a href="{% url 'core:accueil' %}"
-       class="btn-oloustream btn-principal">
-      <i class="bi bi-house-fill"></i>
-      Retour à l'accueil
-    </a>
-
-  </div>
-</section>
-{% endblock %}
+  </main>
+</body>
+</html>

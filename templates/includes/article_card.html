@@ -1,0 +1,12 @@
+<a href="{{ article.get_absolute_url }}" class="card reveal">
+  <div class="card__media">
+    {% if article.image_principale %}<img src="{{ article.image_principale.url }}" alt="" loading="lazy" decoding="async" />{% endif %}
+    {% if article.categorie %}<span class="card__badge card__badge--brand">{{ article.categorie.nom }}</span>{% endif %}
+  </div>
+  <div class="card__body">
+    <div class="card__meta"><span><i class="bi bi-calendar3" aria-hidden="true"></i><time datetime="{{ article.date_publication|date:'c' }}">{{ article.date_publication|date:"j F Y" }}</time></span></div>
+    <h3 class="card__title">{{ article.titre }}</h3>
+    <p class="card__text">{{ article.resume|truncatewords:24 }}</p>
+    <div class="card__footer"><span class="link-arrow">Lire l'article <i class="bi bi-arrow-right" aria-hidden="true"></i></span></div>
+  </div>
+</a>

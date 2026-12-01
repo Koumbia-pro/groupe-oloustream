@@ -1,320 +1,141 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static site_tags %}
 
-{% block titre %}{{ pole.nom }} — Groupe OLOUSTREAM{% endblock %}
+{% block meta_description %}{{ pole.meta_description|default:pole.description_courte|truncatechars:160 }}{% endblock %}
+{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% banniere_pole pole 1600 %}{% endblock %}
 
 {% block contenu %}
+{% with accent=pole.couleur_principale|couleur_sure %}
 
-<!-- Bannière du pôle -->
-<section class="banniere-page"
-         style="background:linear-gradient(135deg,
-         #0A0A0A 0%,{{ pole.couleur_principale }}33 100%);">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-8">
-
-        <div class="d-flex align-items-center gap-3 mb-3">
-          <div style="width:55px;height:55px;
-                      background:{{ pole.couleur_principale }};
-                      border-radius:var(--radius-md);
-                      display:flex;align-items:center;
-                      justify-content:center;">
-            <i class="bi {{ pole.icone }}"
-               style="font-size:1.5rem;color:white;"></i>
-          </div>
-          <span class="badge-section">Pôle {{ pole.get_code_display }}</span>
-        </div>
-
-        <h1 class="animer-entree">{{ pole.nom }}</h1>
-        <p style="color:rgba(255,255,255,0.65);font-size:1.1rem;
-                  margin:10px 0 20px;" class="animer-entree delai-1">
-          {{ pole.sous_titre }}
-        </p>
-
-        {% if pole.signature %}
-        <div style="display:inline-flex;align-items:center;gap:10px;
-                    color:var(--couleur-or);font-style:italic;
-                    font-weight:600;margin-bottom:20px;"
-             class="animer-entree delai-2">
-          <i class="bi bi-quote"></i>
-          {{ pole.signature }}
-        </div>
-        {% endif %}
-
-        <div class="fil-ariane animer-entree delai-3">
-          <a href="{% url 'core:accueil' %}">
-            <i class="bi bi-house-fill"></i> Accueil
-          </a>
-          <span class="separateur-fil">›</span>
-          <a href="{% url 'poles:liste' %}">Nos Pôles</a>
-          <span class="separateur-fil">›</span>
-          <span>{{ pole.nom }}</span>
-        </div>
-
+<section class="hero hero--page" style="--accent: {{ accent }}">
+  <div class="hero__media" aria-hidden="true">
+    <img src="{% banniere_pole pole 1600 %}" alt="" fetchpriority="high" />
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <nav aria-label="Fil d'Ariane"><ol class="breadcrumb"><li><a href="{% url 'core:accueil' %}">Accueil</a></li><li><a href="{% url 'poles:liste' %}">Nos pôles</a></li><li aria-current="page">{{ pole.nom }}</li></ol></nav>
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px">
+        <span class="pole-row__icon" style="background:{{ accent }}" aria-hidden="true"><i class="bi {{ pole.icone|icone_sure }}"></i></span>
+        <p class="eyebrow mb-0">{{ pole.sous_titre }}</p>
       </div>
-
-      <!-- Boutons d'action -->
-      <div class="col-lg-4 d-none d-lg-flex
-                  flex-column gap-3 align-items-end
-                  animer-droite">
-        <a href="{% url 'contact:contact' %}?pole={{ pole.code }}"
-           class="btn-oloustream btn-principal w-100
-                  justify-content-center">
-          <i class="bi bi-send-fill"></i>
-          {{ pole.bouton2_texte }}
-        </a>
-        {% if pole.bouton3_texte %}
-        <a href="{% url 'contact:contact' %}?pole={{ pole.code }}"
-           class="btn-oloustream btn-secondaire w-100
-                  justify-content-center">
-          <i class="bi bi-star-fill"></i>
-          {{ pole.bouton3_texte }}
-        </a>
+      <h1>{{ pole.nom }}</h1>
+      {% if pole.signature %}<p class="hero__slogan">« {{ pole.signature }} »</p>{% endif %}
+      <p class="lead">{{ pole.description_courte }}</p>
+      <div class="btn-group">
+        <a href="{% url 'contact:devis' %}?pole={{ pole.code }}" class="btn" style="--btn-bg:{{ accent }};--btn-bd:{{ accent }}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>{{ pole.bouton2_texte|default:"Demander un devis" }}</a>
+        {% if pole.code == 'wadjotv' %}
+        <a href="{% url 'wadjo_tv' %}" class="btn btn--outline-light"><i class="bi bi-play-circle" aria-hidden="true"></i>Regarder Wadjo TV</a>
+        {% elif pole.code == 'expertia' %}
+        <a href="{% url 'formations:liste' %}" class="btn btn--outline-light"><i class="bi bi-mortarboard" aria-hidden="true"></i>Voir les formations</a>
+        {% elif realisations %}
+        <a href="#realisations" class="btn btn--outline-light"><i class="bi bi-collection-play" aria-hidden="true"></i>Nos réalisations</a>
+        {% else %}
+        <a href="{% url 'contact:contact' %}?pole={{ pole.code }}" class="btn btn--outline-light"><i class="bi bi-headset" aria-hidden="true"></i>Parler à un conseiller</a>
         {% endif %}
       </div>
-
     </div>
   </div>
 </section>
 
 
-<!-- Description complète -->
-<section style="padding:var(--section-padding);
-                background:var(--couleur-blanc);">
-  <div class="container">
-    <div class="row g-5 align-items-start">
-
-      <!-- Description longue -->
-      <div class="col-lg-7 animer-gauche">
-        <span class="badge-section">À propos</span>
-        <h2 class="titre-section">
-          Qu'est-ce que <span>{{ pole.nom }}</span> ?
-        </h2>
-        <div class="separateur separateur-gauche"></div>
-        <div class="texte-groupe">
-          {% if pole.description_longue %}
-            {{ pole.description_longue|safe }}
-          {% else %}
-            <p style="color:var(--couleur-texte-clair);line-height:1.9;">
-              {{ pole.description_courte }}
-            </p>
-          {% endif %}
-        </div>
-
-        <!-- Boutons mobile -->
-        <div class="d-flex gap-3 flex-wrap mt-4 d-lg-none">
-          <a href="{% url 'contact:contact' %}?pole={{ pole.code }}"
-             class="btn-oloustream btn-principal">
-            <i class="bi bi-send-fill"></i>
-            {{ pole.bouton2_texte }}
-          </a>
-        </div>
+<section class="section section--white">
+  <div class="container split split--sidebar">
+    <div class="reveal">
+      <p class="eyebrow" style="color:{{ accent }}">À propos</p>
+      <h2>Qu'est-ce que {{ pole.nom }} ?</h2>
+      <div class="prose">
+        {% if pole.description_longue %}{{ pole.description_longue|safe }}{% else %}<p>{{ pole.description_courte }}</p>{% endif %}
       </div>
-
-      <!-- Sidebar infos -->
-      <div class="col-lg-5 animer-droite">
-        <div class="pole-sidebar">
-
-          <!-- Signature -->
-          {% if pole.signature %}
-          <div class="pole-sidebar-signature">
-            <i class="bi bi-quote"
-               style="font-size:2rem;
-                      color:var(--couleur-or);
-                      opacity:0.5;"></i>
-            <blockquote>{{ pole.signature }}</blockquote>
-          </div>
-          {% endif %}
-
-          <!-- Boutons rapides -->
-          <div class="pole-sidebar-boutons">
-            <h5>Actions rapides</h5>
-            <a href="{% url 'contact:contact' %}?pole={{ pole.code }}&objet=devis"
-               class="btn-oloustream btn-principal w-100
-                      justify-content-center mb-3">
-              <i class="bi bi-file-earmark-text-fill"></i>
-              Demander un devis
-            </a>
-            <a href="{% url 'contact:contact' %}?pole={{ pole.code }}"
-               class="btn-oloustream btn-contour-bordeaux w-100
-                      justify-content-center mb-3">
-              <i class="bi bi-telephone-fill"></i>
-              Parler à un conseiller
-            </a>
-            {% if pole.site_externe %}
-            <a href="{{ pole.site_externe }}" target="_blank"
-               class="btn-oloustream btn-anthracite w-100
-                      justify-content-center">
-              <i class="bi bi-box-arrow-up-right"></i>
-              Visiter le site {{ pole.nom }}
-            </a>
-            {% endif %}
-          </div>
-
-          <!-- Autres pôles -->
-          {% if autres_poles %}
-          <div class="pole-sidebar-autres mt-4">
-            <h5>Autres pôles</h5>
-            <div class="d-flex flex-column gap-2">
-              {% for autre in autres_poles %}
-              <a href="{{ autre.get_absolute_url }}"
-                 class="autre-pole-lien">
-                <div class="autre-pole-icone"
-                     style="background:{{ autre.couleur_principale }}22;
-                            color:{{ autre.couleur_principale }};">
-                  <i class="bi {{ autre.icone }}"></i>
-                </div>
-                <div>
-                  <div style="font-weight:700;font-size:0.85rem;">
-                    {{ autre.nom }}
-                  </div>
-                  <div style="font-size:0.75rem;
-                              color:var(--couleur-texte-clair);">
-                    {{ autre.sous_titre }}
-                  </div>
-                </div>
-                <i class="bi bi-arrow-right ms-auto"
-                   style="color:var(--couleur-bordeaux);"></i>
-              </a>
-              {% endfor %}
-            </div>
-          </div>
-          {% endif %}
-
-        </div>
-      </div>
-
     </div>
+
+    <aside class="sidebar reveal" style="--delay:.1s" aria-label="Actions rapides">
+      <div class="panel panel--dark">
+        <h2 style="color:#fff">Un projet avec {{ pole.nom }} ?</h2>
+        <p>Recevez une proposition adaptée à votre besoin et à votre budget.</p>
+        <div style="display:grid;gap:10px">
+          <a href="{% url 'contact:devis' %}?pole={{ pole.code }}" class="btn btn--block" style="--btn-bg:{{ accent }};--btn-bd:{{ accent }}"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Demander un devis</a>
+          <a href="{% url 'contact:contact' %}?pole={{ pole.code }}" class="btn btn--outline-light btn--block"><i class="bi bi-chat-dots" aria-hidden="true"></i>Poser une question</a>
+          {% if pole.site_externe %}<a href="{{ pole.site_externe }}" target="_blank" rel="noopener" class="btn btn--outline-light btn--block"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Site de {{ pole.nom }}</a>{% endif %}
+        </div>
+      </div>
+
+      {% if autres_poles %}
+      <div class="panel">
+        <h2>Les autres pôles</h2>
+        <ul class="side-links">
+          {% for autre in autres_poles %}
+          <li>
+            <a href="{{ autre.get_absolute_url }}">
+              <span class="dropdown__icon" style="--accent: {{ autre.couleur_principale|couleur_sure }}" aria-hidden="true"><i class="bi {{ autre.icone|icone_sure }}"></i></span>
+              <span><strong>{{ autre.nom }}</strong><small>{{ autre.sous_titre }}</small></span>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </aside>
   </div>
 </section>
 
 
-<!-- Services du pôle -->
 {% if services %}
-<section style="padding:var(--section-padding);
-                background:var(--couleur-greige);">
+<section class="section section--paper" style="--accent: {{ accent }}">
   <div class="container">
-
-    <div class="text-center animer-entree">
-      <span class="badge-section">Ce que nous faisons</span>
-      <h2 class="titre-section">
-        Nos <span>services</span>
-      </h2>
-      <div class="separateur"></div>
+    <div class="section-head section-head--center reveal">
+      <div><p class="eyebrow" style="color:{{ accent }}">Ce que nous faisons</p><h2>Nos services</h2></div>
     </div>
-
-    <div class="row g-4">
+    <div class="grid grid--3">
       {% for service in services %}
-      <div class="col-lg-4 col-md-6 animer-entree delai-{{ forloop.counter }}">
-        <div class="service-carte">
-          <div class="service-icone"
-               style="background:{{ pole.couleur_principale }}15;
-                      color:{{ pole.couleur_principale }};">
-            {% if service.icone %}
-            <i class="bi {{ service.icone }}"></i>
-            {% else %}
-            <i class="bi bi-check-circle-fill"></i>
-            {% endif %}
-          </div>
-          <h4 class="service-nom">{{ service.nom }}</h4>
-          {% if service.description %}
-          <p class="service-description">{{ service.description }}</p>
-          {% endif %}
+      <div class="feature reveal">
+        <div class="feature__icon"><i class="bi {{ service.icone|icone_sure:'bi-check2-circle' }}" aria-hidden="true"></i></div>
+        <div>
+          <h3>{{ service.nom }}</h3>
+          {% if service.description %}<p>{{ service.description }}</p>{% endif %}
         </div>
       </div>
       {% endfor %}
     </div>
-
-    <div class="text-center mt-5 animer-entree">
-      <a href="{% url 'contact:contact' %}?pole={{ pole.code }}&objet=devis"
-         class="btn-oloustream btn-principal">
-        <i class="bi bi-send-fill"></i>
-        Demander un devis pour ce service
-      </a>
+    <div class="center-block mt-4">
+      <a href="{% url 'contact:devis' %}?pole={{ pole.code }}" class="btn" style="--btn-bg:{{ accent }};--btn-bd:{{ accent }}"><i class="bi bi-send" aria-hidden="true"></i>Demander un devis pour ces services</a>
     </div>
-
   </div>
 </section>
 {% endif %}
 
 
-<!-- Réalisations du pôle -->
-{% if realisations %}
-<section style="padding:var(--section-padding);
-                background:var(--couleur-blanc);">
+{% if videos %}
+<section class="section section--dark-2">
   <div class="container">
-
-    <div class="text-center animer-entree">
-      <span class="badge-section">Notre portfolio</span>
-      <h2 class="titre-section">
-        Réalisations <span>{{ pole.nom }}</span>
-      </h2>
-      <div class="separateur"></div>
+    <div class="section-head reveal">
+      <div><p class="eyebrow">À l'antenne</p><h2>Dernières vidéos</h2></div>
+      <a href="{% url 'wadjo_tv' %}" class="link-arrow">Toutes les vidéos <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </div>
-
-    <div class="row g-3">
-      {% for real in realisations %}
-      <div class="col-lg-4 col-md-6 animer-entree">
-        <a href="{{ real.get_absolute_url }}"
-           class="carte-realisation">
-          <img src="{{ real.image_principale.url }}"
-               alt="{{ real.titre }}" loading="lazy" />
-          <div class="carte-realisation-overlay"></div>
-          <span class="carte-realisation-annee">{{ real.annee }}</span>
-          <div class="carte-realisation-contenu">
-            <div class="carte-realisation-titre">{{ real.titre }}</div>
-            <div class="carte-realisation-client">
-              <i class="bi bi-building"></i>
-              {{ real.client }}
-            </div>
-          </div>
-        </a>
-      </div>
-      {% endfor %}
+    <div class="grid grid--3">
+      {% for video in videos %}<div class="reveal">{% include 'includes/video_card.html' %}</div>{% endfor %}
     </div>
-
-    <div class="text-center mt-5">
-      <a href="{% url 'realisations:liste' %}?pole={{ pole.code }}"
-         class="btn-oloustream btn-contour-bordeaux">
-        <i class="bi bi-collection-fill"></i>
-        Voir toutes les réalisations
-      </a>
-    </div>
-
   </div>
 </section>
 {% endif %}
 
 
-<!-- CTA pôle -->
-<section class="section-cta-final">
-  <div class="container text-center">
-    <h2 class="cta-final-titre">
-      Un projet avec <br/>{{ pole.nom }} ?
-    </h2>
-    <p class="cta-final-sous-titre">
-      Notre équipe est disponible pour étudier votre projet
-      et vous proposer la meilleure solution.
-    </p>
-    <div class="cta-final-boutons">
-      <a href="{% url 'contact:contact' %}?pole={{ pole.code }}&objet=devis"
-         class="btn-oloustream"
-         style="background:white;color:var(--couleur-bordeaux);
-                font-weight:700;padding:16px 40px;">
-        <i class="bi bi-send-fill"></i>
-        Demander un devis
-      </a>
-      <a href="https://wa.me/{{ SITE_WHATSAPP }}"
-         target="_blank"
-         class="btn-oloustream"
-         style="background:rgba(255,255,255,0.15);color:white;
-                border:2px solid rgba(255,255,255,0.4);
-                padding:16px 40px;">
-        <i class="bi bi-whatsapp"></i>
-        WhatsApp
-      </a>
+{% if realisations %}
+<section class="section section--white" id="realisations">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><p class="eyebrow" style="color:{{ accent }}">Portfolio</p><h2>Réalisations {{ pole.nom }}</h2></div>
+      <a href="{% url 'realisations:liste' %}?pole={{ pole.code }}" class="link-arrow">Voir toutes <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="grid grid--3">
+      {% for real in realisations %}{% include 'includes/realisation_card.html' %}{% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
+{% include 'includes/cta_band.html' with titre="Parlons de votre projet" pole_code=pole.code %}
+
+{% endwith %}
 {% endblock %}
+
+{% block modals %}{% if videos %}{% include 'includes/video_modal.html' %}{% endif %}{% endblock %}

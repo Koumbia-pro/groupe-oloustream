@@ -1,8 +1,12 @@
-from django.contrib import admin
-from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from django.views.generic import TemplateView
+from django.contrib import admin
+from django.contrib.sitemaps.views import sitemap
+from django.urls import include, path
+
+from core.sitemaps import SITEMAPS
+from core.views import robots_txt
+from poles.views import wadjo_tv
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -12,19 +16,19 @@ urlpatterns = [
     path('actualites/', include('actualites.urls')),
     path('contact/', include('contact.urls')),
     path('formations/', include('formations.urls')),
+    path('wadjo-tv/', wadjo_tv, name='wadjo_tv'),
     path('ckeditor/', include('ckeditor_uploader.urls')),
-    # Route directe pour Wadjo TV
-    path('wadjo-tv/', TemplateView.as_view(template_name='wadjo/wadjo_tv.html'), name='wadjo_tv'),
+    path('sitemap.xml', sitemap, {'sitemaps': SITEMAPS}, name='sitemap'),
+    path('robots.txt', robots_txt, name='robots_txt'),
 ]
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 
-# Personnaliser l'admin
-admin.site.site_header = "Groupe OLOUSTREAM - Administration"
-admin.site.site_title = "OLOUSTREAM Admin"
-admin.site.index_title = "Tableau de bord"
+# Personnalisation de l'administration
+admin.site.site_header = 'Groupe OLOUSTREAM — Administration'
+admin.site.site_title = 'OLOUSTREAM Admin'
+admin.site.index_title = 'Tableau de bord'
 
 # Pages d'erreur personnalisées
 handler404 = 'core.views.page_404'

@@ -1,0 +1,18 @@
+<a href="{{ real.get_absolute_url }}" class="card reveal">
+  <div class="card__media">
+    {% if real.image_principale %}<img src="{{ real.image_principale.url }}" alt="" loading="lazy" decoding="async" />{% endif %}
+    {% if real.categorie %}<span class="card__badge">{{ real.categorie.nom }}</span>{% elif real.pole %}<span class="card__badge">{{ real.pole.nom }}</span>{% endif %}
+  </div>
+  <div class="card__body">
+    <div class="card__meta">
+      <span><i class="bi bi-calendar3" aria-hidden="true"></i>{{ real.annee }}</span>
+      {% if real.lieu %}<span><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ real.lieu }}</span>{% endif %}
+    </div>
+    <h3 class="card__title">{{ real.titre }}</h3>
+    <p class="card__text">{{ real.description_courte|truncatewords:22 }}</p>
+    <div class="card__footer">
+      <span class="muted" style="font-size:.85rem"><i class="bi bi-building" aria-hidden="true"></i> {{ real.client }}</span>
+      <span class="link-arrow">Voir <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </div>
+  </div>
+</a>

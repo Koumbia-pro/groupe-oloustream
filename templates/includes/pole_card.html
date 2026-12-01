@@ -1,0 +1,16 @@
+{% load site_tags %}
+<a href="{{ pole.get_absolute_url }}" class="card pole-card reveal" style="--accent: {{ pole.couleur_principale|couleur_sure }}">
+  <div class="card__media">
+    <img src="{% image_pole pole 800 %}" alt="" loading="lazy" decoding="async" />
+    <span class="pole-card__icon" aria-hidden="true"><i class="bi {{ pole.icone|icone_sure }}"></i></span>
+  </div>
+  <div class="card__body">
+    <h3 class="card__title">{{ pole.nom }}</h3>
+    <p class="pole-card__sub">{{ pole.sous_titre }}</p>
+    <p class="card__text">{{ pole.description_courte|truncatewords:26 }}</p>
+    <div class="card__footer">
+      {% if pole.services_actifs %}<span class="muted" style="font-size:.85rem">{{ pole.services_actifs|length }} service{{ pole.services_actifs|length|pluralize }}</span>{% else %}<span></span>{% endif %}
+      <span class="link-arrow">Découvrir <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+    </div>
+  </div>
+</a>

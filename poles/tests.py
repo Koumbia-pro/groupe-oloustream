@@ -1,3 +1,1 @@
-from django.test import TestCase
-
-# Create your tests here.
+# Les tests du site sont regroupés dans core/tests.py.

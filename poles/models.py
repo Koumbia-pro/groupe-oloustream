@@ -2,6 +2,8 @@ from django.db import models
 from django.urls import reverse
 from ckeditor.fields import RichTextField
 
+from core.utils import extraire_id_youtube, url_integration_video
+
 
 class Pole(models.Model):
     """Les pôles du Groupe OLOUSTREAM"""
@@ -230,16 +232,25 @@ class VideoWadjoTV(models.Model):
     def __str__(self):
         return self.titre
     
+    def save(self, *args, **kwargs):
+        # Renseigner automatiquement l'identifiant YouTube à partir de l'URL
+        if not self.video_id:
+            youtube_id = extraire_id_youtube(self.url_video)
+            if youtube_id:
+                self.video_id = youtube_id
+                self.type_video = 'youtube'
+        super().save(*args, **kwargs)
+
     def get_embed_url(self):
-        """Retourne l'URL d'intégration de la vidéo"""
+        """URL intégrable dans une iframe, ou None si la plateforme n'est pas gérée."""
         if self.type_video == 'youtube' and self.video_id:
-            return f"https://www.youtube.com/embed/{self.video_id}"
-        return self.url_video
-    
+            return f"https://www.youtube-nocookie.com/embed/{self.video_id}?rel=0&autoplay=1"
+        return url_integration_video(self.url_video)
+
     def get_thumbnail_url(self):
-        """Retourne la miniature YouTube automatique"""
-        if self.type_video == 'youtube' and self.video_id:
-            return f"https://img.youtube.com/vi/{self.video_id}/maxresdefault.jpg"
+        """Miniature téléversée, sinon miniature YouTube automatique."""
         if self.thumbnail:
             return self.thumbnail.url
+        if self.type_video == 'youtube' and self.video_id:
+            return f"https://i.ytimg.com/vi/{self.video_id}/hqdefault.jpg"
         return None

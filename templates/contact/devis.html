@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static site_tags %}
+
+{% block contenu %}
+
+<section class="hero hero--page hero--compact">
+  <div class="hero__media" aria-hidden="true">
+    <img src="{% illustration 'regie' 1600 %}" srcset="{% illustration 'regie' 800 %} 800w, {% illustration 'regie' 1600 %} 1600w" sizes="100vw" alt="" fetchpriority="high" />
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <nav aria-label="Fil d'Ariane"><ol class="breadcrumb"><li><a href="{% url 'core:accueil' %}">Accueil</a></li><li><a href="{% url 'contact:contact' %}">Contact</a></li><li aria-current="page">Demande de devis</li></ol></nav>
+      <p class="eyebrow">Gratuit &amp; sans engagement</p>
+      <h1>Demandez votre <span class="accent">devis</span></h1>
+      <p class="lead mb-0">Décrivez votre projet en quelques minutes : nous revenons vers vous avec une proposition adaptée.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper">
+  <div class="container split split--sidebar">
+    <div class="form-card">
+      <form method="post" action="{% url 'contact:devis' %}" novalidate data-submit-lock>
+        {% csrf_token %}
+        <h2 style="font-size:1.2rem">1. Votre projet</h2>
+        <div class="form-grid mb-4">
+          {% include 'includes/field.html' with field=form.service full=True %}
+          {% include 'includes/field.html' with field=form.description_projet full=True %}
+          {% include 'includes/field.html' with field=form.date_souhaitee %}
+          {% include 'includes/field.html' with field=form.lieu %}
+          {% include 'includes/field.html' with field=form.budget full=True %}
+        </div>
+        <h2 style="font-size:1.2rem">2. Vos coordonnées</h2>
+        <div class="form-grid">
+          {% include 'includes/field.html' with field=form.prenom %}
+          {% include 'includes/field.html' with field=form.nom %}
+          {% include 'includes/field.html' with field=form.email %}
+          {% include 'includes/field.html' with field=form.telephone %}
+          {% include 'includes/field.html' with field=form.organisation full=True %}
+          {% include 'includes/form_commun.html' %}
+        </div>
+        <div class="form-footer">
+          <small><span style="color:var(--brand)">*</span> Champs obligatoires</small>
+          <button type="submit" class="btn"><i class="bi bi-send" aria-hidden="true"></i>Envoyer ma demande</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="sidebar" aria-label="Comment ça marche">
+      <div class="panel">
+        <h2>Comment ça se passe ?</h2>
+        <ol class="checklist" style="counter-reset:none">
+          <li>Nous étudions votre demande</li>
+          <li>Un conseiller vous contacte pour préciser le besoin</li>
+          <li>Vous recevez une proposition détaillée</li>
+        </ol>
+      </div>
+      <div class="panel panel--dark">
+        <h2 style="color:#fff">Besoin d'une réponse rapide ?</h2>
+        <p>Appelez-nous ou écrivez-nous directement.</p>
+        <div style="display:grid;gap:10px">
+          {% if site.telephone %}<a href="tel:{{ site.telephone_lien }}" class="btn btn--outline-light btn--block"><i class="bi bi-telephone" aria-hidden="true"></i>{{ site.telephone }}</a>{% endif %}
+          {% if site.whatsapp_lien %}<a href="{{ site.whatsapp_lien }}" target="_blank" rel="noopener" class="btn btn--whatsapp btn--block"><i class="bi bi-whatsapp" aria-hidden="true"></i>WhatsApp</a>{% endif %}
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% endblock %}

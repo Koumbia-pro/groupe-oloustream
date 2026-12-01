@@ -1,134 +1,67 @@
 {% extends 'base.html' %}
-{% load static %}
-
-{% block titre %}Nos Pôles — Groupe OLOUSTREAM{% endblock %}
+{% load static site_tags %}
 
 {% block contenu %}
 
-<section class="banniere-page">
-  <div class="container">
-    <span class="badge-section">Notre écosystème</span>
-    <h1>Nos <span>Pôles</span> d'Excellence</h1>
-    <p style="color:rgba(255,255,255,0.65);max-width:600px;
-              margin:15px 0 25px;line-height:1.8;">
-      Cinq entités complémentaires au service de vos projets.
-      Cliquez sur un pôle pour découvrir ses services en détail.
-    </p>
-    <div class="fil-ariane">
-      <a href="{% url 'core:accueil' %}">
-        <i class="bi bi-house-fill"></i> Accueil
-      </a>
-      <span class="separateur-fil">›</span>
-      <span>Nos Pôles</span>
+<section class="hero hero--page">
+  <div class="hero__media" aria-hidden="true">
+    <img src="{% illustration 'regie' 1600 %}" srcset="{% illustration 'regie' 800 %} 800w, {% illustration 'regie' 1600 %} 1600w" sizes="100vw" alt="" fetchpriority="high" />
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <nav aria-label="Fil d'Ariane"><ol class="breadcrumb"><li><a href="{% url 'core:accueil' %}">Accueil</a></li><li aria-current="page">Nos pôles</li></ol></nav>
+      <p class="eyebrow">Notre écosystème</p>
+      <h1>Nos pôles <span class="accent">d'excellence</span></h1>
+      <p class="lead">Des entités complémentaires qui travaillent ensemble pour couvrir l'ensemble de vos besoins : produire, diffuser, communiquer, sécuriser et former.</p>
     </div>
   </div>
 </section>
 
-<section style="padding:var(--section-padding);
-                background:var(--couleur-greige);">
+<section class="section section--paper">
   <div class="container">
-
-    <div class="row g-4">
-      {% for pole in poles %}
-      <div class="col-lg-6 animer-entree delai-{{ forloop.counter }}">
-        <div class="pole-liste-carte">
-
-          <!-- En-tête pôle -->
-          <div class="pole-liste-header"
-               style="background:linear-gradient(135deg,
-               {{ pole.couleur_principale }},
-               {{ pole.couleur_secondaire }});">
-            <div class="pole-liste-icone">
-              <i class="bi {{ pole.icone }}"></i>
-            </div>
-            <div class="pole-liste-identity">
-              <h2 class="pole-liste-nom">{{ pole.nom }}</h2>
-              <p class="pole-liste-sous-titre">{{ pole.sous_titre }}</p>
-            </div>
+    {% for pole in poles %}
+    <article class="pole-row reveal" style="--accent: {{ pole.couleur_principale|couleur_sure }}" id="{{ pole.slug }}">
+      <div class="pole-row__media">
+        <img src="{% image_pole pole 1600 %}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" decoding="async" />
+      </div>
+      <div class="pole-row__body">
+        <div class="pole-row__head">
+          <span class="pole-row__icon" aria-hidden="true"><i class="bi {{ pole.icone|icone_sure }}"></i></span>
+          <div>
+            <h2>{{ pole.nom }}</h2>
+            <p class="pole-row__sub mb-0">{{ pole.sous_titre }}</p>
           </div>
+        </div>
+        <p class="muted">{{ pole.description_courte }}</p>
 
-          <!-- Corps -->
-          <div class="pole-liste-corps">
-            <p class="pole-liste-description">
-              {{ pole.description_courte }}
-            </p>
+        {% if pole.services_actifs %}
+        <ul class="tags" aria-label="Services de {{ pole.nom }}">
+          {% for service in pole.services_actifs|slice:":6" %}
+          <li class="tag">{% if service.icone %}<i class="bi {{ service.icone|icone_sure }}" aria-hidden="true"></i>{% endif %}{{ service.nom }}</li>
+          {% endfor %}
+          {% if pole.services_actifs|length > 6 %}<li class="tag">+{{ pole.services_actifs|length|add:"-6" }} autres</li>{% endif %}
+        </ul>
+        {% endif %}
 
-            <!-- Services -->
-            {% if pole.services.all %}
-            <div class="pole-services-liste">
-              {% for service in pole.services.all|slice:":6" %}
-              <span class="service-tag">
-                {% if service.icone %}
-                <i class="bi {{ service.icone }}"></i>
-                {% endif %}
-                {{ service.nom }}
-              </span>
-              {% endfor %}
-              {% if pole.services.count > 6 %}
-              <span class="service-tag service-tag-plus">
-                +{{ pole.services.count|add:"-6" }} autres
-              </span>
-              {% endif %}
-            </div>
-            {% endif %}
+        {% if pole.signature %}<p class="pole-row__signature">« {{ pole.signature }} »</p>{% endif %}
 
-            <!-- Signature -->
-            {% if pole.signature %}
-            <div class="pole-liste-signature">
-              <i class="bi bi-quote"></i>
-              {{ pole.signature }}
-            </div>
-            {% endif %}
-
-            <!-- Boutons -->
-            <div class="pole-liste-boutons">
-              <a href="{{ pole.get_absolute_url }}"
-                 class="btn-oloustream btn-principal">
-                <i class="bi bi-arrow-right-circle-fill"></i>
-                {{ pole.bouton1_texte }}
-              </a>
-              <a href="{% url 'contact:contact' %}?pole={{ pole.code }}"
-                 class="btn-oloustream btn-contour-bordeaux">
-                <i class="bi bi-send-fill"></i>
-                {{ pole.bouton2_texte }}
-              </a>
-            </div>
-          </div>
-
+        <div class="btn-group">
+          <a href="{{ pole.get_absolute_url }}" class="btn" style="--btn-bg:var(--accent);--btn-bd:var(--accent)">{{ pole.bouton1_texte|default:"Découvrir" }} <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <a href="{% url 'contact:devis' %}?pole={{ pole.code }}" class="btn btn--outline">{{ pole.bouton2_texte|default:"Demander un devis" }}</a>
         </div>
       </div>
-      {% empty %}
-      <!-- Message si aucun pôle -->
-      <div class="col-12 text-center py-5">
-        <i class="bi bi-grid" style="font-size:4rem;
-                                      color:rgba(0,0,0,0.1);"></i>
-        <p style="color:var(--couleur-texte-clair);margin-top:15px;">
-          Les pôles seront disponibles prochainement.
-        </p>
-      </div>
-      {% endfor %}
+    </article>
+    {% empty %}
+    <div class="empty">
+      <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+      <h2 class="h3" style="font-size:1.3rem">Aucun pôle publié pour le moment</h2>
+      <p>La présentation de nos pôles sera disponible très prochainement. En attendant, notre équipe répond à toutes vos questions.</p>
+      <a href="{% url 'contact:contact' %}" class="btn btn--dark">Nous contacter</a>
     </div>
-
+    {% endfor %}
   </div>
 </section>
 
-<!-- CTA -->
-<section class="section-cta-final">
-  <div class="container text-center">
-    <h2 class="cta-final-titre">
-      Vous ne savez pas quel pôle<br/>correspond à votre besoin ?
-    </h2>
-    <p class="cta-final-sous-titre">
-      Contactez-nous directement, notre équipe vous orientera.
-    </p>
-    <a href="{% url 'contact:contact' %}"
-       class="btn-oloustream"
-       style="background:white;color:var(--couleur-bordeaux);
-              font-weight:700;padding:16px 40px;">
-      <i class="bi bi-chat-dots-fill"></i>
-      Nous contacter
-    </a>
-  </div>
-</section>
+{% include 'includes/cta_band.html' with titre="Vous ne savez pas quel pôle correspond à votre besoin ?" texte="Décrivez-nous votre projet : nous vous orientons vers la bonne équipe et vous répondons rapidement." %}
 
 {% endblock %}
