@@ -1,482 +1,259 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static site_tags %}
 
-{% block titre %}
-Groupe OLOUSTREAM — Portail des solutions audiovisuelles, digitales et intelligentes
+{% block titre %}{{ site.nom }} — Solutions audiovisuelles, digitales, médiatiques et intelligentes{% endblock %}
+
+{% block head_extra %}
+<link rel="preload" as="image" href="{% illustration 'hero' 1600 %}" imagesrcset="{% illustration 'hero' 800 %} 800w, {% illustration 'hero' 1600 %} 1600w" imagesizes="100vw" />
 {% endblock %}
 
 {% block contenu %}
 
-<!-- ==========================================
-     HERO SECTION AVEC IMAGE DE FOND
-     ========================================== -->
-<section class="hero">
-
-  <!-- Image de fond -->
-  <div class="hero-bg">
-    <img src="{% static 'images/hero/hero-bg.png' %}"
-         alt="Groupe OLOUSTREAM" />
+<!-- HÉROS -->
+<section class="hero hero--home">
+  {% if slides %}
+  <div class="hero-slides" aria-hidden="true">
+    {% for slide in slides %}<img src="{{ slide.image.url }}" alt="" class="{% if forloop.first %}is-active{% endif %}" {% if not forloop.first %}loading="lazy"{% endif %} />{% endfor %}
   </div>
-  <div class="hero-overlay"></div>
+  {% else %}
+  <div class="hero__media" aria-hidden="true">
+    <img src="{% illustration 'hero' 1600 %}" srcset="{% illustration 'hero' 800 %} 800w, {% illustration 'hero' 1600 %} 1600w" sizes="100vw" alt="" fetchpriority="high" />
+  </div>
+  {% endif %}
 
-  <div class="container">
-    <div class="hero-content">
-
-      <div class="hero-subtitle">Le portail des solutions</div>
-
-      <h1 class="hero-title">
-        AUDIOVISUELLES, DIGITALES,
-        MÉDIATIQUES ET INTELLIGENTES
-        <span class="rouge">DU GROUPE OLOUSTREAM</span>
-      </h1>
-
-      <p class="hero-description">
-        Un écosystème africain de solutions audiovisuelles, digitales,
-        sécuritaires, médiatiques et de formation au service
-        des organisations ambitieuses.
-      </p>
-
-      <div class="hero-slogan">
-        Créer. Produire. Connecter. Sécuriser. Transmettre.
-      </div>
-
-      <div class="hero-buttons">
-        <a href="{% url 'poles:liste' %}" class="btn-hero primary">
-          <span class="btn-hero-icon"><i class="bi bi-compass"></i></span>
-          DÉCOUVRIR L'ÉCOSYSTÈME
-        </a>
-        <a href="{% url 'contact:contact' %}?objet=devis" class="btn-hero">
-          <span class="btn-hero-icon"><i class="bi bi-file-earmark-text"></i></span>
-          DEMANDER UN DEVIS
-        </a>
-        <a href="{% url 'poles:detail' slug='wadjo-tv' %}" class="btn-hero">
-          <span class="btn-hero-icon"><i class="bi bi-play-fill"></i></span>
-          VISITER WADJO TV
-        </a>
-        <a href="{% url 'contact:contact' %}" class="btn-hero">
-          <span class="btn-hero-icon"><i class="bi bi-headset"></i></span>
-          NOUS CONTACTER
-        </a>
-      </div>
-
+  <div class="container hero__inner">
+    <div class="hero__content">
+      {% if slides %}
+        {% for slide in slides %}
+        <div class="hero-slide-text" {% if not forloop.first %}hidden{% endif %}>
+          <p class="eyebrow">{{ site.nom }}</p>
+          {% if forloop.first %}<h1>{{ slide.titre }}</h1>{% else %}<p class="h1" style="font-family:var(--font-display);font-weight:800;font-size:clamp(2.3rem,6vw,4.6rem);line-height:1.1;margin:0 0 20px">{{ slide.titre }}</p>{% endif %}
+          {% if slide.sous_titre %}<p class="lead">{{ slide.sous_titre }}</p>{% endif %}
+          <div class="btn-group">
+            <a href="{{ slide.bouton1_lien }}" class="btn"><i class="bi bi-compass" aria-hidden="true"></i>{{ slide.bouton1_texte }}</a>
+            {% if slide.bouton2_texte and slide.bouton2_lien %}<a href="{{ slide.bouton2_lien }}" class="btn btn--outline-light">{{ slide.bouton2_texte }}</a>{% endif %}
+          </div>
+        </div>
+        {% endfor %}
+        {% if slides|length > 1 %}
+        <div class="hero-dots" role="group" aria-label="Choisir la diapositive">
+          {% for slide in slides %}<button type="button" aria-label="Diapositive {{ forloop.counter }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}
+        </div>
+        {% endif %}
+      {% else %}
+        <p class="eyebrow">Le portail des solutions du {{ site.nom }}</p>
+        <h1>Audiovisuel, digital, médias <span class="accent">&amp; sécurité</span> au service de vos ambitions</h1>
+        <p class="lead">{{ site.description_courte }}</p>
+        {% if site.slogan %}<p class="hero__slogan">{{ site.slogan }}</p>{% endif %}
+        <div class="btn-group">
+          <a href="{% url 'poles:liste' %}" class="btn"><i class="bi bi-compass" aria-hidden="true"></i>Découvrir l'écosystème</a>
+          <a href="{% url 'contact:devis' %}" class="btn btn--outline-light"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Demander un devis</a>
+        </div>
+      {% endif %}
     </div>
   </div>
 </section>
 
 
-<!-- ==========================================
-     NOS PÔLES D'EXPERTISE
-     ========================================== -->
-<section class="section-poles">
+<!-- PÔLES -->
+<section class="section section--paper" id="poles">
   <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Notre écosystème</p>
+        <h2>Des pôles d'expertise <span class="accent">complémentaires</span></h2>
+        <p class="lead">Un interlocuteur unique pour produire, diffuser, communiquer, sécuriser et former.</p>
+      </div>
+      <a href="{% url 'poles:liste' %}" class="link-arrow">Tous nos pôles <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
 
-    <h2 class="section-title">
-      NOS <span class="rouge">PÔLES</span> D'EXPERTISE
-    </h2>
-    <div class="section-title-line"></div>
-
+    {% if poles %}
     <div class="poles-grid">
+      {% for pole in poles %}{% include 'includes/pole_card.html' %}{% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">
+      <i class="bi bi-grid-1x2" aria-hidden="true"></i>
+      <h3>Nos pôles arrivent bientôt</h3>
+      <p>La présentation détaillée de nos pôles d'expertise sera publiée très prochainement.</p>
+      <a href="{% url 'contact:contact' %}" class="btn btn--dark">Nous contacter</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
 
-      <a href="{% url 'poles:detail' slug='oloustream' %}" class="pole-card">
-        <div>
-          <div class="pole-icon">
-            <i class="bi bi-play-fill"></i>
-          </div>
-          <div class="pole-name">OLOUSTREAM</div>
-          <div class="pole-desc">
-            Production Audiovisuelle &<br/>Diffusion Numérique
-          </div>
-        </div>
-        <span class="pole-btn">DÉCOUVRIR →</span>
-      </a>
 
-      <a href="{% url 'poles:detail' slug='la-gazelle' %}" class="pole-card">
-        <div>
-          <div class="pole-icon" style="background:#C9A84C;">
-            <i class="bi bi-lightning-charge-fill"></i>
-          </div>
-          <div class="pole-name">LA GAZELLE</div>
-          <div class="pole-desc">
-            Agence Web Marketing,<br/>
-            Communication Digitale & Éditions
-          </div>
-        </div>
-        <span class="pole-btn">DÉCOUVRIR →</span>
-      </a>
-
-      <a href="{% url 'poles:detail' slug='wadjo-tv' %}" class="pole-card">
-        <div>
-          <div class="pole-icon">
-            <i class="bi bi-tv-fill"></i>
-          </div>
-          <div class="pole-name">WADJO<span style="color:var(--rouge);">TV</span></div>
-          <div class="pole-desc">
-            Média Digital &<br/>WebTV à Impact
-          </div>
-        </div>
-        <span class="pole-btn">DÉCOUVRIR →</span>
-      </a>
-
-      <a href="{% url 'poles:detail' slug='sentrio' %}" class="pole-card">
-        <div>
-          <div class="pole-icon" style="background:#1B4332;">
-            <i class="bi bi-shield-fill-check"></i>
-          </div>
-          <div class="pole-name">SENTRIO</div>
-          <div class="pole-desc">
-            Solutions de Sécurité<br/>Intelligente
-          </div>
-        </div>
-        <span class="pole-btn">DÉCOUVRIR →</span>
-      </a>
-
-      <a href="{% url 'poles:detail' slug='expertia-academy' %}" class="pole-card">
-        <div>
-          <div class="pole-icon" style="background:#6C3082;">
-            <i class="bi bi-mortarboard-fill"></i>
-          </div>
-          <div class="pole-name">
-            EXPERTIA
-            <small style="display:block;font-size:0.7rem;margin-top:2px;">ACADEMY</small>
-          </div>
-          <div class="pole-desc">
-            Formation Professionnelle<br/>& Insertion
-          </div>
-        </div>
-        <span class="pole-btn">DÉCOUVRIR →</span>
-      </a>
-
+<!-- À PROPOS -->
+<section class="section section--white">
+  <div class="container split">
+    <div class="framed reveal">
+      <img src="{% illustration 'groupe-studio' 1600 %}" srcset="{% illustration 'groupe-studio' 800 %} 800w, {% illustration 'groupe-studio' 1600 %} 1600w" sizes="(max-width: 960px) 100vw, 50vw" alt="Studio de production audiovisuelle" loading="lazy" decoding="async" />
+      <div class="framed__badge">
+        <i class="bi bi-broadcast-pin" aria-hidden="true"></i>
+        <div><strong>Produire. Diffuser. Transmettre.</strong><span>Des équipes intégrées, de l'idée à la diffusion.</span></div>
+      </div>
+    </div>
+    <div class="reveal" style="--delay:.1s">
+      <p class="eyebrow">Qui sommes-nous</p>
+      <h2>Un groupe panafricain, <span class="accent">une vision intégrée</span></h2>
+      <p class="lead">Le {{ site.nom }} accompagne institutions, entreprises, ONG, médias et talents dans la réalisation de leurs projets et la diffusion de leurs messages à forte valeur ajoutée.</p>
+      <ul class="checklist mt-3 mb-4">
+        <li>Production audiovisuelle et live streaming de qualité professionnelle</li>
+        <li>Communication digitale, branding et e-réputation</li>
+        <li>Un média à impact qui valorise les initiatives africaines</li>
+        <li>Sécurité intelligente et formation aux métiers de demain</li>
+      </ul>
+      <a href="{% url 'core:groupe' %}" class="btn btn--dark">Découvrir le groupe <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </div>
   </div>
 </section>
 
 
-<!-- ==========================================
-     LE GROUPE EN CHIFFRES
-     ========================================== -->
-<section class="section-chiffres">
+{% if chiffres %}
+<!-- CHIFFRES CLÉS -->
+<section class="section section--dark">
   <div class="container">
-
-    <h2 class="section-title">
-      LE GROUPE <span class="rouge">OLOUSTREAM</span> EN CHIFFRES
-    </h2>
-    <div class="section-title-line"></div>
-
-    <div class="chiffres-grid">
-
-      <div class="chiffre-item">
-        <div class="chiffre-icon"><i class="bi bi-clipboard-check-fill"></i></div>
-        <div class="chiffre-nombre">1 250+</div>
-        <div class="chiffre-label">PROJETS RÉALISÉS</div>
+    <div class="section-head section-head--center reveal">
+      <div>
+        <p class="eyebrow">Notre impact</p>
+        <h2>Le groupe en chiffres</h2>
       </div>
-
-      <div class="chiffre-item">
-        <div class="chiffre-icon"><i class="bi bi-geo-alt-fill"></i></div>
-        <div class="chiffre-nombre">8</div>
-        <div class="chiffre-label">PAYS COUVERTS</div>
+    </div>
+    <div class="stats reveal">
+      {% for c in chiffres %}
+      <div class="stat">
+        <div class="stat__icon"><i class="bi {{ c.icone|icone_sure }}" aria-hidden="true"></i></div>
+        <div class="stat__value">{{ c.nombre }}</div>
+        <div class="stat__label">{{ c.label }}</div>
       </div>
-
-      <div class="chiffre-item">
-        <div class="chiffre-icon"><i class="bi bi-broadcast"></i></div>
-        <div class="chiffre-nombre">5M+</div>
-        <div class="chiffre-label">
-          PERSONNES TOUCHÉES<br/>EN LIVE STREAMING
-        </div>
-      </div>
-
-      <div class="chiffre-item">
-        <div class="chiffre-icon"><i class="bi bi-people-fill"></i></div>
-        <div class="chiffre-nombre">200+</div>
-        <div class="chiffre-label">
-          PARTENARIATS<br/>INSTITUTIONNELS
-        </div>
-      </div>
-
-      <div class="chiffre-item">
-        <div class="chiffre-icon"><i class="bi bi-award-fill"></i></div>
-        <div class="chiffre-nombre">12+</div>
-        <div class="chiffre-label">ANNÉES D'EXPÉRIENCE</div>
-      </div>
-
-      <div class="chiffre-item">
-        <div class="chiffre-icon"><i class="bi bi-mortarboard-fill"></i></div>
-        <div class="chiffre-nombre">3 000+</div>
-        <div class="chiffre-label">
-          JEUNES FORMÉS<br/>OU INSÉRÉS
-        </div>
-      </div>
-
+      {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
 
-<!-- ==========================================
-     RÉALISATIONS & RÉFÉRENCES
-     ========================================== -->
-<section class="section-realisations">
+{% if realisations %}
+<!-- RÉALISATIONS -->
+<section class="section section--paper">
   <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Portfolio</p>
+        <h2>Réalisations &amp; <span class="accent">références</span></h2>
+        <p class="lead">Des projets concrets, des résultats mesurables.</p>
+      </div>
+      <a href="{% url 'realisations:liste' %}" class="link-arrow">Toutes nos réalisations <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="grid grid--3">
+      {% for real in realisations %}{% include 'includes/realisation_card.html' %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 
-    <h2 class="section-title">
-      RÉALISATIONS & <span class="rouge">RÉFÉRENCES</span>
-    </h2>
-    <div class="section-title-line"></div>
 
-    <!-- VOS PHOTOS DE RÉALISATIONS -->
-    <div class="realisations-grid">
-      <div class="real-item">
-        <img src="{% static 'images/realisations/real-1.jpg' %}" alt="Réalisation 1" />
-      </div>
-      <div class="real-item">
-        <img src="{% static 'images/realisations/real-2.jpg' %}" alt="Réalisation 2" />
-      </div>
-      <div class="real-item">
-        <img src="{% static 'images/realisations/real-3.jpg' %}" alt="Réalisation 3" />
-      </div>
-      <div class="real-item">
-        <img src="{% static 'images/realisations/real-4.jpg' %}" alt="Réalisation 4" />
-      </div>
-      <div class="real-item">
-        <img src="{% static 'images/realisations/real-5.jpg' %}" alt="Réalisation 5" />
+<!-- WADJO TV -->
+<section class="section section--dark-2">
+  <div class="container wadjo-teaser">
+    <div class="reveal">
+      <p class="eyebrow">Le média à impact</p>
+      <p class="wadjo-logo" aria-hidden="true">WADJO<span>TV</span></p>
+      <h2 class="visually-hidden">Wadjo TV</h2>
+      <p class="lead">{% if pole_wadjo %}{{ pole_wadjo.description_courte }}{% else %}Wadjo TV donne la parole à l'Afrique qui entreprend, innove et transforme : culture, société, économie, éducation, leadership.{% endif %}</p>
+      <div class="btn-group mt-3">
+        <a href="{% url 'wadjo_tv' %}" class="btn"><i class="bi bi-play-circle" aria-hidden="true"></i>Regarder Wadjo TV</a>
+        <a href="{% url 'contact:contact' %}?objet=wadjo" class="btn btn--outline-light">Proposer un sujet</a>
       </div>
     </div>
-
-    <!-- VOS LOGOS PARTENAIRES -->
-    <div class="partenaires-bar">
-      <div class="partenaire">
-        <img src="{% static 'images/partenaires/1.jpg' %}" alt="UNDP" />
+    {% if videos %}
+    <div class="grid grid--{% if videos|length > 1 %}2{% else %}1{% endif %} reveal" style="--delay:.1s">
+      {% for video in videos %}
+      <div {% if forloop.first and videos|length == 3 %}style="grid-column:1 / -1"{% endif %}>
+        {% include 'includes/video_card.html' with featured=forloop.first %}
       </div>
-      <div class="partenaire">
-        <img src="{% static 'images/partenaires/2.png' %}" alt="UNICEF" />
-      </div>
-      <div class="partenaire">
-        <img src="{% static 'images/partenaires/3.jpeg' %}" alt="Afriland First Bank" />
-      </div>
-      <div class="partenaire">
-        <img src="{% static 'images/partenaires/4.png' %}" alt="BOAD" />
-      </div>
-      <div class="partenaire">
-        <img src="{% static 'images/partenaires/5.jpeg' %}" alt="Coris Bank" />
-      </div>
-      <div class="partenaire">
-        <img src="{% static 'images/partenaires/6.jpg' %}" alt="GIZ" />
-      </div>
-      <div class="partenaire">
-        <img src="{% static 'images/partenaires/7.jpg' %}" alt="Institut" />
-      </div>
+      {% endfor %}
     </div>
-
-    <div class="realisations-cta">
-      <a href="{% url 'realisations:liste' %}">
-        VOIR TOUTES NOS RÉALISATIONS →
-      </a>
+    {% else %}
+    <div class="framed reveal" style="--delay:.1s">
+      <img src="{% illustration 'scene' 1600 %}" srcset="{% illustration 'scene' 800 %} 800w, {% illustration 'scene' 1600 %} 1600w" sizes="(max-width: 960px) 100vw, 60vw" alt="Captation vidéo d'un événement" loading="lazy" decoding="async" />
     </div>
-
+    {% endif %}
   </div>
 </section>
 
 
-<!-- ==========================================
-     WADJO TV - LE MÉDIA À IMPACT
-     ========================================== -->
-<section class="section-wadjo">
+{% if temoignages %}
+<!-- TÉMOIGNAGES -->
+<section class="section section--paper">
   <div class="container">
-    <div class="wadjo-content">
-
-      <div class="wadjo-info">
-        <h2>
-          WADJO TV,<br/>
-          LE MÉDIA À <span class="rouge">IMPACT</span>
-        </h2>
-        <p>
-          Wadjo TV donne la parole à l'Afrique qui entreprend,
-          innove et transforme. Culture, société, économie,
-          éducation, environnement, leadership...
-          Des contenus utiles, inspirants et engagés.
-        </p>
-        <a href="{% url 'poles:detail' slug='wadjo-tv' %}" class="wadjo-btn">
-          DÉCOUVRIR WADJO TV
-        </a>
+    <div class="section-head section-head--center reveal">
+      <div>
+        <p class="eyebrow">Ils nous font confiance</p>
+        <h2>Ce que disent nos clients</h2>
       </div>
-
-      <div class="wadjo-videos-wrapper">
-
-        <div class="wadjo-video-header">
-          <h4>DERNIÈRES VIDÉOS</h4>
-          <a href="#">VOIR TOUTES LES VIDÉOS →</a>
-        </div>
-
-        <div class="wadjo-videos">
-
-          <div class="video-card">
-            <div class="video-thumb">
-              <img src="{% static 'images/videos/video-1.jpg' %}" alt="Vidéo 1" />
-              <div class="video-play"><i class="bi bi-play-fill"></i></div>
-              <span class="video-duration">12:46</span>
-            </div>
-            <div class="video-info">
-              <h5>L'entrepreneuriat des jeunes au cœur du développement</h5>
-            </div>
-          </div>
-
-          <div class="video-card">
-            <div class="video-thumb">
-              <img src="{% static 'images/videos/video-2.jpg' %}" alt="Vidéo 2" />
-              <div class="video-play"><i class="bi bi-play-fill"></i></div>
-              <span class="video-duration">15:30</span>
-            </div>
-            <div class="video-info">
-              <h5>Innovation technologique : Panorama africain</h5>
-            </div>
-          </div>
-
-          <div class="video-card">
-            <div class="video-thumb">
-              <img src="{% static 'images/videos/video-3.jpg' %}" alt="Vidéo 3" />
-              <div class="video-play"><i class="bi bi-play-fill"></i></div>
-              <span class="video-duration">10:30</span>
-            </div>
-            <div class="video-info">
-              <h5>Environnement : Agir aujourd'hui pour demain</h5>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-
+    </div>
+    <div class="grid grid--3">
+      {% for t in temoignages %}
+      <figure class="quote reveal" style="--delay:{{ forloop.counter0 }}00ms">
+        <div class="quote__stars" aria-label="Note : {{ t.note }} sur 5">{% for i in "12345" %}<i class="bi {% if forloop.counter <= t.note %}bi-star-fill{% else %}bi-star{% endif %}" aria-hidden="true"></i>{% endfor %}</div>
+        <blockquote>{{ t.texte }}</blockquote>
+        <figcaption>
+          {% if t.photo %}<img src="{{ t.photo.url }}" alt="" loading="lazy" />{% else %}<span class="avatar" aria-hidden="true">{{ t.nom|slice:":1" }}</span>{% endif %}
+          <div><strong>{{ t.nom }}</strong><span>{{ t.poste }}</span></div>
+        </figcaption>
+      </figure>
+      {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
 
-<!-- ==========================================
-     ACTUALITÉS DU GROUPE
-     ========================================== -->
-<section class="section-actualites">
+{% if articles %}
+<!-- ACTUALITÉS -->
+<section class="section section--white">
   <div class="container">
-
-    <div class="actualites-header">
-      <h2>ACTUALITÉS DU <span class="rouge">GROUPE</span></h2>
-      <a href="{% url 'actualites:liste' %}">
-        VOIR TOUTES LES ACTUALITÉS →
-      </a>
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow">Actualités</p>
+        <h2>Les dernières nouvelles <span class="accent">du groupe</span></h2>
+      </div>
+      <a href="{% url 'actualites:liste' %}" class="link-arrow">Toutes les actualités <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
     </div>
-
-    <div class="actualites-grid">
-
-      <div class="actu-card">
-        <div class="actu-image">
-          <img src="{% static 'images/actualites/1.jpeg' %}" alt="Actualité 1" />
-          <span class="actu-badge">ÉVÉNEMENT</span>
-        </div>
-        <div class="actu-body">
-          <div class="actu-date">15 MAI 2024</div>
-          <div class="actu-title">
-            OLOUSTREAM assure la production du Sommet International
-            sur l'Entrepreneuriat à Lomé
-          </div>
-        </div>
-      </div>
-
-      <div class="actu-card">
-        <div class="actu-image">
-          <img src="{% static 'images/actualites/2.webp' %}" alt="Actualité 2" />
-          <span class="actu-badge">PARTENARIAT</span>
-        </div>
-        <div class="actu-body">
-          <div class="actu-date">02 MAI 2024</div>
-          <div class="actu-title">
-            Nouveau partenariat entre le Groupe OLOUSTREAM
-            et la GIZ pour la formation des jeunes
-          </div>
-        </div>
-      </div>
-
-      <div class="actu-card">
-        <div class="actu-image">
-          <img src="{% static 'images/actualites/3.jpg' %}" alt="Actualité 3" />
-          <span class="actu-badge">FORMATION</span>
-        </div>
-        <div class="actu-body">
-          <div class="actu-date">28 AVR. 2024</div>
-          <div class="actu-title">
-            EXPERTIA ACADEMY lance une nouvelle session
-            de formation en audiovisuelle
-          </div>
-        </div>
-      </div>
-
-      <div class="actu-card">
-        <div class="actu-image">
-          <img src="{% static 'images/actualites/4.jpg' %}" alt="Actualité 4" />
-          <span class="actu-badge">MÉDIA</span>
-        </div>
-        <div class="actu-body">
-          <div class="actu-date">20 AVR. 2024</div>
-          <div class="actu-title">
-            WADJO TV : une nouvelle émission dédiée
-            aux solutions africaines innovantes
-          </div>
-        </div>
-      </div>
-
+    <div class="grid grid--3">
+      {% for article in articles %}{% include 'includes/article_card.html' %}{% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
 
-<!-- ==========================================
-     BANDE CTA ROUGE
-     ========================================== -->
-<section class="section-cta-band">
+{% if partenaires %}
+<!-- PARTENAIRES -->
+<section class="section section--paper section--tight">
   <div class="container">
-    <div class="cta-band-content">
-
-      <div class="cta-left">
-        <h3>UN PROJET ?<br/>PARLEZ-EN !</h3>
-        <p>
-          Notre équipe est à votre écoute pour vous accompagner
-          dans la réussite de vos projets.
-        </p>
+    <div class="section-head section-head--center reveal">
+      <div>
+        <p class="eyebrow">Partenaires &amp; clients</p>
+        <h2>Ils nous accordent leur confiance</h2>
       </div>
-
-      <div class="cta-item">
-        <div class="cta-item-icon">
-          <i class="bi bi-telephone-fill"></i>
-        </div>
-        <div class="cta-item-text">
-          <div class="label">APPELEZ-NOUS</div>
-          <div class="value">+226 25 65 53 95 </div>
-        </div>
-      </div>
-
-      <div class="cta-item">
-        <div class="cta-item-icon">
-          <i class="bi bi-envelope-fill"></i>
-        </div>
-        <div class="cta-item-text">
-          <div class="label">ÉCRIVEZ-NOUS</div>
-          <div class="value">contact@groupeoloustream.com</div>
-        </div>
-      </div>
-
-      <div class="cta-item">
-        <div class="cta-item-icon">
-          <i class="bi bi-geo-alt-fill"></i>
-        </div>
-        <div class="cta-item-text">
-          <div class="label">RENCONTRONS-NOUS</div>
-          <div class="value">Ouagadougou, Burkina-Faso</div>
-        </div>
-      </div>
-
-      <a href="{% url 'contact:contact' %}" class="btn-envoyer">
-        ENVOYER UN MESSAGE
-      </a>
-
     </div>
+    <ul class="logo-wall reveal">
+      {% for p in partenaires %}
+      <li>
+        {% if p.site_web %}<a href="{{ p.site_web }}" target="_blank" rel="noopener" title="{{ p.nom }}">{% endif %}
+        <img src="{{ p.logo.url }}" alt="{{ p.nom }}" loading="lazy" decoding="async" />
+        {% if p.site_web %}</a>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
   </div>
 </section>
+{% endif %}
+
+{% include 'includes/cta_band.html' %}
 
 {% endblock %}
+
+{% block modals %}{% if videos %}{% include 'includes/video_modal.html' %}{% endif %}{% endblock %}

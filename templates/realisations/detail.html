@@ -1,275 +1,126 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static site_tags %}
 
-{% block titre %}{{ realisation.titre }} — Groupe OLOUSTREAM{% endblock %}
-
-{% block css_extra %}
-<link rel="stylesheet" href="{% static 'css/realisations.css' %}">
-{% endblock %}
+{% block meta_description %}{{ realisation.description_courte|truncatechars:160 }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_image %}{% if realisation.image_principale %}{{ request.scheme }}://{{ request.get_host }}{{ realisation.image_principale.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block contenu %}
 
-<!-- Bannière -->
-<section class="banniere-page"
-         style="background:linear-gradient(135deg,
-         rgba(10,10,10,0.95),rgba(44,44,44,0.9)),
-         url('{{ realisation.image_principale.url }}')
-         center/cover no-repeat;">
-  <div class="container">
-    <div class="row align-items-end">
-      <div class="col-lg-8">
-        {% if realisation.pole %}
-        <span class="badge-section">{{ realisation.pole.nom }}</span>
-        {% endif %}
-        <h1 class="animer-entree">{{ realisation.titre }}</h1>
-        <div class="d-flex align-items-center gap-3 flex-wrap mt-3"
-             style="color:rgba(255,255,255,0.6);font-size:0.88rem;">
-          <span>
-            <i class="bi bi-building" style="color:var(--couleur-bordeaux);"></i>
-            {{ realisation.client }}
-          </span>
-          <span>
-            <i class="bi bi-calendar3" style="color:var(--couleur-bordeaux);"></i>
-            {{ realisation.annee }}
-          </span>
-          {% if realisation.lieu %}
-          <span>
-            <i class="bi bi-geo-alt-fill" style="color:var(--couleur-bordeaux);"></i>
-            {{ realisation.lieu }}
-          </span>
-          {% endif %}
-        </div>
-        <div class="fil-ariane mt-3 animer-entree delai-1">
-          <a href="{% url 'core:accueil' %}">
-            <i class="bi bi-house-fill"></i> Accueil
-          </a>
-          <span class="separateur-fil">›</span>
-          <a href="{% url 'realisations:liste' %}">Réalisations</a>
-          <span class="separateur-fil">›</span>
-          <span>{{ realisation.titre|truncatewords:5 }}</span>
-        </div>
+<section class="hero hero--page">
+  <div class="hero__media" aria-hidden="true">
+    {% if realisation.image_principale %}<img src="{{ realisation.image_principale.url }}" alt="" fetchpriority="high" />{% else %}<img src="{% illustration 'conference' 1600 %}" alt="" />{% endif %}
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <nav aria-label="Fil d'Ariane"><ol class="breadcrumb"><li><a href="{% url 'core:accueil' %}">Accueil</a></li><li><a href="{% url 'realisations:liste' %}">Réalisations</a></li><li aria-current="page">{{ realisation.titre|truncatewords:6 }}</li></ol></nav>
+      <p class="eyebrow">{% if realisation.categorie %}{{ realisation.categorie.nom }}{% elif realisation.pole %}{{ realisation.pole.nom }}{% else %}Réalisation{% endif %}</p>
+      <h1>{{ realisation.titre }}</h1>
+      <div class="hero__meta">
+        <span><i class="bi bi-building" aria-hidden="true"></i>{{ realisation.client }}</span>
+        <span><i class="bi bi-calendar3" aria-hidden="true"></i>{{ realisation.annee }}</span>
+        {% if realisation.lieu %}<span><i class="bi bi-geo-alt" aria-hidden="true"></i>{{ realisation.lieu }}</span>{% endif %}
       </div>
     </div>
   </div>
 </section>
 
+<section class="section section--white">
+  <div class="container split split--sidebar">
+    <article>
+      <p class="lead" style="color:var(--text);font-weight:500">{{ realisation.description_courte }}</p>
 
-<!-- Contenu détail -->
-<section style="padding:var(--section-padding);
-                background:var(--couleur-blanc);">
-  <div class="container">
-    <div class="row g-5">
+      {% if realisation.description_longue %}
+      <div class="detail-block prose">{{ realisation.description_longue|safe }}</div>
+      {% endif %}
 
-      <!-- Contenu principal -->
-      <div class="col-lg-8 animer-gauche">
-
-        <!-- Image principale -->
-        <div class="detail-image-principale">
-          <img src="{{ realisation.image_principale.url }}"
-               alt="{{ realisation.titre }}" />
-        </div>
-
-        <!-- Description courte -->
-        <div class="detail-intro mt-4">
-          <p class="lead-text">{{ realisation.description_courte }}</p>
-        </div>
-
-        <!-- Description longue -->
-        {% if realisation.description_longue %}
-        <div class="detail-contenu mt-4">
-          {{ realisation.description_longue|safe }}
-        </div>
-        {% endif %}
-
-        <!-- Résultats -->
-        {% if realisation.resultat %}
-        <div class="detail-resultat mt-4">
-          <h3>
-            <i class="bi bi-trophy-fill" style="color:var(--couleur-or);"></i>
-            Résultats obtenus
-          </h3>
-          <p>{{ realisation.resultat }}</p>
-        </div>
-        {% endif %}
-
-        <!-- Vidéo -->
-        {% if realisation.url_video %}
-        <div class="detail-video mt-4">
-          <h3>
-            <i class="bi bi-play-circle-fill" style="color:var(--couleur-bordeaux);"></i>
-            Vidéo du projet
-          </h3>
-          <div class="ratio ratio-16x9 mt-3"
-               style="border-radius:var(--radius-md);overflow:hidden;">
-            <iframe src="{{ realisation.url_video }}"
-                    allowfullscreen
-                    allow="autoplay; encrypted-media"></iframe>
-          </div>
-        </div>
-        {% endif %}
-
-        <!-- Galerie -->
-        {% if galerie %}
-        <div class="detail-galerie mt-5">
-          <h3>
-            <i class="bi bi-images" style="color:var(--couleur-bordeaux);"></i>
-            Galerie photos
-          </h3>
-          <div class="row g-3 mt-3">
-            {% for image in galerie %}
-            <div class="col-md-4 col-6">
-              <div class="galerie-item">
-                <img src="{{ image.image.url }}"
-                     alt="{{ image.legende|default:realisation.titre }}"
-                     loading="lazy"
-                     onclick="ouvrirImageGalerie(this.src)" />
-                {% if image.legende %}
-                <span class="galerie-legende">{{ image.legende }}</span>
-                {% endif %}
-              </div>
-            </div>
-            {% endfor %}
-          </div>
-        </div>
-        {% endif %}
-
+      {% if realisation.resultat %}
+      <div class="detail-block result-box">
+        <h2><i class="bi bi-graph-up-arrow" aria-hidden="true" style="color:var(--gold)"></i> Résultats obtenus</h2>
+        <p class="mb-0">{{ realisation.resultat|linebreaksbr }}</p>
       </div>
+      {% endif %}
 
-      <!-- Sidebar -->
-      <div class="col-lg-4 animer-droite">
-        <div class="detail-sidebar">
-
-          <!-- Infos projet -->
-          <div class="sidebar-bloc">
-            <h4 class="sidebar-titre">Informations du projet</h4>
-
-            <div class="sidebar-info-item">
-              <span class="sidebar-info-label">Client</span>
-              <span class="sidebar-info-valeur">{{ realisation.client }}</span>
-            </div>
-
-            <div class="sidebar-info-item">
-              <span class="sidebar-info-label">Année</span>
-              <span class="sidebar-info-valeur">{{ realisation.annee }}</span>
-            </div>
-
-            {% if realisation.pole %}
-            <div class="sidebar-info-item">
-              <span class="sidebar-info-label">Pôle</span>
-              <span class="sidebar-info-valeur">
-                <a href="{{ realisation.pole.get_absolute_url }}"
-                   style="color:var(--couleur-bordeaux);font-weight:600;">
-                  {{ realisation.pole.nom }}
-                </a>
-              </span>
-            </div>
-            {% endif %}
-
-            {% if realisation.categorie %}
-            <div class="sidebar-info-item">
-              <span class="sidebar-info-label">Type</span>
-              <span class="sidebar-info-valeur">
-                {{ realisation.categorie.nom }}
-              </span>
-            </div>
-            {% endif %}
-
-            {% if realisation.lieu %}
-            <div class="sidebar-info-item">
-              <span class="sidebar-info-label">Lieu</span>
-              <span class="sidebar-info-valeur">{{ realisation.lieu }}</span>
-            </div>
-            {% endif %}
-          </div>
-
-          <!-- CTA -->
-          <div class="sidebar-bloc sidebar-cta">
-            <h4 class="sidebar-titre" style="color:white;">
-              Un projet similaire ?
-            </h4>
-            <p style="color:rgba(255,255,255,0.7);font-size:0.88rem;
-                      line-height:1.7;">
-              Contactez notre équipe pour discuter de votre projet.
-            </p>
-            <a href="{% url 'contact:contact' %}?objet=devis"
-               class="btn-oloustream w-100 justify-content-center"
-               style="background:white;color:var(--couleur-bordeaux);
-                      font-weight:700;">
-              <i class="bi bi-send-fill"></i>
-              Demander un devis
-            </a>
-          </div>
-
-        </div>
+      {% if realisation.url_video %}
+      <div class="detail-block">
+        <h2><i class="bi bi-play-circle" aria-hidden="true"></i> En vidéo</h2>
+        {% with embed=realisation.get_video_embed_url %}
+        {% if embed %}
+        <div class="ratio"><iframe src="{{ embed }}" title="Vidéo : {{ realisation.titre }}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        {% else %}
+        <a href="{{ realisation.url_video }}" target="_blank" rel="noopener" class="btn btn--dark"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>Voir la vidéo</a>
+        {% endif %}
+        {% endwith %}
       </div>
+      {% endif %}
 
-    </div>
-
-    <!-- Réalisations similaires -->
-    {% if similaires %}
-    <div class="mt-5 pt-5" style="border-top:1px solid rgba(0,0,0,0.07);">
-      <h3 class="titre-section text-center">
-        Réalisations <span>similaires</span>
-      </h3>
-      <div class="separateur"></div>
-      <div class="row g-4 mt-3">
-        {% for sim in similaires %}
-        <div class="col-lg-4 col-md-6 animer-entree">
-          <a href="{{ sim.get_absolute_url }}"
-             class="carte-realisation-full">
-            <div class="carte-real-image">
-              <img src="{{ sim.image_principale.url }}"
-                   alt="{{ sim.titre }}" loading="lazy" />
-              <div class="carte-real-overlay"></div>
-              <span class="carte-real-annee">{{ sim.annee }}</span>
-            </div>
-            <div class="carte-real-corps">
-              <h3 class="carte-real-titre">{{ sim.titre }}</h3>
-              <div class="carte-real-footer">
-                <span class="carte-real-client">
-                  <i class="bi bi-building"></i> {{ sim.client }}
-                </span>
-                <span class="carte-real-lien">
-                  Voir <i class="bi bi-arrow-right"></i>
-                </span>
-              </div>
-            </div>
-          </a>
-        </div>
-        {% endfor %}
+      {% if galerie %}
+      <div class="detail-block">
+        <h2><i class="bi bi-images" aria-hidden="true"></i> Galerie</h2>
+        <ul class="gallery">
+          {% for image in galerie %}
+          <li>
+            <button type="button" data-lightbox="{{ image.image.url }}" data-caption="{{ image.legende }}" aria-label="Agrandir l'image{% if image.legende %} : {{ image.legende }}{% endif %}">
+              <img src="{{ image.image.url }}" alt="{{ image.legende|default:realisation.titre }}" loading="lazy" decoding="async" />
+            </button>
+          </li>
+          {% endfor %}
+        </ul>
       </div>
-    </div>
-    {% endif %}
+      {% endif %}
 
+      <div class="share">
+        <strong>Partager</strong>
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" aria-label="Partager sur LinkedIn"><i class="bi bi-linkedin" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" aria-label="Partager sur Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+        <a href="https://wa.me/?text={{ realisation.titre|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" aria-label="Partager sur WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+        <button type="button" data-copy-link="{{ request.build_absolute_uri }}" aria-label="Copier le lien"><i class="bi bi-link-45deg" aria-hidden="true"></i></button>
+      </div>
+    </article>
+
+    <aside class="sidebar" aria-label="Fiche projet">
+      <div class="panel">
+        <h2>Fiche projet</h2>
+        <ul class="facts">
+          <li><span><i class="bi bi-building" aria-hidden="true"></i>Client</span><span>{{ realisation.client }}</span></li>
+          <li><span><i class="bi bi-calendar3" aria-hidden="true"></i>Année</span><span>{{ realisation.annee }}</span></li>
+          {% if realisation.pole %}<li><span><i class="bi bi-diagram-3" aria-hidden="true"></i>Pôle</span><span><a href="{{ realisation.pole.get_absolute_url }}" style="color:var(--brand)">{{ realisation.pole.nom }}</a></span></li>{% endif %}
+          {% if realisation.categorie %}<li><span><i class="bi bi-tag" aria-hidden="true"></i>Catégorie</span><span><a href="{% url 'realisations:liste' %}?categorie={{ realisation.categorie.slug }}" style="color:var(--brand)">{{ realisation.categorie.nom }}</a></span></li>{% endif %}
+          {% if realisation.lieu %}<li><span><i class="bi bi-geo-alt" aria-hidden="true"></i>Lieu</span><span>{{ realisation.lieu }}</span></li>{% endif %}
+        </ul>
+      </div>
+      <div class="panel panel--dark">
+        <h2 style="color:#fff">Un projet similaire ?</h2>
+        <p>Nous pouvons vous accompagner avec la même exigence.</p>
+        <a href="{% url 'contact:devis' %}{% if realisation.pole %}?pole={{ realisation.pole.code }}{% endif %}" class="btn btn--block"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Demander un devis</a>
+      </div>
+    </aside>
   </div>
 </section>
+
+{% if similaires %}
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">À découvrir aussi</p><h2>Réalisations similaires</h2></div>
+      <a href="{% url 'realisations:liste' %}" class="link-arrow">Tout le portfolio <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="grid grid--3">
+      {% for real in similaires %}{% include 'includes/realisation_card.html' %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 
 {% endblock %}
 
-{% block js_extra %}
-<script>
-function ouvrirImageGalerie(src) {
-  const modal = document.createElement('div');
-  modal.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;' +
-    'background:rgba(0,0,0,0.9);z-index:9999;display:flex;align-items:center;' +
-    'justify-content:center;cursor:pointer;padding:20px;';
-  modal.onclick = function() { this.remove(); };
-
-  const img = document.createElement('img');
-  img.src = src;
-  img.style.cssText = 'max-width:90%;max-height:90%;object-fit:contain;' +
-    'border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,0.5);';
-
-  const close = document.createElement('div');
-  close.innerHTML = '<i class="bi bi-x-lg"></i>';
-  close.style.cssText = 'position:absolute;top:20px;right:20px;color:white;' +
-    'font-size:1.5rem;cursor:pointer;width:40px;height:40px;display:flex;' +
-    'align-items:center;justify-content:center;background:rgba(255,255,255,0.1);' +
-    'border-radius:50%;';
-
-  modal.appendChild(img);
-  modal.appendChild(close);
-  document.body.appendChild(modal);
-}
-</script>
+{% block modals %}
+{% if galerie %}
+<dialog class="modal modal--image" id="lightbox" aria-label="Visionneuse d'images">
+  <button type="button" class="modal__close" aria-label="Fermer"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+  <button type="button" class="modal__nav modal__nav--prev" aria-label="Image précédente"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+  <figure style="margin:0"><img alt="" /><figcaption></figcaption></figure>
+  <button type="button" class="modal__nav modal__nav--next" aria-label="Image suivante"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+</dialog>
+{% endif %}
 {% endblock %}

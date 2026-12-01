@@ -1,5 +1,26 @@
+from urllib.parse import quote
+
 from django.db import models
 from ckeditor.fields import RichTextField
+
+from core.utils import chiffres_seulement, lien_telephone
+
+# Coordonnées affichées tant que l'administrateur n'a pas renseigné
+# la fiche « Informations Groupe ».
+COORDONNEES_PAR_DEFAUT = {
+    'nom': 'Groupe OLOUSTREAM',
+    'slogan': 'Créer. Produire. Connecter. Sécuriser. Transmettre.',
+    'description_courte': (
+        'Un écosystème africain de solutions audiovisuelles, digitales, '
+        'médiatiques, sécuritaires et de formation au service des '
+        'organisations ambitieuses.'
+    ),
+    'adresse': 'Ouagadougou, Burkina Faso',
+    'telephone': '+226 25 65 53 95',
+    'whatsapp': '+226 25 65 53 95',
+    'email': 'contact@groupeoloustream.com',
+    'horaires': 'Lundi - Vendredi : 08h00 - 18h00',
+}
 
 
 class ChiffreCle(models.Model):
@@ -235,16 +256,55 @@ class InformationGroupe(models.Model):
         # S'assurer qu'il n'y a qu'une seule instance (singleton)
         self.pk = 1
         super().save(*args, **kwargs)
-    
+
     @classmethod
     def get_instance(cls):
-        obj, created = cls.objects.get_or_create(pk=1, defaults={
-            'nom': 'Groupe OLOUSTREAM',
-            'description_courte': 'Un écosystème africain de solutions audiovisuelles, digitales, sécuritaires, médiatiques et de formation.',
-            'description_longue': 'Le Groupe OLOUSTREAM est un écosystème intégré...',
-            'adresse': 'Abidjan, Côte d\'Ivoire',
-            'telephone': '+225 XX XX XX XX XX',
-            'whatsapp': '+225XXXXXXXXXX',
-            'email': 'contact@groupeoloustream.com',
-        })
+        defaults = dict(COORDONNEES_PAR_DEFAUT)
+        defaults['description_longue'] = defaults['description_courte']
+        obj, _ = cls.objects.get_or_create(pk=1, defaults=defaults)
         return obj
+
+    # ---- Aides pour les gabarits ----
+    @property
+    def telephone_lien(self):
+        return lien_telephone(self.telephone)
+
+    @property
+    def whatsapp_lien(self):
+        numero = chiffres_seulement(self.whatsapp)
+        return f'https://wa.me/{numero}' if numero else ''
+
+    @property
+    def horaires_lignes(self):
+        return [ligne.strip() for ligne in (self.horaires or '').splitlines() if ligne.strip()]
+
+    @property
+    def reseaux_sociaux(self):
+        reseaux = [
+            ('Facebook', 'bi-facebook', self.facebook),
+            ('LinkedIn', 'bi-linkedin', self.linkedin),
+            ('YouTube', 'bi-youtube', self.youtube),
+            ('Instagram', 'bi-instagram', self.instagram),
+            ('X (Twitter)', 'bi-twitter-x', self.twitter),
+            ('TikTok', 'bi-tiktok', self.tiktok),
+        ]
+        return [(nom, icone, url) for nom, icone, url in reseaux if url]
+
+    @property
+    def carte_embed_url(self):
+        """URL Google Maps intégrable (coordonnées GPS sinon adresse)."""
+        if self.latitude is not None and self.longitude is not None:
+            requete = f'{self.latitude},{self.longitude}'
+        elif self.adresse:
+            requete = quote(f'{self.nom}, {self.adresse}')
+        else:
+            return ''
+        return f'https://maps.google.com/maps?q={requete}&z=15&output=embed'
+
+    @property
+    def carte_lien(self):
+        if self.latitude is not None and self.longitude is not None:
+            requete = f'{self.latitude},{self.longitude}'
+        else:
+            requete = quote(f'{self.nom}, {self.adresse}')
+        return f'https://www.google.com/maps/search/?api=1&query={requete}'

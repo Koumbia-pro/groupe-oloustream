@@ -1,0 +1,19 @@
+{# Bande d'appel à l'action — variables : titre, texte #}
+<section class="section section--tight section--white">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div>
+        <h2>{{ titre|default:"Un projet ? Parlons-en." }}</h2>
+        <p>{{ texte|default:"Notre équipe étudie votre besoin et vous propose une solution adaptée, avec un devis clair et sans engagement." }}</p>
+      </div>
+      <div class="btn-group">
+        <a href="{% url 'contact:devis' %}{% if pole_code %}?pole={{ pole_code }}{% endif %}" class="btn btn--light"><i class="bi bi-file-earmark-text" aria-hidden="true"></i>Demander un devis</a>
+        {% if site.whatsapp_lien %}
+        <a href="{{ site.whatsapp_lien }}" target="_blank" rel="noopener" class="btn btn--outline-light"><i class="bi bi-whatsapp" aria-hidden="true"></i>WhatsApp</a>
+        {% else %}
+        <a href="{% url 'contact:contact' %}" class="btn btn--outline-light"><i class="bi bi-chat-dots" aria-hidden="true"></i>Nous écrire</a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

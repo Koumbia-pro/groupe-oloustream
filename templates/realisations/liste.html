@@ -1,450 +1,91 @@
 {% extends 'base.html' %}
-{% load static %}
-
-{% block titre %}Nos Réalisations — Groupe OLOUSTREAM{% endblock %}
-
-{% block css_extra %}
-<link rel="stylesheet" href="{% static 'css/realisations.css' %}" />
-{% endblock %}
+{% load static site_tags %}
 
 {% block contenu %}
 
-<!-- ==========================================
-     BANNIÈRE HERO
-     ========================================== -->
-<section class="banniere-realisations">
-
-  <div class="banniere-real-bg">
-    <img src="{% static 'images/realisations-page/banniere.jpg' %}"
-         alt="Nos Réalisations" />
+<section class="hero hero--page">
+  <div class="hero__media" aria-hidden="true">
+    <img src="{% illustration 'conference' 1600 %}" srcset="{% illustration 'conference' 800 %} 800w, {% illustration 'conference' 1600 %} 1600w" sizes="100vw" alt="" fetchpriority="high" />
   </div>
-  <div class="banniere-real-overlay"></div>
-
-  <div class="container">
-
-    <!-- Fil d'Ariane -->
-    <div class="fil-ariane">
-      <a href="{% url 'core:accueil' %}">Accueil</a>
-      <span class="sep">›</span>
-      <span class="actuel">Réalisations</span>
-    </div>
-
-    <div class="banniere-real-content">
-
-      <h1 class="banniere-real-titre">RÉALISATIONS</h1>
-
-      <div class="banniere-real-slogan">
-        <span class="rouge">Des projets concrets.</span>
-        <span class="blanc">Des résultats mesurables.</span>
-      </div>
-
-      <p class="banniere-real-desc">
-        Découvrez une sélection de nos réalisations audiovisuelles, digitales, événementielles,
-        sécuritaires, médiatiques et formatives à travers l'Afrique et au-delà.
-      </p>
-
-      <!-- 3 Points -->
-      <div class="banniere-real-points">
-
-        <div class="real-point">
-          <div class="real-point-icon">
-            <i class="bi bi-award-fill"></i>
-          </div>
-          <div class="real-point-text">
-            <div class="label">EXPERTISE</div>
-            <div class="value">Équipes qualifiées</div>
-          </div>
-        </div>
-
-        <div class="real-point">
-          <div class="real-point-icon">
-            <i class="bi bi-hand-thumbs-up-fill"></i>
-          </div>
-          <div class="real-point-text">
-            <div class="label">ENGAGEMENT</div>
-            <div class="value">Résultats à fort impact</div>
-          </div>
-        </div>
-
-        <div class="real-point">
-          <div class="real-point-icon">
-            <i class="bi bi-lightbulb-fill"></i>
-          </div>
-          <div class="real-point-text">
-            <div class="label">INNOVATION</div>
-            <div class="value">Solutions adaptées</div>
-          </div>
-        </div>
-
-      </div>
-
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <nav aria-label="Fil d'Ariane"><ol class="breadcrumb"><li><a href="{% url 'core:accueil' %}">Accueil</a></li><li aria-current="page">Réalisations</li></ol></nav>
+      <p class="eyebrow">Portfolio</p>
+      <h1>Des projets concrets. <span class="accent">Des résultats mesurables.</span></h1>
+      <p class="lead">Une sélection de nos réalisations audiovisuelles, digitales, événementielles, sécuritaires, médiatiques et formatives, en Afrique et au-delà.</p>
     </div>
   </div>
 </section>
 
-
-<!-- ==========================================
-     BLOC CHIFFRES BLANC (superposé)
-     ========================================== -->
-<section class="section-chiffres-blanc">
+<section class="section section--paper" id="liste">
   <div class="container">
-    <div class="chiffres-blanc-wrapper">
 
-      <div class="chiffre-blanc">
-        <div class="chiffre-blanc-icon"><i class="bi bi-clipboard-check-fill"></i></div>
-        <div>
-          <div class="chiffre-blanc-nombre">1 250+</div>
-          <div class="chiffre-blanc-label">Projets réalisés</div>
-        </div>
-      </div>
-
-      <div class="chiffre-blanc">
-        <div class="chiffre-blanc-icon"><i class="bi bi-globe"></i></div>
-        <div>
-          <div class="chiffre-blanc-nombre">12+</div>
-          <div class="chiffre-blanc-label">Pays couverts</div>
-        </div>
-      </div>
-
-      <div class="chiffre-blanc">
-        <div class="chiffre-blanc-icon"><i class="bi bi-people-fill"></i></div>
-        <div>
-          <div class="chiffre-blanc-nombre">3.5M+</div>
-          <div class="chiffre-blanc-label">Personnes touchées<br/>en live streaming</div>
-        </div>
-      </div>
-
-      <div class="chiffre-blanc">
-        <div class="chiffre-blanc-icon"><i class="bi bi-building-fill"></i></div>
-        <div>
-          <div class="chiffre-blanc-nombre">200+</div>
-          <div class="chiffre-blanc-label">Partenariats<br/>institutionnels</div>
-        </div>
-      </div>
-
-      <div class="chiffre-blanc">
-        <div class="chiffre-blanc-icon"><i class="bi bi-calendar-check-fill"></i></div>
-        <div>
-          <div class="chiffre-blanc-nombre">10+</div>
-          <div class="chiffre-blanc-label">Années d'expérience</div>
-        </div>
-      </div>
-
+    {% if categories or poles|length > 1 %}
+    <div class="toolbar">
+      {% if categories %}
+      <ul class="chips mb-0" aria-label="Filtrer par catégorie">
+        <li><a href="{% url 'realisations:liste' %}#liste" class="chip{% if not categorie_filtre and not pole_filtre %} is-active{% endif %}"{% if not categorie_filtre and not pole_filtre %} aria-current="true"{% endif %}>Tout</a></li>
+        {% for cat in categories %}
+        <li><a href="?categorie={{ cat.slug }}#liste" class="chip{% if categorie_filtre == cat.slug %} is-active{% endif %}"{% if categorie_filtre == cat.slug %} aria-current="true"{% endif %}>{% if cat.icone %}<i class="bi {{ cat.icone|icone_sure }}" aria-hidden="true"></i>{% endif %}{{ cat.nom }} <small>{{ cat.nb }}</small></a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      {% if poles|length > 1 %}
+      <form method="get" action="#liste">
+        <label class="visually-hidden" for="filtre-pole">Filtrer par pôle</label>
+        <select id="filtre-pole" name="pole" class="form-select" data-autosubmit style="min-width:220px">
+          <option value="">Tous les pôles</option>
+          {% for p in poles %}<option value="{{ p.code }}"{% if pole_filtre == p.code %} selected{% endif %}>{{ p.nom }}</option>{% endfor %}
+        </select>
+        <noscript><button type="submit" class="btn btn--sm btn--dark">Filtrer</button></noscript>
+      </form>
+      {% endif %}
     </div>
+    {% endif %}
+
+    {% if page_obj.object_list %}
+    <div class="grid grid--3 mt-3">
+      {% for real in page_obj %}{% include 'includes/realisation_card.html' %}{% endfor %}
+    </div>
+    {% include 'includes/pagination.html' %}
+    {% elif categorie_filtre or pole_filtre %}
+    <div class="empty mt-3">
+      <i class="bi bi-funnel" aria-hidden="true"></i>
+      <h2 style="font-size:1.3rem">Aucune réalisation dans cette sélection</h2>
+      <p>Essayez une autre catégorie ou affichez l'ensemble de notre portfolio.</p>
+      <a href="{% url 'realisations:liste' %}" class="btn btn--dark">Voir toutes les réalisations</a>
+    </div>
+    {% else %}
+    <div class="empty">
+      <i class="bi bi-collection-play" aria-hidden="true"></i>
+      <h2 style="font-size:1.3rem">Notre portfolio arrive bientôt</h2>
+      <p>Nous préparons la présentation détaillée de nos projets. Contactez-nous pour recevoir nos références.</p>
+      <a href="{% url 'contact:contact' %}" class="btn btn--dark">Demander nos références</a>
+    </div>
+    {% endif %}
   </div>
 </section>
 
-
-<!-- ==========================================
-     RÉALISATIONS PAR CATÉGORIE
-     ========================================== -->
-<section class="section-realisations-cat">
+{% if temoignages %}
+<section class="section section--white">
   <div class="container">
-
-    <div class="realisations-cat-header">
-      <h2>NOS RÉALISATIONS PAR CATÉGORIE</h2>
-    </div>
-
-    <!-- Filtres -->
-    <div class="filtres-categories">
-      <button class="filtre-cat actif" data-filter="tout">
-        TOUT
-      </button>
-      <button class="filtre-cat" data-filter="audiovisuel">
-        <i class="bi bi-camera-video-fill"></i>
-        AUDIOVISUEL
-      </button>
-      <button class="filtre-cat" data-filter="evenementiel">
-        <i class="bi bi-people-fill"></i>
-        ÉVÉNEMENTIEL
-      </button>
-      <button class="filtre-cat" data-filter="live-streaming">
-        <i class="bi bi-broadcast"></i>
-        LIVE STREAMING
-      </button>
-      <button class="filtre-cat" data-filter="digital">
-        <i class="bi bi-tv-fill"></i>
-        DIGITAL & COMMUNICATION
-      </button>
-      <button class="filtre-cat" data-filter="formation">
-        <i class="bi bi-mortarboard-fill"></i>
-        FORMATION
-      </button>
-      <button class="filtre-cat" data-filter="securite">
-        <i class="bi bi-shield-fill-check"></i>
-        SÉCURITÉ
-      </button>
-    </div>
-
-    <!-- Grille -->
-    <div class="realisations-grille">
-
-      <!-- Réalisation 1 -->
-      <div class="real-carte" data-cat="audiovisuel">
-        <div class="real-carte-image">
-          <img src="{% static 'images/realisations-page/real-1.jpg' %}" alt="Documentaire" />
-          <span class="real-carte-badge">AUDIOVISUEL</span>
-        </div>
-        <div class="real-carte-body">
-          <h3 class="real-carte-titre">DOCUMENTAIRE INSTITUTIONNEL</h3>
-          <div class="real-carte-client">
-            <strong>Client :</strong> Banque Africaine de Développement
-          </div>
-          <p class="real-carte-desc">
-            Réalisation d'un documentaire institutionnel mettant en lumière
-            les projets de développement en Afrique de l'Ouest.
-          </p>
-          <a href="#" class="real-carte-lien">VOIR DÉTAILS</a>
-        </div>
-      </div>
-
-      <!-- Réalisation 2 -->
-      <div class="real-carte" data-cat="live-streaming">
-        <div class="real-carte-image">
-          <img src="{% static 'images/realisations-page/real-2.jpg' %}" alt="Sommet Africain" />
-          <span class="real-carte-badge">LIVE STREAMING</span>
-        </div>
-        <div class="real-carte-body">
-          <h3 class="real-carte-titre">SOMMET AFRICAIN DE L'INNOVATION</h3>
-          <div class="real-carte-client">
-            <strong>Client :</strong> Union Africaine
-          </div>
-          <p class="real-carte-desc">
-            Diffusion en direct multilingue du sommet sur plusieurs plateformes
-            avec une audience de plus de 500 000 personnes.
-          </p>
-          <a href="#" class="real-carte-lien">VOIR DÉTAILS</a>
-        </div>
-      </div>
-
-      <!-- Réalisation 3 -->
-      <div class="real-carte" data-cat="evenementiel">
-        <div class="real-carte-image">
-          <img src="{% static 'images/realisations-page/real-3.jpg' %}" alt="Gala" />
-          <span class="real-carte-badge">ÉVÉNEMENTIEL</span>
-        </div>
-        <div class="real-carte-body">
-          <h3 class="real-carte-titre">GALA DES ENTREPRISES ÉMERGENTES</h3>
-          <div class="real-carte-client">
-            <strong>Client :</strong> CGECI
-          </div>
-          <p class="real-carte-desc">
-            Organisation technique complète : son, lumière, écrans LED,
-            captation et diffusion.
-          </p>
-          <a href="#" class="real-carte-lien">VOIR DÉTAILS</a>
-        </div>
-      </div>
-
-      <!-- Réalisation 4 -->
-      <div class="real-carte" data-cat="digital">
-        <div class="real-carte-image">
-          <img src="{% static 'images/realisations-page/real-4.jpg' %}" alt="Campagne Digitale" />
-          <span class="real-carte-badge">DIGITAL & COMMUNICATION</span>
-        </div>
-        <div class="real-carte-body">
-          <h3 class="real-carte-titre">CAMPAGNE DIGITALE INTÉGRÉE</h3>
-          <div class="real-carte-client">
-            <strong>Client :</strong> Orange Côte d'Ivoire
-          </div>
-          <p class="real-carte-desc">
-            Stratégie digitale 360°, création de contenus, community
-            management et campagnes sponsorisées.
-          </p>
-          <a href="#" class="real-carte-lien">VOIR DÉTAILS</a>
-        </div>
-      </div>
-
-      <!-- Réalisation 5 -->
-      <div class="real-carte" data-cat="formation">
-        <div class="real-carte-image">
-          <img src="{% static 'images/realisations-page/real-5.jpg' %}" alt="Formation" />
-          <span class="real-carte-badge">FORMATION</span>
-        </div>
-        <div class="real-carte-body">
-          <h3 class="real-carte-titre">PROGRAMME DE FORMATION AUDIOVISUELLE</h3>
-          <div class="real-carte-client">
-            <strong>Client :</strong> UNESCO
-          </div>
-          <p class="real-carte-desc">
-            Conception et mise en œuvre d'un programme de formation
-            pour 150 jeunes aux métiers de l'audiovisuel.
-          </p>
-          <a href="#" class="real-carte-lien">VOIR DÉTAILS</a>
-        </div>
-      </div>
-
-      <!-- Réalisation 6 -->
-      <div class="real-carte" data-cat="securite">
-        <div class="real-carte-image">
-          <img src="{% static 'images/realisations-page/real-6.jpg' %}" alt="Vidéosurveillance" />
-          <span class="real-carte-badge">SÉCURITÉ</span>
-        </div>
-        <div class="real-carte-body">
-          <h3 class="real-carte-titre">SOLUTION DE VIDÉOSURVEILLANCE INTELLIGENTE</h3>
-          <div class="real-carte-client">
-            <strong>Client :</strong> Port Autonome d'Abidjan
-          </div>
-          <p class="real-carte-desc">
-            Installation d'un système de vidéosurveillance intelligent
-            avec supervision centralisée.
-          </p>
-          <a href="#" class="real-carte-lien">VOIR DÉTAILS</a>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- Bouton Voir plus -->
-    <div class="voir-plus-wrapper">
-      <button class="btn-voir-plus">
-        VOIR PLUS DE RÉALISATIONS
-        <span class="btn-icon"><i class="bi bi-arrow-right"></i></span>
-      </button>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ==========================================
-     ILS NOUS FONT CONFIANCE
-     ========================================== -->
-<section class="section-confiance">
-  <div class="container">
-
-    <div class="confiance-header">
-      <h2>ILS NOUS FONT CONFIANCE</h2>
-    </div>
-
-    <!-- Témoignages -->
-    <div class="temoignages-grille">
-
-      <div class="temoignage-item">
-        <div class="temoignage-guillemets">"</div>
-        <p class="temoignage-texte">
-          OLOUSTREAM a su comprendre nos besoins et livrer un travail
-          à la hauteur de nos ambitions.
-        </p>
-        <div class="temoignage-auteur">— BAD —</div>
-      </div>
-
-      <div class="temoignage-item">
-        <div class="temoignage-guillemets">"</div>
-        <p class="temoignage-texte">
-          Une équipe professionnelle, réactive et innovante. Un vrai
-          partenaire de confiance.
-        </p>
-        <div class="temoignage-auteur">— UNESCO —</div>
-      </div>
-
-      <div class="temoignage-item">
-        <div class="temoignage-guillemets">"</div>
-        <p class="temoignage-texte">
-          La qualité de la production et la couverture médiatique ont
-          largement dépassé nos attentes.
-        </p>
-        <div class="temoignage-auteur">— UNION AFRICAINE —</div>
-      </div>
-
-      <div class="temoignage-item">
-        <div class="temoignage-guillemets">"</div>
-        <p class="temoignage-texte">
-          Leur expertise en sécurité électronique nous apporte sérénité
-          et performance.
-        </p>
-        <div class="temoignage-auteur">— PORT AUTONOME D'ABIDJAN —</div>
-      </div>
-
-    </div>
-
-    <!-- Logos partenaires -->
-    <div class="logos-confiance">
-      <div class="logo-confiance">
-        <img src="{% static 'images/partenaires-confiance/union-africaine.png' %}" alt="Union Africaine" />
-      </div>
-      <div class="logo-confiance">
-        <img src="{% static 'images/partenaires-confiance/unesco.png' %}" alt="UNESCO" />
-      </div>
-      <div class="logo-confiance">
-        <img src="{% static 'images/partenaires-confiance/bad.png' %}" alt="BAD" />
-      </div>
-      <div class="logo-confiance">
-        <img src="{% static 'images/partenaires-confiance/unitar.png' %}" alt="UNITAR" />
-      </div>
-      <div class="logo-confiance">
-        <img src="{% static 'images/partenaires-confiance/pnud.png' %}" alt="PNUD" />
-      </div>
-      <div class="logo-confiance">
-        <img src="{% static 'images/partenaires-confiance/orange.png' %}" alt="Orange" />
-      </div>
-      <div class="logo-confiance">
-        <img src="{% static 'images/partenaires-confiance/airtel.png' %}" alt="Airtel" />
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ==========================================
-     BANDE CTA - VOUS AVEZ UN PROJET
-     ========================================== -->
-<section class="section-cta-projet">
-  <div class="container">
-    <div class="cta-projet-content">
-
-      <div class="cta-projet-titre">
-        <h3>
-          VOUS AVEZ UN PROJET ?
-          <span class="fin">Parlons-en dès maintenant</span>
-        </h3>
-      </div>
-
-      <p class="cta-projet-desc">
-        Notre équipe est à votre écoute pour comprendre vos besoins
-        et vous proposer des solutions adaptées à vos objectifs.
-      </p>
-
-      <a href="{% url 'contact:contact' %}?objet=devis" class="btn-cta-projet btn-cta-projet-noir">
-        DEMANDER UN DEVIS
-        <span class="btn-icon"><i class="bi bi-arrow-right"></i></span>
-      </a>
-
-      <a href="{% url 'contact:contact' %}" class="btn-cta-projet btn-cta-projet-outline">
-        NOUS CONTACTER
-        <span class="btn-icon"><i class="bi bi-telephone-fill"></i></span>
-      </a>
-
+    <div class="section-head section-head--center reveal"><div><p class="eyebrow">Ils nous font confiance</p><h2>Ce que disent nos clients</h2></div></div>
+    <div class="grid grid--2">
+      {% for t in temoignages %}
+      <figure class="quote reveal">
+        <div class="quote__stars" aria-label="Note : {{ t.note }} sur 5">{% for i in "12345" %}<i class="bi {% if forloop.counter <= t.note %}bi-star-fill{% else %}bi-star{% endif %}" aria-hidden="true"></i>{% endfor %}</div>
+        <blockquote>{{ t.texte }}</blockquote>
+        <figcaption>
+          {% if t.photo %}<img src="{{ t.photo.url }}" alt="" loading="lazy" />{% else %}<span class="avatar" aria-hidden="true">{{ t.nom|slice:":1" }}</span>{% endif %}
+          <div><strong>{{ t.nom }}</strong><span>{{ t.poste }}</span></div>
+        </figcaption>
+      </figure>
+      {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
 
-{% endblock %}
+{% include 'includes/cta_band.html' with titre="Vous avez un projet ? Parlons-en dès maintenant." %}
 
-{% block js_extra %}
-<script>
-// Filtres catégories
-document.querySelectorAll('.filtre-cat').forEach(function(btn) {
-  btn.addEventListener('click', function() {
-    // Retirer actif de tous les boutons
-    document.querySelectorAll('.filtre-cat').forEach(function(b) {
-      b.classList.remove('actif');
-    });
-    this.classList.add('actif');
-
-    const filtre = this.getAttribute('data-filter');
-    const cartes = document.querySelectorAll('.real-carte');
-
-    cartes.forEach(function(carte) {
-      if (filtre === 'tout') {
-        carte.style.display = '';
-      } else {
-        const cat = carte.getAttribute('data-cat');
-        carte.style.display = (cat === filtre) ? '' : 'none';
-      }
-    });
-  });
-});
-</script>
 {% endblock %}

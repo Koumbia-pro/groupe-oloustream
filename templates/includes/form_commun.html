@@ -1,0 +1,19 @@
+{# Erreurs générales, champ piège anti-robots et consentement #}
+{% if form.non_field_errors %}
+<div class="form-errors field--full" role="alert">
+  <ul>{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+<div class="hp-field" aria-hidden="true">
+  <label for="{{ form.site_web.id_for_label }}">{{ form.site_web.label }}</label>{{ form.site_web }}
+</div>
+<div class="field field--full{% if form.consentement.errors %} has-error{% endif %}">
+  <div class="form-check">
+    {{ form.consentement }}
+    <label for="{{ form.consentement.id_for_label }}">
+      J'accepte que mes données soient utilisées pour traiter ma demande, conformément à la
+      <a href="{% url 'core:confidentialite' %}" target="_blank" rel="noopener">politique de confidentialité</a>.<span class="req" aria-hidden="true">*</span>
+    </label>
+  </div>
+  {% for error in form.consentement.errors %}<p class="field__error"><i class="bi bi-exclamation-circle" aria-hidden="true"></i>{{ error }}</p>{% endfor %}
+</div>

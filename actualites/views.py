@@ -1,95 +1,83 @@
-from django.shortcuts import render, get_object_or_404
 from django.core.paginator import Paginator
+from django.db.models import Count, F, Q
+from django.shortcuts import get_object_or_404, render
+
 from .models import Article, CategorieArticle
 
 
-def actualites_liste(request):
-    """Liste des articles publiés"""
+def _categories():
+    return (
+        CategorieArticle.objects
+        .annotate(nb=Count('articles', filter=Q(articles__statut='publie')))
+        .filter(nb__gt=0)
+        .order_by('ordre')
+    )
 
-    articles = Article.objects.filter(
-        statut='publie'
-    ).order_by('-date_publication')
 
-    # Filtre par catégorie
-    categorie_filtre = request.GET.get('categorie', '')
-    if categorie_filtre:
-        articles = articles.filter(categorie__slug=categorie_filtre)
+def _articles_publies():
+    return (
+        Article.objects.filter(statut='publie')
+        .select_related('categorie')
+        .order_by('-date_publication')
+    )
 
-    # Article en vedette
-    article_vedette = Article.objects.filter(
-        statut='publie',
-        en_vedette=True
-    ).first()
 
-    # Pagination
-    paginator = Paginator(articles, 9)
-    page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number)
+def actualites_liste(request, categorie=None):
+    """Liste des articles publiés, avec filtre par catégorie et recherche."""
+    articles = _articles_publies()
+    recherche = request.GET.get('q', '').strip()
 
-    # Catégories
-    categories = CategorieArticle.objects.all().order_by('ordre')
+    if categorie is None and request.GET.get('categorie'):
+        categorie = CategorieArticle.objects.filter(slug=request.GET['categorie']).first()
+    if categorie:
+        articles = articles.filter(categorie=categorie)
+    if recherche:
+        articles = articles.filter(
+            Q(titre__icontains=recherche) | Q(resume__icontains=recherche)
+        )
 
-    context = {
+    article_vedette = None
+    if not categorie and not recherche and not request.GET.get('page'):
+        article_vedette = articles.filter(en_vedette=True).first()
+        if article_vedette:
+            articles = articles.exclude(pk=article_vedette.pk)
+
+    page_obj = Paginator(articles, 9).get_page(request.GET.get('page'))
+
+    return render(request, 'actualites/liste.html', {
         'page_obj': page_obj,
-        'categories': categories,
-        'categorie_filtre': categorie_filtre,
+        'categories': _categories(),
+        'categorie': categorie,
+        'recherche': recherche,
         'article_vedette': article_vedette,
-        'titre_page': 'Actualités',
-    }
-    return render(request, 'actualites/liste.html', context)
-
-
-def article_detail(request, slug):
-    """Détail d'un article"""
-
-    article = get_object_or_404(Article, slug=slug, statut='publie')
-
-    # Incrémenter les vues
-    article.incrementer_vues()
-
-    # Articles récents
-    articles_recents = Article.objects.filter(
-        statut='publie'
-    ).exclude(id=article.id).order_by('-date_publication')[:4]
-
-    # Articles de la même catégorie
-    articles_similaires = Article.objects.filter(
-        statut='publie',
-        categorie=article.categorie
-    ).exclude(id=article.id).order_by('-date_publication')[:3]
-
-    # Catégories
-    categories = CategorieArticle.objects.all().order_by('ordre')
-
-    context = {
-        'article': article,
-        'articles_recents': articles_recents,
-        'articles_similaires': articles_similaires,
-        'categories': categories,
-        'titre_page': article.titre,
-    }
-    return render(request, 'actualites/detail.html', context)
+        'titre_page': f'Actualités — {categorie.nom}' if categorie else 'Actualités',
+    })
 
 
 def categorie_articles(request, slug):
-    """Articles par catégorie"""
-
     categorie = get_object_or_404(CategorieArticle, slug=slug)
-    articles = Article.objects.filter(
-        statut='publie',
-        categorie=categorie
-    ).order_by('-date_publication')
+    return actualites_liste(request, categorie=categorie)
 
-    paginator = Paginator(articles, 9)
-    page_number = request.GET.get('page')
-    page_obj = paginator.get_page(page_number)
 
-    categories = CategorieArticle.objects.all().order_by('ordre')
+def article_detail(request, slug):
+    """Article complet. Les membres de l'équipe peuvent prévisualiser les brouillons."""
+    filtre = {} if request.user.is_staff else {'statut': 'publie'}
+    article = get_object_or_404(
+        Article.objects.select_related('categorie', 'auteur'), slug=slug, **filtre
+    )
 
-    context = {
-        'page_obj': page_obj,
-        'categorie': categorie,
-        'categories': categories,
-        'titre_page': f'Actualités - {categorie.nom}',
-    }
-    return render(request, 'actualites/categorie.html', context)
+    if article.statut == 'publie':
+        # Incrément atomique : pas de perte en cas de visites simultanées.
+        Article.objects.filter(pk=article.pk).update(vues=F('vues') + 1)
+
+    articles_similaires = _articles_publies().exclude(pk=article.pk)
+    if article.categorie_id:
+        articles_similaires = articles_similaires.filter(categorie_id=article.categorie_id)
+
+    return render(request, 'actualites/detail.html', {
+        'article': article,
+        'articles_recents': _articles_publies().exclude(pk=article.pk)[:4],
+        'articles_similaires': articles_similaires[:3],
+        'categories': _categories(),
+        'titre_page': article.titre,
+    })

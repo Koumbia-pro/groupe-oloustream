@@ -1,0 +1,23 @@
+{% load site_tags %}
+{# Carte vidéo Wadjo TV — variables : video, featured, sans_texte #}
+{% with embed=video.get_embed_url thumb=video.get_thumbnail_url %}
+{% if embed %}
+<button type="button" class="video-card{% if featured %} video-card--featured{% endif %}" data-video-embed="{{ embed }}" data-video-url="{{ video.url_video }}" data-video-title="{{ video.titre }}">
+{% else %}
+<a class="video-card{% if featured %} video-card--featured{% endif %}" href="{{ video.url_video }}" target="_blank" rel="noopener">
+{% endif %}
+  <span class="video-card__thumb">
+    {% if thumb %}<img src="{{ thumb }}" alt="" loading="lazy" decoding="async" />{% else %}<span class="video-placeholder"><i class="bi bi-camera-reels" aria-hidden="true"></i></span>{% endif %}
+    <span class="video-card__play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+    {% if video.duree %}<span class="video-card__duration">{{ video.duree }}</span>{% endif %}
+  </span>
+  {% if not sans_texte %}
+  <span>
+    <span class="video-card__cat">{{ video.get_categorie_display }}</span>
+    <span class="video-card__title" style="display:block">{{ video.titre }}</span>
+    <span class="video-card__date">{{ video.date_publication|date:"j F Y" }}</span>
+  </span>
+  {% endif %}
+  <span class="visually-hidden">— lire la vidéo</span>
+{% if embed %}</button>{% else %}</a>{% endif %}
+{% endwith %}

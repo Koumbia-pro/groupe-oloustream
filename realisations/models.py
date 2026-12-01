@@ -2,6 +2,7 @@ from django.db import models
 from django.urls import reverse
 from ckeditor.fields import RichTextField
 from poles.models import Pole
+from core.utils import url_integration_video
 
 
 class CategorieRealisation(models.Model):
@@ -99,6 +100,9 @@ class Realisation(models.Model):
     
     def get_absolute_url(self):
         return reverse('realisations:detail', kwargs={'slug': self.slug})
+
+    def get_video_embed_url(self):
+        return url_integration_video(self.url_video)
 
 
 class ImageRealisation(models.Model):

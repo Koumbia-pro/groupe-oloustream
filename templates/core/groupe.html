@@ -1,480 +1,182 @@
 {% extends 'base.html' %}
-{% load static %}
-
-{% block titre %}Le Groupe — OLOUSTREAM{% endblock %}
-
-{% block css_extra %}
-<link rel="stylesheet" href="{% static 'css/groupe.css' %}" />
-{% endblock %}
+{% load static site_tags %}
 
 {% block contenu %}
 
-<!-- ==========================================
-     BANNIÈRE HERO
-     ========================================== -->
-<section class="banniere-groupe">
-
-  <div class="banniere-groupe-bg">
-    <img src="{% static 'images/groupe/banniere.jpg' %}"
-         alt="Groupe OLOUSTREAM" />
+<section class="hero hero--page">
+  <div class="hero__media" aria-hidden="true">
+    <img src="{% illustration 'groupe-banniere' 1600 %}" srcset="{% illustration 'groupe-banniere' 800 %} 800w, {% illustration 'groupe-banniere' 1600 %} 1600w" sizes="100vw" alt="" fetchpriority="high" />
   </div>
-  <div class="banniere-groupe-overlay"></div>
-
-  <div class="container">
-
-    <!-- Fil d'Ariane -->
-    <div class="fil-ariane">
-      <a href="{% url 'core:accueil' %}">Accueil</a>
-      <span class="sep">›</span>
-      <span class="actuel">Le Groupe</span>
-    </div>
-
-    <div class="banniere-groupe-content">
-
-      <h1 class="banniere-titre-petit">LE GROUPE</h1>
-      <div class="banniere-titre-grand">OLOUSTREAM</div>
-
-      <div class="banniere-slogan">
-        Créer. Produire. Connecter. Sécuriser. Transmettre.
-      </div>
-
-      <p class="banniere-description">
-        Un écosystème africain de solutions audiovisuelles, digitales, sécuritaires,
-        médiatiques et de formation au service des organisations ambitieuses.
-      </p>
-
-      <div class="banniere-boutons">
-        <a href="{% url 'poles:liste' %}" class="btn-banniere btn-banniere-rouge">
-          <span class="btn-icon"><i class="bi bi-compass"></i></span>
-          DÉCOUVRIR NOS PÔLES
-        </a>
-        <a href="{% url 'contact:contact' %}" class="btn-banniere btn-banniere-outline">
-          <span class="btn-icon"><i class="bi bi-headset"></i></span>
-          NOUS CONTACTER
-        </a>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-<!-- ==========================================
-     QUI SOMMES-NOUS ?
-     ========================================== -->
-<section class="section-qui">
-  <div class="container">
-    <div class="qui-content">
-
-      <!-- Image avec bouton play -->
-      <div class="qui-image">
-        <img src="{% static 'images/groupe/qui-sommes-nous.jpg' %}"
-             alt="Groupe OLOUSTREAM Studio" />
-        <div class="qui-image-play">
-          <i class="bi bi-play-fill"></i>
-        </div>
-      </div>
-
-      <!-- Info -->
-      <div class="qui-info">
-        <h2>QUI SOMMES-NOUS ?</h2>
-
-        <p>
-          Le Groupe OLOUSTREAM est un groupe panafricain spécialisé dans la production
-          audiovisuelle, la diffusion numérique, la communication digitale, la sécurité intelligente,
-          la formation professionnelle et les médias à impact.
-        </p>
-
-        <p>
-          À travers ses pôles d'expertise complémentaires, le Groupe accompagne les
-          institutions, entreprises, ONG, médias et talents dans la réalisation de leurs projets
-          et la diffusion de leurs messages à forte valeur ajoutée.
-        </p>
-
-        <!-- 4 Points -->
-        <div class="qui-points">
-
-          <div class="qui-point">
-            <div class="qui-point-icon">
-              <i class="bi bi-bullseye"></i>
-            </div>
-            <div class="qui-point-text">
-              <div class="label">IMPACT</div>
-              <div class="value">Au cœur de chaque projet</div>
-            </div>
-          </div>
-
-          <div class="qui-point">
-            <div class="qui-point-icon">
-              <i class="bi bi-lightbulb-fill"></i>
-            </div>
-            <div class="qui-point-text">
-              <div class="label">INNOVATION</div>
-              <div class="value">Des solutions modernes et adaptées</div>
-            </div>
-          </div>
-
-          <div class="qui-point">
-            <div class="qui-point-icon">
-              <i class="bi bi-people-fill"></i>
-            </div>
-            <div class="qui-point-text">
-              <div class="label">ENGAGEMENT</div>
-              <div class="value">Une relation de confiance durable</div>
-            </div>
-          </div>
-
-          <div class="qui-point">
-            <div class="qui-point-icon">
-              <i class="bi bi-globe"></i>
-            </div>
-            <div class="qui-point-text">
-              <div class="label">OUVERTURE</div>
-              <div class="value">Une vision africaine et régionale</div>
-            </div>
-          </div>
-
-        </div>
-
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <nav aria-label="Fil d'Ariane"><ol class="breadcrumb"><li><a href="{% url 'core:accueil' %}">Accueil</a></li><li aria-current="page">Le Groupe</li></ol></nav>
+      <p class="eyebrow">Le groupe</p>
+      <h1>{{ info.nom }}</h1>
+      {% if info.slogan %}<p class="hero__slogan">{{ info.slogan }}</p>{% endif %}
+      <p class="lead">{{ info.description_courte }}</p>
+      <div class="btn-group">
+        <a href="{% url 'poles:liste' %}" class="btn"><i class="bi bi-compass" aria-hidden="true"></i>Découvrir nos pôles</a>
+        <a href="{% url 'contact:contact' %}" class="btn btn--outline-light"><i class="bi bi-headset" aria-hidden="true"></i>Nous contacter</a>
       </div>
     </div>
   </div>
 </section>
 
 
-<!-- ==========================================
-     HISTOIRE - VALEURS - AMBITION
-     ========================================== -->
-<section class="section-hva">
-  <div class="container">
-    <div class="hva-grid">
-
-      <!-- NOTRE HISTOIRE -->
-      <div class="hva-bloc">
-        <h3>NOTRE HISTOIRE</h3>
-        <p>
-          Né de la passion pour l'audiovisuel et la technologie,
-          le Groupe OLOUSTREAM s'est construit sur une vision claire :
-          offrir des solutions complètes, innovantes et accessibles
-          pour répondre aux défis de communication et de sécurité en Afrique.
-        </p>
-        <p>
-          Depuis notre création, nous n'avons cessé d'évoluer,
-          de nous diversifier et d'investir dans les talents,
-          les équipements et les partenariats stratégiques.
-        </p>
-        <a href="{% url 'realisations:liste' %}" class="hva-btn">
-          EN SAVOIR PLUS
-        </a>
+<!-- QUI SOMMES-NOUS -->
+<section class="section section--white">
+  <div class="container split">
+    <div class="reveal">
+      <p class="eyebrow">Qui sommes-nous ?</p>
+      <h2>Un écosystème <span class="accent">intégré</span></h2>
+      <div class="prose">
+        {% if info.pk and info.description_longue %}
+          {{ info.description_longue|safe }}
+        {% else %}
+          <p>Le {{ info.nom }} est un groupe panafricain spécialisé dans la production audiovisuelle, la diffusion numérique, la communication digitale, la sécurité intelligente, la formation professionnelle et les médias à impact.</p>
+          <p>À travers ses pôles d'expertise complémentaires, le groupe accompagne les institutions, entreprises, ONG, médias et talents dans la réalisation de leurs projets et la diffusion de leurs messages à forte valeur ajoutée.</p>
+        {% endif %}
       </div>
-
-      <!-- NOS VALEURS -->
-      <div class="hva-bloc">
-        <h3>NOS VALEURS</h3>
-
-        <div class="valeurs-list">
-
-          <div class="valeur-item">
-            <div class="valeur-icon">
-              <i class="bi bi-star-fill"></i>
-            </div>
-            <div class="valeur-content">
-              <div class="titre">Excellence</div>
-              <div class="desc">
-                Nous visons l'excellence dans tout ce que nous faisons.
-              </div>
-            </div>
-          </div>
-
-          <div class="valeur-item">
-            <div class="valeur-icon">
-              <i class="bi bi-shield-fill-check"></i>
-            </div>
-            <div class="valeur-content">
-              <div class="titre">Intégrité</div>
-              <div class="desc">
-                Nous agissons avec transparence et éthique.
-              </div>
-            </div>
-          </div>
-
-          <div class="valeur-item">
-            <div class="valeur-icon">
-              <i class="bi bi-people-fill"></i>
-            </div>
-            <div class="valeur-content">
-              <div class="titre">Collaboration</div>
-              <div class="desc">
-                Nous croyons à la force du travail d'équipe et des partenariats.
-              </div>
-            </div>
-          </div>
-
-          <div class="valeur-item">
-            <div class="valeur-icon">
-              <i class="bi bi-heart-fill"></i>
-            </div>
-            <div class="valeur-content">
-              <div class="titre">Impact social</div>
-              <div class="desc">
-                Nous contribuons au développement des individus et des communautés.
-              </div>
-            </div>
-          </div>
-
-        </div>
+      <div class="grid grid--2 mt-3">
+        <div class="feature"><div class="feature__icon"><i class="bi bi-bullseye" aria-hidden="true"></i></div><div><h3>Impact</h3><p>Au cœur de chaque projet.</p></div></div>
+        <div class="feature"><div class="feature__icon"><i class="bi bi-lightbulb-fill" aria-hidden="true"></i></div><div><h3>Innovation</h3><p>Des solutions modernes et adaptées.</p></div></div>
+        <div class="feature"><div class="feature__icon"><i class="bi bi-people-fill" aria-hidden="true"></i></div><div><h3>Engagement</h3><p>Une relation de confiance durable.</p></div></div>
+        <div class="feature"><div class="feature__icon"><i class="bi bi-globe-europe-africa" aria-hidden="true"></i></div><div><h3>Ouverture</h3><p>Une vision africaine et régionale.</p></div></div>
       </div>
-
-      <!-- NOTRE AMBITION -->
-      <div class="hva-bloc ambition-bloc">
-        <h3>NOTRE AMBITION</h3>
-        <p>
-          Devenir le groupe de référence en Afrique francophone
-          dans nos domaines d'expertise et rayonner à l'international.
-        </p>
-        <p>
-          Nous ambitionnons de bâtir un écosystème durable
-          qui connecte les organisations, les talents et les
-          technologies pour créer un impact positif et mesurable.
-        </p>
-      </div>
-
+    </div>
+    <div class="framed reveal" style="--delay:.1s">
+      <img src="{% illustration 'groupe-studio' 1600 %}" srcset="{% illustration 'groupe-studio' 800 %} 800w, {% illustration 'groupe-studio' 1600 %} 1600w" sizes="(max-width: 960px) 100vw, 50vw" alt="Plateau et régie de production" loading="lazy" decoding="async" />
     </div>
   </div>
 </section>
 
 
-<!-- ==========================================
-     NOTRE IMPACT EN CHIFFRES
-     ========================================== -->
-<section class="section-impact">
+<!-- VISION / MISSION / HISTOIRE -->
+<section class="section section--paper">
   <div class="container">
-
-    <div class="impact-header">
-      <h2>NOTRE IMPACT EN CHIFFRES</h2>
-    </div>
-
-    <div class="impact-grid">
-
-      <div class="impact-item">
-        <div class="impact-icon"><i class="bi bi-clipboard-check-fill"></i></div>
-        <div class="impact-info">
-          <div class="nombre">1 250+</div>
-          <div class="label">Projets réalisés</div>
+    <div class="grid grid--3">
+      <article class="panel reveal">
+        <div class="feature__icon mb-2"><i class="bi bi-hourglass-split" aria-hidden="true"></i></div>
+        <h2 style="font-size:1.3rem">Notre histoire</h2>
+        <div class="prose" style="font-size:.97rem">
+          {% if info.histoire %}{{ info.histoire|safe }}{% else %}
+          <p>Né de la passion pour l'audiovisuel et la technologie, le groupe s'est construit sur une vision claire : offrir des solutions complètes, innovantes et accessibles pour répondre aux défis de communication et de sécurité en Afrique.</p>
+          <p>Depuis sa création, il n'a cessé d'évoluer, de se diversifier et d'investir dans les talents, les équipements et les partenariats stratégiques.</p>
+          {% endif %}
         </div>
-      </div>
-
-      <div class="impact-item">
-        <div class="impact-icon"><i class="bi bi-globe"></i></div>
-        <div class="impact-info">
-          <div class="nombre">12+</div>
-          <div class="label">Pays couverts</div>
-        </div>
-      </div>
-
-      <div class="impact-item">
-        <div class="impact-icon"><i class="bi bi-people-fill"></i></div>
-        <div class="impact-info">
-          <div class="nombre">3.5M+</div>
-          <div class="label">Personnes touchées<br/>en live streaming</div>
-        </div>
-      </div>
-
-      <div class="impact-item">
-        <div class="impact-icon"><i class="bi bi-handshake"></i></div>
-        <div class="impact-info">
-          <div class="nombre">200+</div>
-          <div class="label">Partenariats<br/>institutionnels</div>
-        </div>
-      </div>
-
-      <div class="impact-item">
-        <div class="impact-icon"><i class="bi bi-award-fill"></i></div>
-        <div class="impact-info">
-          <div class="nombre">10+</div>
-          <div class="label">Années d'expérience</div>
-        </div>
-      </div>
-
-      <div class="impact-item">
-        <div class="impact-icon"><i class="bi bi-mortarboard-fill"></i></div>
-        <div class="impact-info">
-          <div class="nombre">4 000+</div>
-          <div class="label">Jeunes formés<br/>ou insérés</div>
-        </div>
-      </div>
-
+      </article>
+      <article class="panel reveal" style="--delay:.1s">
+        <div class="feature__icon mb-2"><i class="bi bi-eye-fill" aria-hidden="true"></i></div>
+        <h2 style="font-size:1.3rem">Notre vision</h2>
+        <p class="muted">{{ info.vision|default:"Être l'écosystème africain de référence dans la production audiovisuelle, la diffusion numérique, la communication digitale, la sécurité intelligente, la formation professionnelle et les médias à impact." }}</p>
+        <h2 style="font-size:1.3rem" class="mt-3">Notre mission</h2>
+        <p class="muted mb-0">{{ info.mission|default:"Accompagner les organisations, marques, institutions, entrepreneurs et talents africains dans leur transformation numérique, leur visibilité et leur montée en compétences." }}</p>
+      </article>
+      <article class="panel panel--dark reveal" style="--delay:.2s">
+        <div class="feature__icon mb-2" style="background:rgba(201,168,76,.15);color:var(--gold)"><i class="bi bi-rocket-takeoff-fill" aria-hidden="true"></i></div>
+        <h2 style="font-size:1.3rem;color:#fff">Notre ambition</h2>
+        {% if info.ambition %}<p>{{ info.ambition }}</p>{% else %}
+        <p>Devenir le groupe de référence en Afrique francophone dans nos domaines d'expertise et rayonner à l'international.</p>
+        <p class="mb-0">Bâtir un écosystème durable qui connecte les organisations, les talents et les technologies pour créer un impact positif et mesurable.</p>
+        {% endif %}
+      </article>
     </div>
   </div>
 </section>
 
 
-<!-- ==========================================
-     NOTRE GOUVERNANCE
-     ========================================== -->
-<section class="section-gouvernance">
+<!-- VALEURS -->
+<section class="section section--white">
   <div class="container">
-
-    <div class="gouvernance-header">
-      <h2>NOTRE GOUVERNANCE</h2>
+    <div class="section-head section-head--center reveal">
+      <div>
+        <p class="eyebrow">Ce qui nous guide</p>
+        <h2>Nos valeurs</h2>
+      </div>
     </div>
-
-    <div class="gouvernance-grid">
-
-      <!-- Membre 1 -->
-      <div class="membre-card">
-        <div class="membre-photo">
-          <img src="{% static 'images/equipe/membre-1.png' %}" alt="Olivier Kouassi" />
+    {% if info.valeurs %}
+      <div class="prose container--narrow reveal" style="margin-inline:auto">{{ info.valeurs|safe }}</div>
+    {% else %}
+      <div class="grid grid--auto">
+        {% for v in valeurs_defaut %}
+        <div class="feature reveal" style="--delay:{{ forloop.counter0 }}00ms">
+          <div class="feature__icon"><i class="bi {{ v.icone }}" aria-hidden="true"></i></div>
+          <div><h3>{{ v.nom }}</h3><p>{{ v.description }}</p></div>
         </div>
-        <div class="membre-info">
-          <div class="membre-nom">OLIVIER KOUASSI</div>
-          <div class="membre-poste">Président Directeur Général</div>
-        </div>
+        {% endfor %}
       </div>
-
-      <!-- Membre 2 -->
-      <div class="membre-card">
-        <div class="membre-photo">
-          <img src="{% static 'images/equipe/membre-2.png' %}" alt="Yannick N'Guessan" />
-        </div>
-        <div class="membre-info">
-          <div class="membre-nom">MARIE K. KONAN</div>
-          <div class="membre-poste">Directeur Général Adjoint</div>
-        </div>
-      </div>
-
-      <!-- Membre 3 -->
-      <div class="membre-card">
-        <div class="membre-photo">
-          <img src="{% static 'images/equipe/membre-3.png' %}" alt="Marie K. Konan" />
-        </div>
-        <div class="membre-info">
-          <div class="membre-nom">YANNICK N'GUESSAN</div>
-          <div class="membre-poste">Directrice Administrative<br/>et Financière</div>
-        </div>
-      </div>
-
-      <!-- Membre 4 -->
-      <div class="membre-card">
-        <div class="membre-photo">
-          <img src="{% static 'images/equipe/membre-4.png' %}" alt="Eric Diby" />
-        </div>
-        <div class="membre-info">
-          <div class="membre-nom">ERIC DIBY</div>
-          <div class="membre-poste">Directeur des Opérations</div>
-        </div>
-      </div>
-
-      <!-- Membre 5 -->
-      <div class="membre-card">
-        <div class="membre-photo">
-          <img src="{% static 'images/equipe/membre-5.jpg' %}" alt="Nadia Traoré" />
-        </div>
-        <div class="membre-info">
-          <div class="membre-nom">NADIA TRAORÉ</div>
-          <div class="membre-poste">Directrice Marketing<br/>et Communication</div>
-        </div>
-      </div>
-
-      <!-- Rejoindre l'équipe -->
-      <div class="membre-card rejoindre">
-        <div class="rejoindre-icon">
-          <i class="bi bi-people-fill"></i>
-        </div>
-        <div class="rejoindre-titre">
-          UNE ÉQUIPE PASSIONNÉE<br/>AU SERVICE DE VOTRE SUCCÈS
-        </div>
-        <div class="rejoindre-desc">
-          Des experts engagés et complémentaires
-          qui mettent leur savoir-faire au service
-          de vos projets.
-        </div>
-        <a href="{% url 'contact:contact' %}" class="rejoindre-btn">
-          REJOINDRE L'ÉQUIPE
-        </a>
-      </div>
-
-    </div>
+    {% endif %}
   </div>
 </section>
 
 
-<!-- ==========================================
-     PARTENAIRES & DISTINCTIONS
-     ========================================== -->
-<section class="section-partenaires-distinctions">
+{% if chiffres %}
+<section class="section section--dark">
   <div class="container">
-
-    <div class="pd-grid">
-
-      <!-- NOS PARTENAIRES -->
-      <div class="pd-section">
-        <h3>NOS PARTENAIRES</h3>
-        <div class="partenaires-list">
-          <div class="partenaire-logo-groupe">
-            <img src="{% static 'images/partenaires-groupe/1.jpg' %}" alt="UNESCO" />
-          </div>
-          <div class="partenaire-logo-groupe">
-            <img src="{% static 'images/partenaires-groupe/2.png' %}" alt="Union Africaine" />
-          </div>
-          <div class="partenaire-logo-groupe">
-            <img src="{% static 'images/partenaires-groupe/3.png' %}" alt="ONU Femmes" />
-          </div>
-          <div class="partenaire-logo-groupe">
-            <img src="{% static 'images/partenaires-groupe/4.jpeg' %}" alt="PNUD" />
-          </div>
-          <div class="partenaire-logo-groupe">
-            <img src="{% static 'images/partenaires-groupe/5.jpg' %}" alt="BAD" />
-          </div>
-          <div class="partenaire-logo-groupe">
-            <img src="{% static 'images/partenaires-groupe/6.png' %}" alt="Google" />
-          </div>
-          <div class="partenaire-logo-groupe">
-            <img src="{% static 'images/partenaires-groupe/7.jpeg' %}" alt="Airtel" />
-          </div>
-        </div>
+    <div class="section-head section-head--center reveal"><div><p class="eyebrow">Notre impact</p><h2>Le groupe en chiffres</h2></div></div>
+    <div class="stats reveal">
+      {% for c in chiffres %}
+      <div class="stat">
+        <div class="stat__icon"><i class="bi {{ c.icone|icone_sure }}" aria-hidden="true"></i></div>
+        <div class="stat__value">{{ c.nombre }}</div>
+        <div class="stat__label">{{ c.label }}</div>
       </div>
-
-      <!-- NOS DISTINCTIONS -->
-      <div class="pd-section">
-        <h3>NOS DISTINCTIONS</h3>
-        <div class="distinctions-list">
-
-          <div class="distinction-item">
-            <div class="distinction-icon">
-              <img src="{% static 'images/distinctions/distinction-1.png' %}" alt="Prix" />
-            </div>
-            <div class="distinction-titre">
-              Prix de l'Innovation Numérique
-            </div>
-            <div class="distinction-annee">2022</div>
-          </div>
-
-          <div class="distinction-item">
-            <div class="distinction-icon">
-              <img src="{% static 'images/distinctions/distinction-2.png' %}" alt="Prix" />
-            </div>
-            <div class="distinction-titre">
-              Meilleur Groupe Média<br/>et Audiovisuel
-            </div>
-            <div class="distinction-annee">2023</div>
-          </div>
-
-          <div class="distinction-item">
-            <div class="distinction-icon">
-              <img src="{% static 'images/distinctions/distinction-3.png' %}" alt="Prix" />
-            </div>
-            <div class="distinction-titre">
-              Excellence en Formation<br/>Professionnelle
-            </div>
-            <div class="distinction-annee">2024</div>
-          </div>
-
-        </div>
-      </div>
-
+      {% endfor %}
     </div>
   </div>
 </section>
+{% endif %}
+
+
+{% if poles %}
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Notre écosystème</p><h2>Nos pôles d'expertise</h2></div>
+      <a href="{% url 'poles:liste' %}" class="link-arrow">Voir le détail <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="poles-grid">
+      {% for pole in poles %}{% include 'includes/pole_card.html' %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+{% if equipe %}
+<section class="section section--white">
+  <div class="container">
+    <div class="section-head section-head--center reveal"><div><p class="eyebrow">Gouvernance</p><h2>L'équipe dirigeante</h2></div></div>
+    <div class="grid grid--4">
+      {% for membre in equipe %}
+      <article class="person reveal" style="--delay:{{ forloop.counter0 }}00ms">
+        <div class="person__photo{% if not membre.photo %} person__photo--placeholder{% endif %}">
+          {% if membre.photo %}<img src="{{ membre.photo.url }}" alt="{{ membre.nom }}" loading="lazy" decoding="async" />{% else %}<i class="bi bi-person" aria-hidden="true"></i>{% endif %}
+        </div>
+        <h3>{{ membre.nom }}</h3>
+        <p>{{ membre.poste }}</p>
+        {% if membre.linkedin %}<a class="person__social" href="{{ membre.linkedin }}" target="_blank" rel="noopener" aria-label="Profil LinkedIn de {{ membre.nom }}"><i class="bi bi-linkedin" aria-hidden="true"></i></a>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+
+{% if partenaires %}
+<section class="section section--paper section--tight">
+  <div class="container">
+    <div class="section-head section-head--center reveal"><div><p class="eyebrow">Partenaires</p><h2>Ils nous font confiance</h2></div></div>
+    <ul class="logo-wall reveal">
+      {% for p in partenaires %}
+      <li>{% if p.site_web %}<a href="{{ p.site_web }}" target="_blank" rel="noopener" title="{{ p.nom }}">{% endif %}<img src="{{ p.logo.url }}" alt="{{ p.nom }}" loading="lazy" decoding="async" />{% if p.site_web %}</a>{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+{% include 'includes/cta_band.html' with titre="Rejoindre l'aventure ou lancer un projet ?" texte="Partenariat, recrutement, projet audiovisuel ou digital : notre équipe vous répond rapidement." %}
 
 {% endblock %}

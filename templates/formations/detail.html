@@ -1,332 +1,132 @@
 {% extends 'base.html' %}
-{% load static %}
+{% load static site_tags %}
 
-{% block titre %}{{ formation.titre }} — EXPERTIA ACADEMY{% endblock %}
-
-{% block css_extra %}
-<link rel="stylesheet" href="{% static 'css/formations.css' %}">
-{% endblock %}
+{% block titre %}{{ formation.titre }} — EXPERTIA ACADEMY — {{ site.nom }}{% endblock %}
+{% block meta_description %}{{ formation.description_courte|truncatechars:160 }}{% endblock %}
+{% block og_image %}{% if formation.image %}{{ request.scheme }}://{{ request.get_host }}{{ formation.image.url }}{% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block contenu %}
 
-<!-- Bannière -->
-<section class="banniere-page">
-  <div class="container">
-    <span class="badge-section">EXPERTIA ACADEMY</span>
-    <h1 class="animer-entree" style="max-width:700px;">
-      {{ formation.titre }}
-    </h1>
-    <div class="d-flex gap-3 flex-wrap mt-3"
-         style="color:rgba(255,255,255,0.6);font-size:0.85rem;">
-      <span>
-        <i class="bi bi-clock" style="color:var(--couleur-or);"></i>
-        {{ formation.duree }}
-      </span>
-      <span>
-        <i class="bi bi-bar-chart" style="color:var(--couleur-or);"></i>
-        {{ formation.get_niveau_display }}
-      </span>
-      <span>
-        <i class="bi bi-geo-alt-fill" style="color:var(--couleur-or);"></i>
-        {{ formation.get_format_formation_display }}
-      </span>
-      {% if formation.certifiante %}
-      <span style="color:var(--couleur-or);font-weight:600;">
-        <i class="bi bi-award-fill"></i> Certifiante
-      </span>
+<section class="hero hero--page">
+  <div class="hero__media" aria-hidden="true">
+    {% if formation.image %}<img src="{{ formation.image.url }}" alt="" fetchpriority="high" />{% else %}<img src="{% illustration 'atelier' 1600 %}" alt="" fetchpriority="high" />{% endif %}
+  </div>
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <nav aria-label="Fil d'Ariane"><ol class="breadcrumb"><li><a href="{% url 'core:accueil' %}">Accueil</a></li><li><a href="{% url 'formations:liste' %}">Formations</a></li><li aria-current="page">{{ formation.titre|truncatewords:6 }}</li></ol></nav>
+      <p class="eyebrow">{{ formation.categorie.nom|default:"Expertia Academy" }}</p>
+      <h1>{{ formation.titre }}</h1>
+      <div class="hero__meta">
+        <span><i class="bi bi-clock" aria-hidden="true"></i>{{ formation.duree }}</span>
+        <span><i class="bi bi-bar-chart" aria-hidden="true"></i>{{ formation.get_niveau_display }}</span>
+        <span><i class="bi bi-laptop" aria-hidden="true"></i>{{ formation.get_format_formation_display }}</span>
+        {% if formation.certifiante %}<span><i class="bi bi-patch-check-fill" aria-hidden="true"></i>Certifiante</span>{% endif %}
+      </div>
+      <div class="btn-group">
+        {% if inscriptions_ouvertes %}<a href="#inscription" class="btn"><i class="bi bi-pencil-square" aria-hidden="true"></i>S'inscrire</a>{% endif %}
+        <a href="{% url 'contact:contact' %}?objet=formation" class="btn btn--outline-light"><i class="bi bi-question-circle" aria-hidden="true"></i>Poser une question</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--white">
+  <div class="container split split--sidebar">
+    <article>
+      <p class="lead" style="color:var(--text);font-weight:500">{{ formation.description_courte }}</p>
+
+      <div class="detail-block prose">{{ formation.description_longue|safe }}</div>
+
+      {% if formation.objectifs %}
+      <div class="detail-block">
+        <h2><i class="bi bi-bullseye" aria-hidden="true"></i> Objectifs pédagogiques</h2>
+        <div class="prose">{{ formation.objectifs|safe }}</div>
+      </div>
       {% endif %}
-    </div>
-    <div class="fil-ariane mt-3">
-      <a href="{% url 'core:accueil' %}">
-        <i class="bi bi-house-fill"></i> Accueil
-      </a>
-      <span class="separateur-fil">›</span>
-      <a href="{% url 'formations:liste' %}">Formations</a>
-      <span class="separateur-fil">›</span>
-      <span>{{ formation.titre|truncatewords:5 }}</span>
-    </div>
-  </div>
-</section>
 
+      {% if formation.programme %}
+      <div class="detail-block">
+        <h2><i class="bi bi-list-ol" aria-hidden="true"></i> Programme</h2>
+        <div class="prose">{{ formation.programme|safe }}</div>
+      </div>
+      {% endif %}
 
-<!-- Contenu -->
-<section style="padding:var(--section-padding);
-                background:var(--couleur-blanc);">
-  <div class="container">
-    <div class="row g-5">
-
-      <!-- Contenu principal -->
-      <div class="col-lg-8 animer-gauche">
-
-        <!-- Description -->
-        <h2 class="titre-section">
-          À propos de <span>cette formation</span>
-        </h2>
-        <div class="separateur separateur-gauche"></div>
-        <div class="texte-groupe">
-          {{ formation.description_longue|safe }}
-        </div>
-
-        <!-- Objectifs -->
-        {% if formation.objectifs %}
-        <div class="formation-bloc mt-5">
-          <h3>
-            <i class="bi bi-bullseye"
-               style="color:var(--couleur-bordeaux);"></i>
-            Objectifs pédagogiques
-          </h3>
-          <div class="formation-bloc-contenu">
-            {{ formation.objectifs|safe }}
-          </div>
-        </div>
-        {% endif %}
-
-        <!-- Programme -->
-        {% if formation.programme %}
-        <div class="formation-bloc mt-4">
-          <h3>
-            <i class="bi bi-list-check"
-               style="color:var(--couleur-bordeaux);"></i>
-            Programme détaillé
-          </h3>
-          <div class="formation-bloc-contenu">
-            {{ formation.programme|safe }}
-          </div>
-        </div>
-        {% endif %}
-
-        <!-- Public cible -->
+      {% if formation.public_cible or formation.prerequis %}
+      <div class="detail-block grid grid--2">
         {% if formation.public_cible %}
-        <div class="formation-bloc mt-4">
-          <h3>
-            <i class="bi bi-people-fill"
-               style="color:var(--couleur-bordeaux);"></i>
-            Public cible
-          </h3>
-          <p style="color:var(--couleur-texte-clair);
-                    line-height:1.8;">
-            {{ formation.public_cible }}
-          </p>
-        </div>
+        <div class="panel"><h2 style="font-size:1.1rem"><i class="bi bi-people" aria-hidden="true" style="color:var(--brand)"></i> Public concerné</h2><p class="muted mb-0">{{ formation.public_cible|linebreaksbr }}</p></div>
         {% endif %}
-
-        <!-- Prérequis -->
         {% if formation.prerequis %}
-        <div class="formation-bloc mt-4">
-          <h3>
-            <i class="bi bi-check2-square"
-               style="color:var(--couleur-bordeaux);"></i>
-            Prérequis
-          </h3>
-          <p style="color:var(--couleur-texte-clair);
-                    line-height:1.8;">
-            {{ formation.prerequis }}
-          </p>
-        </div>
+        <div class="panel"><h2 style="font-size:1.1rem"><i class="bi bi-check2-square" aria-hidden="true" style="color:var(--brand)"></i> Prérequis</h2><p class="muted mb-0">{{ formation.prerequis|linebreaksbr }}</p></div>
         {% endif %}
-
       </div>
+      {% endif %}
 
-      <!-- Sidebar inscription -->
-      <div class="col-lg-4 animer-droite">
-        <div class="formation-sidebar">
-
-          <!-- Infos rapides -->
-          <div class="formation-sidebar-infos">
-            <h4>Informations pratiques</h4>
-
-            <div class="formation-sidebar-item">
-              <i class="bi bi-clock-fill"></i>
-              <div>
-                <span class="label">Durée</span>
-                <span class="valeur">{{ formation.duree }}</span>
-              </div>
+      <!-- Inscription -->
+      <div class="detail-block" id="inscription">
+        {% if inscriptions_ouvertes %}
+        <div class="form-card">
+          <h2 style="font-size:1.5rem">S'inscrire à cette formation</h2>
+          <p class="muted">Remplissez ce formulaire : notre équipe vous recontacte pour confirmer votre place et les modalités de paiement.</p>
+          <form method="post" action="{{ formation.get_absolute_url }}" novalidate data-submit-lock>
+            {% csrf_token %}
+            <div class="form-grid">
+              {% include 'includes/field.html' with field=form.prenom %}
+              {% include 'includes/field.html' with field=form.nom %}
+              {% include 'includes/field.html' with field=form.email %}
+              {% include 'includes/field.html' with field=form.telephone %}
+              {% include 'includes/field.html' with field=form.organisation full=True %}
+              {% include 'includes/field.html' with field=form.message full=True %}
+              {% include 'includes/form_commun.html' %}
             </div>
-
-            <div class="formation-sidebar-item">
-              <i class="bi bi-bar-chart-fill"></i>
-              <div>
-                <span class="label">Niveau</span>
-                <span class="valeur">
-                  {{ formation.get_niveau_display }}
-                </span>
-              </div>
+            <div class="form-footer">
+              <small><span class="req" style="color:var(--brand)">*</span> Champs obligatoires</small>
+              <button type="submit" class="btn"><i class="bi bi-send" aria-hidden="true"></i>Envoyer ma demande d'inscription</button>
             </div>
-
-            <div class="formation-sidebar-item">
-              <i class="bi bi-geo-alt-fill"></i>
-              <div>
-                <span class="label">Format</span>
-                <span class="valeur">
-                  {{ formation.get_format_formation_display }}
-                </span>
-              </div>
-            </div>
-
-            <div class="formation-sidebar-item">
-              <i class="bi bi-people-fill"></i>
-              <div>
-                <span class="label">Places</span>
-                <span class="valeur">
-                  {{ formation.nb_participants_max }} max
-                </span>
-              </div>
-            </div>
-
-            {% if formation.certifiante %}
-            <div class="formation-sidebar-item">
-              <i class="bi bi-award-fill"
-                 style="color:var(--couleur-or);"></i>
-              <div>
-                <span class="label">Certification</span>
-                <span class="valeur">Oui</span>
-              </div>
-            </div>
-            {% endif %}
-
-            <!-- Prix -->
-            <div class="formation-sidebar-prix">
-              {% if formation.prix %}
-              <div class="prix-principal">
-                {{ formation.get_prix_formate }}
-              </div>
-              {% if formation.prix_entreprise %}
-              <div class="prix-entreprise">
-                Prix entreprise :
-                {{ formation.prix_entreprise|floatformat:0 }} FCFA
-              </div>
-              {% endif %}
-              {% else %}
-              <div class="prix-principal">Sur devis</div>
-              {% endif %}
-            </div>
-          </div>
-
-          <!-- Formulaire inscription -->
-          {% if formation.statut == 'disponible' %}
-          <div class="formation-sidebar-inscription">
-            <h4>
-              <i class="bi bi-pencil-square"></i>
-              S'inscrire à cette formation
-            </h4>
-
-            <form method="POST" action="">
-              {% csrf_token %}
-
-              <div class="mb-3">
-                <input type="text" name="nom"
-                       class="form-control-custom"
-                       placeholder="Nom *" required
-                       style="padding-left:15px;" />
-              </div>
-              <div class="mb-3">
-                <input type="text" name="prenom"
-                       class="form-control-custom"
-                       placeholder="Prénom *" required
-                       style="padding-left:15px;" />
-              </div>
-              <div class="mb-3">
-                <input type="email" name="email"
-                       class="form-control-custom"
-                       placeholder="Email *" required
-                       style="padding-left:15px;" />
-              </div>
-              <div class="mb-3">
-                <input type="tel" name="telephone"
-                       class="form-control-custom"
-                       placeholder="Téléphone *" required
-                       style="padding-left:15px;" />
-              </div>
-              <div class="mb-3">
-                <input type="text" name="organisation"
-                       class="form-control-custom"
-                       placeholder="Organisation (optionnel)"
-                       style="padding-left:15px;" />
-              </div>
-              <div class="mb-3">
-                <textarea name="message"
-                          class="form-control-custom"
-                          rows="3"
-                          placeholder="Message ou question (optionnel)"
-                          style="padding-left:15px;"></textarea>
-              </div>
-
-              <button type="submit"
-                      class="btn-oloustream btn-principal w-100
-                             justify-content-center">
-                <i class="bi bi-check-circle-fill"></i>
-                S'inscrire maintenant
-              </button>
-            </form>
-          </div>
-
-          {% elif formation.statut == 'complet' %}
-          <div class="formation-sidebar-complet">
-            <i class="bi bi-exclamation-triangle-fill"></i>
-            <h4>Formation complète</h4>
-            <p>Cette formation est actuellement complète.
-               Contactez-nous pour la prochaine session.</p>
-            <a href="{% url 'contact:contact' %}?objet=formation"
-               class="btn-oloustream btn-contour-bordeaux w-100
-                      justify-content-center">
-              Être informé
-            </a>
-          </div>
-          {% endif %}
-
+          </form>
         </div>
+        {% elif formation.statut == 'complet' %}
+        <div class="notice notice--warning"><i class="bi bi-people-fill" aria-hidden="true"></i><div><strong>Cette session est complète.</strong> Contactez-nous pour être informé(e) de la prochaine session. <a href="{% url 'contact:contact' %}?objet=formation" style="text-decoration:underline">Nous écrire</a></div></div>
+        {% else %}
+        <div class="notice"><i class="bi bi-hourglass-split" aria-hidden="true"></i><div><strong>Bientôt disponible.</strong> Les inscriptions ouvriront prochainement. <a href="{% url 'contact:contact' %}?objet=formation" style="text-decoration:underline">Être prévenu(e)</a></div></div>
+        {% endif %}
       </div>
+    </article>
 
-    </div>
-
-    <!-- Autres formations -->
-    {% if autres_formations %}
-    <div class="mt-5 pt-5"
-         style="border-top:1px solid rgba(0,0,0,0.07);">
-      <h3 class="titre-section text-center">
-        Autres <span>formations</span>
-      </h3>
-      <div class="separateur"></div>
-      <div class="row g-4 mt-3">
-        {% for autre in autres_formations %}
-        <div class="col-lg-4 col-md-6 animer-entree">
-          <div class="carte-formation">
-            <div class="carte-formation-image">
-              {% if autre.image %}
-              <img src="{{ autre.image.url }}"
-                   alt="{{ autre.titre }}" loading="lazy" />
-              {% else %}
-              <div style="width:100%;height:100%;
-                          background:linear-gradient(135deg,
-                          var(--couleur-anthracite),
-                          var(--couleur-bordeaux));
-                          display:flex;align-items:center;
-                          justify-content:center;">
-                <i class="bi bi-mortarboard-fill"
-                   style="font-size:3rem;
-                          color:rgba(255,255,255,0.3);"></i>
-              </div>
-              {% endif %}
-            </div>
-            <div class="carte-formation-corps">
-              <h3 class="carte-formation-titre">{{ autre.titre }}</h3>
-              <div class="carte-formation-infos">
-                <span><i class="bi bi-clock"></i> {{ autre.duree }}</span>
-              </div>
-              <a href="{{ autre.get_absolute_url }}"
-                 class="btn-oloustream btn-principal btn-sm w-100
-                        justify-content-center mt-3">
-                Voir le programme
-              </a>
-            </div>
-          </div>
-        </div>
-        {% endfor %}
+    <aside class="sidebar" aria-label="Informations pratiques">
+      <div class="panel">
+        <div class="price mb-2">{{ formation.get_prix_formate }}{% if formation.prix_entreprise %}<small>Tarif entreprise : {{ formation.get_prix_entreprise_formate }}</small>{% endif %}</div>
+        <ul class="facts">
+          <li><span><i class="bi bi-clock" aria-hidden="true"></i>Durée</span><span>{{ formation.duree }}</span></li>
+          <li><span><i class="bi bi-bar-chart" aria-hidden="true"></i>Niveau</span><span>{{ formation.get_niveau_display }}</span></li>
+          <li><span><i class="bi bi-laptop" aria-hidden="true"></i>Format</span><span>{{ formation.get_format_formation_display }}</span></li>
+          <li><span><i class="bi bi-people" aria-hidden="true"></i>Participants</span><span>{{ formation.nb_participants_max }} max.</span></li>
+          {% if formation.certifiante %}<li><span><i class="bi bi-patch-check" aria-hidden="true"></i>Certification</span><span>{{ formation.certificat_description|default:"Oui" }}</span></li>{% endif %}
+          <li><span><i class="bi bi-circle-fill" aria-hidden="true" style="font-size:.6rem"></i>Statut</span><span>{{ formation.get_statut_display }}</span></li>
+        </ul>
+        {% if inscriptions_ouvertes %}<a href="#inscription" class="btn btn--block mt-2"><i class="bi bi-pencil-square" aria-hidden="true"></i>S'inscrire</a>{% endif %}
       </div>
-    </div>
-    {% endif %}
-
+      <div class="panel panel--dark">
+        <h2 style="color:#fff">Pour votre organisation</h2>
+        <p>Cette formation peut être adaptée et organisée pour vos équipes.</p>
+        <a href="{% url 'contact:devis' %}?pole=expertia" class="btn btn--outline-light btn--block">Demander un devis entreprise</a>
+      </div>
+    </aside>
   </div>
 </section>
+
+{% if autres_formations %}
+<section class="section section--paper">
+  <div class="container">
+    <div class="section-head reveal">
+      <div><p class="eyebrow">Continuer à explorer</p><h2>D'autres formations</h2></div>
+      <a href="{% url 'formations:liste' %}" class="link-arrow">Tout le catalogue <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="grid grid--3">
+      {% for formation in autres_formations %}{% include 'includes/formation_card.html' %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
 
 {% endblock %}
